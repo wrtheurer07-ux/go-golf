@@ -362,12 +362,13 @@ const BALL_GEAR=[
  {name:'TaylorMade TP5x',d:1.025,roll:.9,wind:.96,price:1000,blurb:'Five layers of fast. Longest tour ball.'},
  {name:'Titleist Pro V1x Left Dash',d:1.03,roll:.84,wind:.9,price:1600,blurb:'Tour-only: long, low-spin off the tee, spins with wedges.'},
 ];
-const FLEX={Regular:{dist:.985,err:.92,hw:.006},Stiff:{dist:1,err:1,hw:0},'X-Stiff':{dist:1.02,err:1.1,hw:-.004}};
+const FLEX={Regular:{dist:.985,err:.92,hw:.006,tempo:.93},Stiff:{dist:1,err:1,hw:0,tempo:1},'X-Stiff':{dist:1.02,err:1.1,hw:-.004,tempo:1.07}};
+const CAT_TEMPO={woods:1,irons:1,wedges:.9,putter:1};
 const LOFT={'8°':{apex:.85,roll:1.35,wind:.9,err:1.08,carry:1},'9°':{apex:.92,roll:1.15,wind:.95,err:1.04,carry:1.005},'10.5°':{apex:1,roll:1,wind:1,err:1,carry:1},'12°':{apex:1.2,roll:.7,wind:1.12,err:.9,carry:.98}};
 const DEFAULT_BAG={woods:1,irons:3,wedges:1,putter:1};
 const DEFAULT_GEAR={flex:'Stiff',loft:'10.5°',ball:0};
 const CAT_LABEL={woods:'Driver & Woods',irons:'Irons (4–9)',wedges:'Wedges (PW–LW)',putter:'Putter'};
-function bstats(b){return{distMul:1+((b.d??7)-7)*0.016,accMul:1-(b.a-7)*0.07,hw:0.022+b.f*0.0055,rollMul:1-(b.c-6)*0.08,windMul:1-(b.c-6)*0.045,meterSpeed:b.d==null?1.35-b.c*0.06:1}}
+function bstats(b){return{distMul:1+((b.d??7)-7)*0.016,accMul:1-(b.a-7)*0.07,hw:0.022+b.f*0.0055,rollMul:1-(b.c-6)*0.08,windMul:1-(b.c-6)*0.045,meterSpeed:b.d==null?1.12-b.c*0.05:clamp(.74+(b.d-7)*.03-(b.c-6)*.035-(b.f-6)*.015,.55,.9)}}
 function brandOf(p,cat){return BRANDS[cat][p.bag[cat]]||BRANDS[cat][DEFAULT_BAG[cat]]}
 function statsFor(p,cat){return bstats(brandOf(p,cat))}
 function fitFx(p,c){const g=p.gear||DEFAULT_GEAR,f=FLEX[g.flex]||FLEX.Stiff,lo=c.id==='DR'?(LOFT[g.loft]||LOFT['10.5°']):LOFT['10.5°'],b=BALL_GEAR[g.ball]||BALL_GEAR[0];
@@ -968,7 +969,7 @@ function renderLook(){
 function statBar(lbl,v){return`<div class="stat"><span>${lbl}</span><i><b style="width:${v*10}%"></b></i></div>`}
 function clubCard(pr,cat,i,withBtn){const b=BRANDS[cat][i],id=`club:${cat}:${i}`,own=owns(pr,id),eq=pr.bag[cat]===i;
   return`<div class="card ${eq?'on':''} ${own?'':'locked'}" data-cat="${cat}" data-i="${i}"><span class="tagp ${own?'own':''}">${eq?'Equipped':own?'Owned':'🔒 '+b.price+' 🪙'}</span><div class="br">${b.brand}</div><div class="md">${b.model}</div>`+
-    (cat==='putter'?statBar('Accuracy',b.a)+statBar('Forgiveness',b.f)+statBar('Feel',b.c):statBar('Distance',b.d)+statBar('Accuracy',b.a)+statBar('Forgiveness',b.f)+statBar('Control',b.c))+`<div class="bl">${b.blurb}</div>`+
+    (cat==='putter'?statBar('Accuracy',b.a)+statBar('Forgiveness',b.f)+statBar('Feel',b.c):statBar('Distance',b.d)+statBar('Accuracy',b.a)+statBar('Forgiveness',b.f)+statBar('Control',b.c))+`<div class="bl">Meter tempo: <b>${tempoLabel(bstats(b).meterSpeed)}</b></div>`+`<div class="bl">${b.blurb}</div>`+
     (withBtn?`<button class="buy ${own?'':'gold'}" ${eq?'disabled':''}>${eq?'Equipped ✓':own?'Equip':'Buy · '+b.price+' 🪙'}</button>`:'')+`</div>`}
 function ballCard(pr,i,withBtn){const b=BALL_GEAR[i],id=`ball:${i}`,own=owns(pr,id),eq=pr.gear.ball===i;
   return`<div class="card ${eq?'on':''} ${own?'':'locked'}" data-ball="${i}"><span class="tagp ${own?'own':''}">${eq?'In bag':own?'Owned':'🔒 '+b.price+' 🪙'}</span><div class="br">${b.name}</div><div class="md">Golf ball</div>`+
@@ -976,8 +977,8 @@ function ballCard(pr,i,withBtn){const b=BALL_GEAR[i],id=`ball:${i}`,own=owns(pr,
     (withBtn?`<button class="buy ${own?'':'gold'}" ${eq?'disabled':''}>${eq?'In bag ✓':own?'Use':'Buy · '+b.price+' 🪙'}</button>`:'')+`</div>`}
 function renderBag(){
   const g=curPr(),el=$('#tab-bag');
-  let h=`<div class="legend"><b>Club stats:</b> <b>Distance</b> = carry · <b>Accuracy</b> = less hook/slice on a miss · <b>Forgiveness</b> = wider sweet spot · <b>Control</b> = more spin, less roll and wind drift. Putter <b>Feel</b> = a slower meter.</div>
-   <div class="sect">Club fitting (free)</div><div class="fgrid"><div class="field"><label>Shaft flex: Regular is easier, X-Stiff is longer but less forgiving</label><div class="seg" id="fit-flex"></div></div><div class="field"><label>Driver loft: low flies flatter and rolls out, high launches and stops</label><div class="seg" id="fit-loft"></div></div></div>
+  let h=`<div class="legend"><b>Club stats:</b> <b>Distance</b> = carry · <b>Accuracy</b> = less hook/slice on a miss · <b>Forgiveness</b> = wider sweet spot · <b>Control</b> = more spin, less roll and wind drift. Putter <b>Feel</b> = a slower meter.<br><b>Meter tempo:</b> high-Control, forgiving clubs swing the meter slower; hot Distance clubs swing it faster. Wedges swing slowest, and stiffer shafts speed it up.</div>
+   <div class="sect">Club fitting (free)</div><div class="fgrid"><div class="field"><label>Shaft flex: Regular is easier with a slower meter, X-Stiff is longer but faster and less forgiving</label><div class="seg" id="fit-flex"></div></div><div class="field"><label>Driver loft: low flies flatter and rolls out, high launches and stops</label><div class="seg" id="fit-loft"></div></div></div>
    <div class="sect">Golf ball</div><div class="cards">${BALL_GEAR.map((_,i)=>ballCard(g,i,false)).join('')}</div>`;
   for(const cat of['woods','irons','wedges','putter'])h+=`<div class="sect">${CAT_LABEL[cat]}</div><div class="cards">`+BRANDS[cat].map((_,i)=>clubCard(g,cat,i,false)).join('')+'</div>';
   el.innerHTML=h;
@@ -1327,7 +1328,8 @@ function cpuShot(p){
     const disp=Math.abs(err)<=.06?err/.06*hw:Math.sign(err)*(hw+(Math.abs(err)-.06)/4.5);
     G.meter={phase:1,v:0,power:0,auto:{power:pow,acc:clamp(disp,-.18,.9),err},speed:meterSpeed(p)};G.phase='meter';G.sw={mode:'back',v:0,t0:G.time}},650);
 }
-function meterSpeed(p){const c=CLUBS[G.club];return c.cat==='putter'?statsFor(p,'putter').meterSpeed:1}
+function tempoLabel(v){return v<.66?'Slow':v<.8?'Medium':v<.95?'Quick':'Fast'}
+function meterSpeed(p){const c=CLUBS[G.club];if(c.cat==='putter')return statsFor(p,'putter').meterSpeed;const fx=FLEX[(p.gear&&p.gear.flex)||'Stiff']||FLEX.Stiff;return statsFor(p,c.cat).meterSpeed*CAT_TEMPO[c.cat]*fx.tempo}
 function meterPress(){
   const p=curP();if(!p||!isLocal(p))return;ac();
   if(G.phase==='aim'){G.phase='meter';G.meter={phase:1,v:0,power:0,speed:meterSpeed(p)};G.sw={mode:'back',v:0,t0:G.time};SFX.click();renderHUD()}
