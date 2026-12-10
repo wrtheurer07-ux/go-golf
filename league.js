@@ -17,6 +17,8 @@ const STATES = ['AL','AK','AZ','AR','CA','CO','CT','DE','DC','FL','GA','HI','ID'
 const HOUR = 36e5, DAY = 24 * HOUR;
 const POINTS_WINDOW = 56 * DAY;   // ranking points count for 8 weeks
 const LATE_SUBMIT = 3 * HOUR;     // a round started before the deadline may finish up to 3 hours later
+const COURSE_NAMES = { pines: 'Whispering Pines', autumn: 'Autumn Ridge', desert: 'Desert Mesa', coast: 'Coastal Cliffs', highland: 'Highland Links', tropical: 'Tropical Isle', sakura: 'Sakura Gardens' };
+const LIVE_WINDOW = 30 * 60e3;    // an unfinished round shows as live for 30 minutes after its last hole
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
 // Tournament tiers. Points go to every finisher; coins go to the top finishers.
@@ -106,6 +108,7 @@ function finalize(now) {
     save();
   }
   for (const tid of Object.keys(db.results)) if (now - db.results[tid].end > POINTS_WINDOW + 14 * DAY) { delete db.results[tid]; save(); }
+  for (const tid of Object.keys(db.tpar || {})) if (!db.entries[tid] && !db.results[tid]) delete db.tpar[tid];
 }
 
 /* ---------- players ---------- */
@@ -135,6 +138,71 @@ function rankList(now) {
   return { byPts, byHcp };
 }
 
+/* ---------- live: who is online, rounds in progress, big moments ---------- */
+const presence = new Map();   // pid -> { at, where }
+const feed = [];              // newest first, kept in memory only
+function onlineCounts(now) {
+  let online = 0, playing = 0;
+  const on = new Set();
+  for (const [k, v] of presence) { if (now - v.at > 75000) { presence.delete(k); continue; } online++; if (v.where !== 'menu') { playing++; on.add(k); } }
+  // golfers who posted a tournament hole recently count as on the course too
+  for (const E of Object.values(db.entries || {})) for (const [k, e] of Object.entries(E)) {
+    if (!Array.isArray(e.sc) && e.live && now - e.live.at < 10 * 60000 && !on.has(k)) { on.add(k); playing++; if (!presence.has(k)) online++; }
+  }
+  return { online, playing };
+}
+const feedOut = (n, pid) => feed.slice(0, n).map(({ pid: id, ...e }) => ({ ...e, me: id === pid }));
+function addFeed(pid, p, icon, txt, now) { feed.unshift({ pid, at: now, name: p.name, tag: tagOf(pid), state: p.state, icon, txt }); if (feed.length > 40) feed.length = 40; }
+const toParS = n => (n === 0 ? 'E' : n > 0 ? '+' + n : String(n));
+function ping(m, now) {
+  const pid = String(m.pid || '');
+  if (!/^[a-f0-9]{16,32}$/.test(pid)) return { err: 'Bad player id.' };
+  presence.set(pid, { at: now, where: ['menu', 'solo', 'online', 'tour'].includes(m.where) ? m.where : 'menu' });
+  return { ok: true, ...onlineCounts(now), feed: feedOut(6, pid) };
+}
+function postEvent(m, now) {
+  const a = auth(m); if (a.err) return a;
+  const { pid, p } = a;
+  if (now - (p.lastEv || 0) < 4000) return { err: 'Slow down.' };
+  p.lastEv = now; if (m.name) p.name = cleanName(m.name);
+  const course = COURSE_NAMES[m.course] || 'the course', hole = Math.max(1, Math.min(18, Math.floor(+m.hole || 1)));
+  if (m.type === 'ace') addFeed(pid, p, '🎯', `made a HOLE IN ONE on hole ${hole} at ${course}!`, now);
+  else if (m.type === 'albatross') addFeed(pid, p, '🦢', `made an albatross on hole ${hole} at ${course}!`, now);
+  else if (m.type === 'eagle') addFeed(pid, p, '🦅', `made an eagle on hole ${hole} at ${course}`, now);
+  else if (m.type === 'level') { const n = Math.floor(+m.level); if (!(n >= 2 && n <= 999)) return { err: 'Bad level.' }; addFeed(pid, p, '⭐', `reached level ${n}`, now); }
+  else if (m.type === 'win') { const tp = Math.floor(+m.tp); if (!(tp >= -40 && tp <= 80)) return { err: 'Bad score.' }; addFeed(pid, p, '🏆', `won a match at ${course} (${toParS(tp)})`, now); }
+  else if (m.type === 'mythic') { const item = String(m.item || '').replace(/[^\w '&!.-]/g, '').trim().slice(0, 30); if (!item) return { err: 'Bad item.' };
+    addFeed(pid, p, '🌈', m.how === 'ach' ? `earned the MYTHIC achievement ${item}!` : m.how === 'vault' ? `bought the MYTHIC ${item} from the Vault` : `unboxed the MYTHIC ${item}!`, now); }
+  else return { err: 'Unknown event.' };
+  return { ok: true };
+}
+function tProgress(m, now) {
+  const a = auth(m); if (a.err) return a;
+  const info = tourInfo(m.tid);
+  if (!info || now >= info.end + LATE_SUBMIT) return { err: 'That tournament has closed.' };
+  const e = (db.entries[info.id] || {})[a.pid];
+  if (!e || Array.isArray(e.sc)) return { err: 'No round in progress.' };
+  const sc = Array.isArray(m.sc) ? m.sc.map(Number) : null, par = Math.floor(+m.par), fpar = Math.floor(+m.fpar);
+  if (!sc || !sc.length || sc.length >= info.holes || !sc.every(x => Number.isInteger(x) && x >= 1 && x <= 10)) return { err: 'Bad scorecard.' };
+  if (!(par >= sc.length * 3 && par <= sc.length * 5) || !(fpar >= info.holes * 3 && fpar <= info.holes * 5)) return { err: 'Bad par.' };
+  db.tpar = db.tpar || {}; if (!db.tpar[info.id]) db.tpar[info.id] = fpar;
+  e.live = { sc, tp: sum(sc) - par, at: now };
+  const board = liveBoard(info.id, now);
+  return { ok: true, pos: (board.find(r => r.pid === a.pid) || {}).pos, field: board.length };
+}
+// Finished and in-progress rounds together, ranked by score to par.
+function liveBoard(tid, now) {
+  const tpar = (db.tpar || {})[tid], E = db.entries[tid] || {}, rows = [];
+  for (const [pid, e] of Object.entries(E)) {
+    const p = db.players[pid] || {};
+    if (Array.isArray(e.sc)) { if (tpar) rows.push({ pid, tp: e.g - tpar, done: true }); }
+    else if (e.live && now - e.live.at < LIVE_WINDOW) rows.push({ pid, tp: e.live.tp, done: false, thru: e.live.sc.length, name: p.name });
+  }
+  rows.sort((x, y) => x.tp - y.tp);
+  rows.forEach((r, i) => { r.pos = i && rows[i - 1].tp === r.tp ? rows[i - 1].pos : i + 1; });
+  return rows;
+}
+
 /* ---------- API ---------- */
 function league(q, now) {
   finalize(now);
@@ -151,7 +219,10 @@ function league(q, now) {
   const tours = currentIds(now).map(id => {
     const info = tourInfo(id), rows = standings(id), E = db.entries[id] || {};
     const mine = E[pid];
-    return { ...info, field: rows.length, started: Object.keys(E).length, leaderboard: rows.slice(0, 100).map(({ pid: id2, sc, at, ...r }) => ({ ...r, me: id2 === pid })),
+    const live = Object.entries(E).filter(([, e]) => !Array.isArray(e.sc) && e.live && now - e.live.at < LIVE_WINDOW).map(([id2, e]) => {
+      const p = db.players[id2] || {}; return { name: p.name || 'Golfer', tag: tagOf(id2), state: p.state || '', thru: e.live.sc.length, tp: e.live.tp, me: id2 === pid };
+    });
+    return { ...info, field: rows.length, live, started: Object.keys(E).length, leaderboard: rows.slice(0, 100).map(({ pid: id2, sc, at, ...r }) => ({ ...r, me: id2 === pid })),
       mine: mine ? { started: true, done: Array.isArray(mine.sc), g: mine.g, n: mine.n, pos: (rows.find(r => r.pid === pid) || {}).pos } : null };
   });
   const recent = Object.entries(db.results).sort((a, b) => b[1].end - a[1].end).slice(0, 9).map(([tid, r]) => {
@@ -159,7 +230,7 @@ function league(q, now) {
   });
   const myRank = byPts.find(r => r.pid === pid), myH = byHcp.find(r => r.pid === pid);
   return {
-    now, states: STATES, tours, upcoming: nextIds(now).map(tourInfo), recent,
+    now, states: STATES, tours, ...onlineCounts(now), feed: feedOut(15, pid), upcoming: nextIds(now).map(tourInfo), recent,
     rankings: { sort: q.sort === 'hcp' ? 'hcp' : 'pts', state, total: filtered.length, players: Object.keys(db.players).length, list: filtered.slice(0, 100).map(strip) },
     me: me ? { rank: myRank ? myRank.rank : null, pts: myRank ? myRank.pts : 0, hrank: myH ? myH.hrank : null, stateRank: myRank && me.state ? reRankState(byPts, me.state, pid) : null, ledger: me.ledger || {} } : null,
   };
@@ -214,6 +285,9 @@ function tSubmit(m, now) {
   const sc = scoreOk(m.sc, info.holes); if (!sc) return { err: 'That scorecard is not valid.' };
   const hcp = cleanHcp(m.hcp), g = sum(sc);
   E[a.pid] = { st: e ? e.st : now, sc, g, hcp, n: netOf(g, hcp, info.holes), at: now }; save();
+  const fp = Math.floor(+m.fpar); if (fp >= info.holes * 3 && fp <= info.holes * 5) { db.tpar = db.tpar || {}; if (!db.tpar[info.id]) db.tpar[info.id] = fp; }
+  const tpar = (db.tpar || {})[info.id];
+  addFeed(a.pid, a.p, '🏌️', `finished the ${info.name}${tpar ? ` at ${toParS(g - tpar)}` : ` with ${g}`}`, now);
   const rows = standings(info.id);
   return { ok: true, pos: rows.find(r => r.pid === a.pid).pos, field: rows.length };
 }
@@ -238,7 +312,7 @@ function handleApi(req, res) {
     let m; try { m = JSON.parse(body); } catch (e) { return reply(400, { err: 'Bad request' }); }
     if (!m || typeof m !== 'object') return reply(400, { err: 'Bad request' });
     finalize(now);
-    const fn = { sync, tstart: tStart, tsubmit: tSubmit }[route];
+    const fn = { sync, tstart: tStart, tsubmit: tSubmit, tprogress: tProgress, ping, event: postEvent }[route];
     if (!fn) return reply(404, { err: 'Not found' });
     const out = fn(m, now);
     reply(out.err ? 400 : 200, out);

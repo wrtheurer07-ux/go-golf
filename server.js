@@ -116,6 +116,9 @@ function handle(c, m) {
   if (m.t === 'leave') { leave(c); return; }
   if (!c.room) return;
   if (m.t === 'started') { if (c === c.room.host) c.room.started = !!m.v; return; }
+  // Chat and emoji reactions: always use the sender's real name, and cap the length.
+  if (m.t === 'chat') { m.text = String(m.text || '').slice(0, 160); m.name = c.name; if (!m.text.trim()) return; }
+  if (m.t === 'emote') { m.e = String(m.e || '').slice(0, 8); m.name = c.name; }
   m.from = c.id;
   broadcast(c.room, m, c); // relay everything else to the other players in the room
 }

@@ -35,6 +35,12 @@ Notes:
 - **Mystery Boxes** (Pro Shop): win a random cosmetic you don't own yet. Some items only come from boxes.
 - **Cosmetic types:** hats, eyewear, face paint, neckwear, back items, shirt patterns, wrist & pins, ball designs, ball trails, hole-out effects, celebrations, club finishes, pets and titles.
 
+## Chat, live leaderboards and Mythics
+- **Room chat**: in online rooms, type anything in the chat panel on the left side of the screen (press Enter to start typing). Emojis you send show up in the chat too. Click the chat header to minimize it.
+- **Live**: tournament leaderboards update every few seconds and show golfers who are still on the course ("thru 4"). The home screen and Tournaments screen show how many golfers are online and a feed of big moments (aces, eagles, Mythic unboxings).
+- **Locker**: press 👕 Locker on the home screen to swap hats, auras, pets, clubs, trails and more. Save up to 3 outfits.
+- **Mythic items**: the rarest cosmetics, including auras, dragons, a Phoenix and special titles. Get them from boxes (Premium Boxes guarantee one within 15 opens), the weekly Mythic Vault, prestige achievements, and Collection Book milestones.
+
 ## Handicaps, tournaments and national rankings
 - **Handicap:** every finished round gets a differential: score over par, scaled to 18 holes, minus a difficulty rating for the tees, pins, greens, wind, weather, caddie setting and course. A hole counts as at most triple bogey. Your handicap index is the average of your best 8 of your last 10 differentials, and you need at least 3 rounds. Choose **⚖️ Net** scoring in match setup to give each golfer strokes back.
 - **Tournaments** (🏆 on the title screen): a 9-hole Daily Open, an 18-hole Weekly Classic and a monthly Major. Everyone plays the same course, wind and weather, and each golfer gets one round. When an event closes, finishers earn ranking points and coins.
