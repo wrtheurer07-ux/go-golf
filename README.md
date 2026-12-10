@@ -73,6 +73,18 @@ Render's free disk is wiped every time the server restarts, so accounts need a r
 
 Prices and pack contents are set in `PACKS` at the top of `accounts.js`.
 
+### Trading
+Signed-in players can trade cosmetics and coins from **🤝 Trades** on the home screen: type the other player's username, pick what you give and what you want (up to 12 items and any coins on each side), and send the offer. What you offer is held by the server until they accept or decline, and comes back automatically after 3 days. Before every trade, the server checks both players' cloud saves, so nobody can offer something they don't own or trade the same item twice. Level, achievement, Collection Book and Founder rewards can't be traded. Code: `trade/*` routes in `accounts.js`.
+
+### Occupations, gold and chrome
+The 💼 Jobs theme has full occupation outfits (Firefighter, Doctor, Construction Worker, Airline Pilot, Police Officer, Head Chef, Farmer, Scientist, Detective, Lifeguard, Rock Star), sold as 30%-off sets or piece by piece, plus a Career Crate box. The 💎 Luxe theme is solid gold and chrome: caps, aviators, Cuban links, gold and chrome shirts, watches, ball designs, club finishes, a Golden Kitty, Rose Gold and Diamond skins, and Mythic Gold Wings, plus a Luxe Vault box.
+
+### In-game chat
+During online matches, drag the chat by its header to move it anywhere, tap – to shrink it or ✕ to close it. A 💬 button (with an unread count) or the Enter key brings it back. The game remembers where you put it.
+
+### Mythic clubs
+Each club type has two Mythic Forge clubs with stats past the normal 10-point cap (Supernova and Dragonbone woods, Celestial Blades and Phoenix Forged irons, Gravity Well and Midas Touch wedges, The Oracle and Black Hole putters). They cost 90,000 and 120,000 coins in the Pro Shop.
+
 ### Redeem codes
 Signed-in players can enter a code in **Pro Shop → 💳 Coin Store → Redeem a code**. Codes live in `CODES` in `accounts.js`, stored only as SHA-256 fingerprints, so reading the code (or this repo) doesn't reveal them. A code marked `owner: 'one'` locks to the first account that redeems it. A code marked `owner: 'each'` works once on every account (the 50,000-coin gift code works this way).
 

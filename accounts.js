@@ -259,12 +259,103 @@ async function webhook(raw, sigHeader) {
   return { code: 200, out: { received: true } };
 }
 
+/* ---------- trading ----------
+   A sends an offer -> A's side is held (taken from A through the grants ledger) until B answers.
+   B accepts -> B gets A's side and gives B's side; A gets B's side. Decline, cancel or 3 days -> A's side goes back.
+   Both players must have a cloud save that already includes every grant, so the server checks real inventories. */
+const TRADE_TTL = 3 * 864e5, MAX_SIDE = 12, MAX_OPEN = 10, MAX_TCOINS = 5000000;
+const ITEM_RE = /^acc:[a-z]{2,12}:[^:]{1,40}$/;
+const itemNames = l => l.map(i => i.split(':')[2]).join(', ');
+function cleanSide(x) {
+  x = x && typeof x === 'object' ? x : {};
+  const items = [...new Set((Array.isArray(x.items) ? x.items : []).map(String))], coins = Math.floor(Number(x.coins) || 0);
+  if (items.length > MAX_SIDE || items.some(i => !ITEM_RE.test(i)) || coins < 0 || coins > MAX_TCOINS) return null;
+  return { items, coins };
+}
+async function syncedSave(acct) {
+  const s = await kv.get('save:' + acct.id); if (!s || !s.profile) return null;
+  const iap = s.profile.iap || [], gl = await kv.list('grants:' + acct.id);
+  return gl.every(g => iap.includes(g.id)) ? s.profile : null;
+}
+const hasSide = (p, side) => (p.coins || 0) >= side.coins && side.items.every(i => (p.owned || []).includes(i));
+const tview = (t, me) => ({ id: t.id, from: t.fromUser, to: t.toUser, mine: t.from === me, give: t.give, get: t.get, status: t.status, at: t.at, done: t.done || 0, ends: t.at + TRADE_TTL });
+async function endTrade(t, status) {
+  if (!(await kv.setnx('tradeEnd:' + t.id, status))) return false;
+  t.status = status; t.done = Date.now(); await kv.set('trade:' + t.id, t);
+  if (t.give.items.length || t.give.coins) await kv.push('grants:' + t.from, { id: 'trade:' + t.id + ':back', trade: t.id, coins: t.give.coins, items: t.give.items, at: t.done,
+    name: status === 'declined' ? t.toUser + ' declined your trade' : status === 'expired' ? 'Your trade offer to ' + t.toUser + ' expired' : 'Trade offer to ' + t.toUser + ' canceled' });
+  return true;
+}
+async function tradesOf(id) {
+  const ids = [...new Set(await kv.list('trades:' + id))].slice(-40), now = Date.now();
+  const ts = (await Promise.all(ids.map(x => kv.get('trade:' + x)))).filter(Boolean);
+  for (const t of ts) if (t.status === 'open' && now > t.at + TRADE_TTL) { if (!(await endTrade(t, 'expired'))) { const f = await kv.get('trade:' + t.id); if (f) Object.assign(t, f); } }
+  return ts;
+}
+async function tradeOffer(m) {
+  const a = await authed(m); if (a.err) return a; const me = a.acct;
+  const give = cleanSide(m.give), get = cleanSide(m.get);
+  if (!give || !get) return { err: 'A trade can have up to ' + MAX_SIDE + ' items on each side.' };
+  if (!give.items.length && !give.coins && !get.items.length && !get.coins) return { err: 'Add something to the trade first.' };
+  const toName = String(m.to || '').trim().toLowerCase(), toId = USER_RE.test(toName) ? await kv.get('user:' + toName) : null;
+  if (!toId) return { err: 'No player has that username.' };
+  if (toId === me.id) return { err: "You can't trade with yourself." };
+  const other = await kv.get('acct:' + toId), mine = await syncedSave(me);
+  if (!mine) return { err: 'sync', code: 'sync' };
+  if (!hasSide(mine, give)) return { err: "You don't have everything you're offering." };
+  const ts = await kv.get('save:' + toId), theirs = ts && ts.profile;
+  if (!theirs) return { err: other.user + " hasn't saved any progress yet." };
+  if (!get.items.every(i => (theirs.owned || []).includes(i))) return { err: other.user + " doesn't have everything you asked for." };
+  const d1 = give.items.filter(i => (theirs.owned || []).includes(i)); if (d1.length) return { err: other.user + ' already owns ' + itemNames(d1) + '.' };
+  const d2 = get.items.filter(i => (mine.owned || []).includes(i)); if (d2.length) return { err: 'You already own ' + itemNames(d2) + '.' };
+  if ((await tradesOf(me.id)).filter(t => t.from === me.id && t.status === 'open').length >= MAX_OPEN) return { err: 'You have ' + MAX_OPEN + ' offers waiting. Cancel one first.' };
+  const id = crypto.randomBytes(6).toString('hex'), at = Date.now();
+  const t = { id, from: me.id, fromUser: me.user, to: toId, toUser: other.user, give, get, status: 'open', at };
+  await kv.set('trade:' + id, t); await kv.push('trades:' + me.id, id); await kv.push('trades:' + toId, id);
+  if (give.items.length || give.coins) await kv.push('grants:' + me.id, { id: 'trade:' + id + ':out', trade: id, name: 'Trade offer sent to ' + other.user + ' (held until they answer)', coins: -give.coins, items: [], take: give.items, at });
+  console.log('[trade] offer', id);
+  return { ok: true, trade: tview(t, me.id), grants: await kv.list('grants:' + me.id) };
+}
+async function tradeAnswer(m, act) {
+  const a = await authed(m); if (a.err) return a; const me = a.acct;
+  const t = await kv.get('trade:' + String(m.id || '').replace(/[^a-f0-9]/g, ''));
+  if (!t || (act === 'cancel' ? t.from : t.to) !== me.id) return { err: 'Trade not found.' };
+  if (t.status !== 'open') return { err: 'This trade is no longer open.' };
+  if (Date.now() > t.at + TRADE_TTL) { await endTrade(t, 'expired'); return { err: 'This trade expired.' }; }
+  if (act !== 'accept') { if (!(await endTrade(t, act === 'cancel' ? 'canceled' : 'declined'))) return { err: 'This trade is no longer open.' }; return { ok: true, grants: await kv.list('grants:' + me.id) }; }
+  const mine = await syncedSave(me); if (!mine) return { err: 'sync', code: 'sync' };
+  if (!hasSide(mine, t.get)) return { err: "You don't have everything this trade asks for any more." };
+  const dup = t.give.items.filter(i => (mine.owned || []).includes(i)); if (dup.length) return { err: 'You already own ' + itemNames(dup) + '. Decline this one.' };
+  if (!(await kv.setnx('tradeEnd:' + t.id, 'accepted'))) return { err: 'This trade is no longer open.' };
+  t.status = 'accepted'; t.done = Date.now(); await kv.set('trade:' + t.id, t);
+  await kv.push('grants:' + t.to, { id: 'trade:' + t.id + ':in', trade: t.id, name: 'Trade with ' + t.fromUser + ' complete', coins: t.give.coins - t.get.coins, items: t.give.items, take: t.get.items, at: t.done });
+  await kv.push('grants:' + t.from, { id: 'trade:' + t.id + ':done', trade: t.id, name: t.toUser + ' accepted your trade', coins: t.get.coins, items: t.get.items, at: t.done });
+  console.log('[trade] accepted', t.id);
+  return { ok: true, grants: await kv.list('grants:' + me.id) };
+}
+async function tradeList(m) {
+  const a = await authed(m); if (a.err) return a;
+  const ts = (await tradesOf(a.acct.id)).sort((x, y) => y.at - x.at);
+  return { ok: true, trades: ts.map(t => tview(t, a.acct.id)), grants: await kv.list('grants:' + a.acct.id) };
+}
+async function tradeInventory(m) {
+  const a = await authed(m); if (a.err) return a;
+  const name = String(m.who || '').trim().toLowerCase(), id = USER_RE.test(name) ? await kv.get('user:' + name) : null;
+  if (!id) return { err: 'No player has that username.' };
+  if (id === a.acct.id) return { err: "You can't trade with yourself." };
+  const o = await kv.get('acct:' + id), s = await kv.get('save:' + id);
+  if (!s || !s.profile) return { err: o.user + " hasn't saved any progress yet." };
+  return { ok: true, user: o.user, items: (s.profile.owned || []).filter(i => ITEM_RE.test(i)) };
+}
+
 /* ---------- HTTP ---------- */
 const hits = new Map();
 setInterval(() => hits.clear(), 60000);
 const ROUTES = { 'acct/register': register, 'acct/login': login, 'acct/logout': logout, 'acct/password': password, 'acct/save': save, 'acct/load': load,
-  'shop/checkout': checkout, 'shop/verify': verify, 'shop/grants': grants, 'shop/redeem': redeem };
-function isAcctRoute(p) { return /^\/api\/(acct|shop|stripe)\//.test(p); }
+  'shop/checkout': checkout, 'shop/verify': verify, 'shop/grants': grants, 'shop/redeem': redeem,
+  'trade/offer': tradeOffer, 'trade/accept': m => tradeAnswer(m, 'accept'), 'trade/decline': m => tradeAnswer(m, 'decline'), 'trade/cancel': m => tradeAnswer(m, 'cancel'),
+  'trade/list': tradeList, 'trade/inventory': tradeInventory };
+function isAcctRoute(p) { return /^\/api\/(acct|shop|stripe|trade)\//.test(p); }
 function handle(req, res) {
   const url = new URL(req.url, 'http://x'), route = url.pathname.replace(/^\/api\//, '');
   const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS' };
