@@ -43,7 +43,8 @@ Notes:
 - **Legendary theme sets**: Cyber, Samurai, Space, Royal, Inferno, Arcade and Candy. In the game they only come from boxes. In the Coin Store each set is $4.99, or all seven for $24.99.
 - **Mythics**: every coin box has a 0.5% Mythic chance. The Coin Store's **Mythic Box** ($1.99) always gives a Mythic you don't own, with each remaining one equally likely.
 - **Locker**: press 👕 Locker on the home screen to swap hats, auras, pets, clubs, trails and more. Save up to 3 outfits.
-- **Mythic items**: the rarest cosmetics, including auras, dragons, a Phoenix and special titles. Get them from boxes (Premium Boxes guarantee one within 15 opens), the weekly Mythic Vault, prestige achievements, and Collection Book milestones.
+- **Mythic items**: the rarest cosmetics, including auras, dragons, a Phoenix and special titles. Get them from boxes (0.5% chance), the weekly Mythic Vault (50,000 coins), prestige achievements, and Collection Book milestones.
+- **Coin economy**: tuned so a dedicated player (about 3 rounds plus the daily challenges) earns roughly 1,000 coins a day and a casual player (1 round) roughly 300. That's about a Mystery Box a day, a Premium or Legendary set box every 3 to 4 days, and the Vault in about 7 weeks.
 
 ## Accounts, cloud saves and the Coin Store (real money)
 Players can make a free account (username and password, no email) from **☁️ Save my progress** on the home screen. Their golfer is then saved on the server and can be loaded on any device. The **💳 Coin Store** sells coin packs and a one-time Founder's Pack through Stripe Checkout. Mystery Boxes can only be bought with coins, never directly with money.
