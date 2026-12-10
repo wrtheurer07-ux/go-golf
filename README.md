@@ -25,6 +25,16 @@ Notes:
 - If a friend disconnects, a CPU takes over their golfer. If the host leaves, the match ends.
 - Coins, clubs and outfits are saved in each player's own browser (localStorage).
 
+## Progression and rewards
+- **Hole in one:** pays 10,000 coins, with fireworks and a coin shower.
+- **XP and levels:** every hole, round, challenge and achievement earns XP. Each level-up pays coins, and some levels unlock exclusive items.
+- **Daily reward:** a 7-day login streak that pays more each day. Day 7 includes a free Mystery Box.
+- **Daily challenges:** 3 new challenges every day, plus a bonus for finishing all three.
+- **Achievements:** 22 achievements that pay coins, and some unlock exclusive titles and pets.
+- **On Fire:** birdies in a row multiply the coins for each birdie, up to ×3.
+- **Mystery Boxes** (Pro Shop): win a random cosmetic you don't own yet. Some items only come from boxes.
+- **Cosmetic types:** hats, eyewear, face paint, neckwear, back items, shirt patterns, wrist & pins, ball designs, ball trails, hole-out effects, celebrations, club finishes, pets and titles.
+
 ## Handicaps, tournaments and national rankings
 - **Handicap:** every finished round gets a differential: score over par, scaled to 18 holes, minus a difficulty rating for the tees, pins, greens, wind, weather, caddie setting and course. A hole counts as at most triple bogey. Your handicap index is the average of your best 8 of your last 10 differentials, and you need at least 3 rounds. Choose **⚖️ Net** scoring in match setup to give each golfer strokes back.
 - **Tournaments** (🏆 on the title screen): a 9-hole Daily Open, an 18-hole Weekly Classic and a monthly Major. Everyone plays the same course, wind and weather, and each golfer gets one round. When an event closes, finishers earn ranking points and coins.
