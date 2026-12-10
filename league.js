@@ -23,9 +23,9 @@ const MONTHS = ['January','February','March','April','May','June','July','August
 
 // Tournament tiers. Points go to every finisher; coins go to the top finishers.
 const TYPES = {
-  D: { name: 'Daily Open', holes: 9, base: 25, coins: [800, 500, 300], top10: 150, play: 50 },
-  W: { name: 'Weekly Classic', holes: 18, base: 75, coins: [2000, 1200, 800], top10: 400, play: 120 },
-  M: { name: 'Major', holes: 18, base: 200, coins: [5000, 3000, 2000], top10: 1000, play: 300 },
+  D: { name: 'Daily Open', holes: 9, base: 25, coins: [400, 250, 150], top10: 75, play: 25 },
+  W: { name: 'Weekly Classic', holes: 18, base: 75, coins: [1000, 600, 400], top10: 200, play: 60 },
+  M: { name: 'Major', holes: 18, base: 200, coins: [2500, 1500, 1000], top10: 500, play: 150 },
 };
 
 /* ---------- storage ---------- */
@@ -125,17 +125,34 @@ function auth(m) {
   p.seen = Date.now();
   return { pid, p };
 }
+// Leaderboard sorts. 'xp' (overall) counts every round anyone plays, not just tournaments.
+const SORTS = {
+  xp: { v: r => r.xp, ok: r => r.xp > 0 },
+  pts: { v: r => r.pts, ok: r => r.pts > 0 },
+  hcp: { v: r => -r.hcp, ok: r => r.hcp !== null && r.hcp !== undefined && r.nr >= 3 },
+  rounds: { v: r => r.rounds, ok: r => r.rounds > 0 },
+  birdies: { v: r => r.birdies, ok: r => r.birdies > 0 },
+  aces: { v: r => r.aces, ok: r => r.aces > 0 },
+  drive: { v: r => r.longest, ok: r => r.longest > 0 },
+};
+function rankBy(list, sort) {
+  const S = SORTS[sort], out = list.filter(S.ok).map(r => ({ ...r })).sort((a, b) => S.v(b) - S.v(a) || b.xp - a.xp || b.pts - a.pts);
+  out.forEach((r, i) => { r.rank = i && S.v(out[i - 1]) === S.v(r) ? out[i - 1].rank : i + 1; });
+  return out;
+}
 function rankList(now) {
   const list = Object.entries(db.players).map(([pid, p]) => {
     let pts = 0, ev = 0, wins = 0, top10 = 0;
     for (const L of Object.values(p.ledger || {})) if (now - L.end <= POINTS_WINDOW) { pts += L.pts; ev++; if (L.pos === 1 && L.field > 1) wins++; if (L.pos <= 10) top10++; }
-    return { pid, tag: tagOf(pid), name: p.name, state: p.state, hcp: p.hcp, nr: p.nr || 0, pts, ev, wins, top10 };
+    const st = p.st || {};
+    return { pid, tag: tagOf(pid), name: p.name, state: p.state, hcp: p.hcp, nr: p.nr || 0, pts, ev, wins, top10,
+      xp: st.xp || 0, level: st.level || 1, rounds: st.rounds || 0, aces: st.aces || 0, eagles: st.eagles || 0, birdies: st.birdies || 0, longest: st.longest || 0 };
   });
   const byPts = list.filter(r => r.pts > 0).sort((a, b) => b.pts - a.pts || b.wins - a.wins || (a.hcp ?? 99) - (b.hcp ?? 99));
   byPts.forEach((r, i) => { r.rank = i && byPts[i - 1].pts === r.pts && byPts[i - 1].wins === r.wins ? byPts[i - 1].rank : i + 1; });
   const byHcp = list.filter(r => r.hcp !== null && r.nr >= 3).sort((a, b) => a.hcp - b.hcp || b.nr - a.nr);
   byHcp.forEach((r, i) => { r.hrank = i && byHcp[i - 1].hcp === r.hcp ? byHcp[i - 1].hrank : i + 1; });
-  return { byPts, byHcp };
+  return { byPts, byHcp, list };
 }
 
 /* ---------- live: who is online, rounds in progress, big moments ---------- */
@@ -208,9 +225,9 @@ function league(q, now) {
   finalize(now);
   const pid = String(q.pid || ''), me = db.players[pid];
   const state = STATES.includes(q.state) ? q.state : '';
-  const { byPts, byHcp } = rankList(now);
-  const base = q.sort === 'hcp' ? byHcp : byPts;
-  const rk = q.sort === 'hcp' ? 'hrank' : 'rank';
+  const { byPts, byHcp, list } = rankList(now);
+  const sort = SORTS[q.sort] ? q.sort : 'xp';
+  const base = rankBy(list, sort), rk = 'rank';
   // Within a state, re-rank (ties share a place) and keep the national rank alongside.
   const reRank = list => list.map((r, i, a) => ({ ...r, nat: r[rk], [rk]: i && a[i - 1][rk] === r[rk] ? null : i + 1 }))
     .map((r, i, a) => { if (r[rk] === null) { let j = i; while (a[j][rk] === null) j--; r[rk] = a[j][rk]; } return r; });
@@ -231,8 +248,9 @@ function league(q, now) {
   const myRank = byPts.find(r => r.pid === pid), myH = byHcp.find(r => r.pid === pid);
   return {
     now, states: STATES, tours, ...onlineCounts(now), feed: feedOut(15, pid), upcoming: nextIds(now).map(tourInfo), recent,
-    rankings: { sort: q.sort === 'hcp' ? 'hcp' : 'pts', state, total: filtered.length, players: Object.keys(db.players).length, list: filtered.slice(0, 100).map(strip) },
-    me: me ? { rank: myRank ? myRank.rank : null, pts: myRank ? myRank.pts : 0, hrank: myH ? myH.hrank : null, stateRank: myRank && me.state ? reRankState(byPts, me.state, pid) : null, ledger: me.ledger || {} } : null,
+    rankings: { sort, state, total: filtered.length, players: Object.keys(db.players).length, list: filtered.slice(0, 100).map(strip) },
+    me: me ? { rank: myRank ? myRank.rank : null, pts: myRank ? myRank.pts : 0, hrank: myH ? myH.hrank : null, stateRank: myRank && me.state ? reRankState(byPts, me.state, pid) : null, ledger: me.ledger || {},
+      sortRank: (base.find(r => r.pid === pid) || {}).rank || null, sortStateRank: me.state ? (reRank(base.filter(r => r.state === me.state)).find(r => r.pid === pid) || {}).rank || null : null } : null,
   };
 }
 function reRankState(byPts, state, pid) {
@@ -244,6 +262,12 @@ function sync(m, now) {
   const { pid, p } = a;
   p.name = cleanName(m.name); p.state = STATES.includes(m.state) ? m.state : '';
   p.hcp = cleanHcp(m.hcp); p.nr = Math.max(0, Math.min(10, Math.floor(+m.nr || 0)));
+  // Career stats for the overall leaderboard (they come from the player's browser, like scores do).
+  if (m.stats && typeof m.stats === 'object') {
+    const S = m.stats, int = (v, hi) => Math.max(0, Math.min(hi, Math.floor(+v || 0)));
+    p.st = { xp: int(S.xp, 1e8), level: Math.max(1, int(S.level, 999)), rounds: int(S.rounds, 1e6), aces: int(S.aces, 1e5), eagles: int(S.eagles, 1e5), birdies: int(S.birdies, 1e6), longest: int(S.longest, 450) };
+  }
+  p.seen = now;
   // Restore results the browser remembers but the server has lost (for example after a restart).
   if (m.entries && typeof m.entries === 'object') for (const [tid, e] of Object.entries(m.entries).slice(0, 10)) {
     const info = tourInfo(tid); if (!info || now >= info.end + LATE_SUBMIT || !e || !Array.isArray(e.sc)) continue;

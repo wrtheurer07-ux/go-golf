@@ -42,6 +42,14 @@ const PACKS = [
 ];
 const packById = id => PACKS.find(p => p.id === id);
 
+// Redeem codes. Only a SHA-256 fingerprint of each code is stored here, so reading this file
+// (or the GitHub repo) doesn't reveal the code. Codes ignore case, spaces and dashes.
+// owner: 'one' locks a code to the first account that redeems it.
+const CODES = [
+  { h: '640c17d9696ec68ce6c5dd224daa43f59d9121478c5e324d9b3cb8263bd5813e', id: 'everything', name: 'Everything Code', coins: 1000000, all: true, owner: 'one' },
+];
+const normCode = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+
 /* ---------- key-value storage ---------- */
 let mem = null, saveT = null;
 function fileDb() {
@@ -199,6 +207,22 @@ async function verify(m) {
   await credit(s);
   return { ok: true, grants: await kv.list('grants:' + a.acct.id) };
 }
+async function redeem(m) {
+  const a = await authed(m); if (a.err) return a; const acct = a.acct, now = Date.now();
+  acct.rfails = (acct.rfails || []).filter(t => now - t < 10 * 60000);
+  if (acct.rfails.length >= 10) return { err: 'Too many tries. Wait 10 minutes and try again.' };
+  const norm = normCode(m.code), code = norm.length >= 6 && norm.length <= 40 ? CODES.find(c => c.h === sha(norm)) : null;
+  if (!code) { acct.rfails.push(now); await kv.set('acct:' + acct.id, acct); return { err: "That code isn't valid." }; }
+  if (code.owner === 'one') {
+    const first = await kv.setnx('code:' + code.id, acct.id);
+    if (!first && (await kv.get('code:' + code.id)) !== acct.id) return { err: 'That code has already been used by another account.' };
+  }
+  const list = await kv.list('grants:' + acct.id), again = list.some(g => g.code === code.id);
+  // Redeeming again on the same account re-unlocks anything added to the game since, without more coins.
+  await kv.push('grants:' + acct.id, { id: 'code:' + code.id + ':' + now, code: code.id, name: code.name, coins: again ? 0 : code.coins, items: code.items || [], all: !!code.all, at: now });
+  console.log('[store] code', code.id, 'redeemed by', acct.id);
+  return { ok: true, again, grants: await kv.list('grants:' + acct.id) };
+}
 async function grants(m) { const a = await authed(m); if (a.err) return a; return { ok: true, grants: await kv.list('grants:' + a.acct.id) }; }
 
 // Stripe webhook: check the signature, then credit completed payments.
@@ -218,7 +242,7 @@ async function webhook(raw, sigHeader) {
 const hits = new Map();
 setInterval(() => hits.clear(), 60000);
 const ROUTES = { 'acct/register': register, 'acct/login': login, 'acct/logout': logout, 'acct/password': password, 'acct/save': save, 'acct/load': load,
-  'shop/checkout': checkout, 'shop/verify': verify, 'shop/grants': grants };
+  'shop/checkout': checkout, 'shop/verify': verify, 'shop/grants': grants, 'shop/redeem': redeem };
 function isAcctRoute(p) { return /^\/api\/(acct|shop|stripe)\//.test(p); }
 function handle(req, res) {
   const url = new URL(req.url, 'http://x'), route = url.pathname.replace(/^\/api\//, '');

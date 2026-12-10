@@ -38,6 +38,8 @@ Notes:
 ## Chat, live leaderboards and Mythics
 - **Room chat**: in online rooms, type anything in the chat panel on the left side of the screen (press Enter to start typing). Emojis you send show up in the chat too. Click the chat header to minimize it.
 - **Live**: tournament leaderboards update every few seconds and show golfers who are still on the course ("thru 4"). The home screen and Tournaments screen show how many golfers are online and a feed of big moments (aces, eagles, Mythic unboxings).
+- **Overall leaderboard**: Tournaments & Rankings → National Rankings ranks everyone by level and XP from every round they play. You can also sort by tournament points, handicap, rounds, birdies, aces or longest drive.
+- **Mystery Boxes**: Classic (Mystery, Premium, Lucky Dip), a box for each theme, and specialty boxes (Pet Carrier, Effects Orb, Club Locker).
 - **Locker**: press 👕 Locker on the home screen to swap hats, auras, pets, clubs, trails and more. Save up to 3 outfits.
 - **Mythic items**: the rarest cosmetics, including auras, dragons, a Phoenix and special titles. Get them from boxes (Premium Boxes guarantee one within 15 opens), the weekly Mythic Vault, prestige achievements, and Collection Book milestones.
 
@@ -66,6 +68,9 @@ Render's free disk is wiped every time the server restarts, so accounts need a r
 6. When you're ready for real money, finish Stripe's account activation (business details, bank account), switch to live mode, and replace both keys with the live ones (`sk_live_...` and a new live-mode webhook secret).
 
 Prices and pack contents are set in `PACKS` at the top of `accounts.js`.
+
+### Redeem codes
+Signed-in players can enter a code in **Pro Shop → 💳 Coin Store → Redeem a code**. Codes live in `CODES` in `accounts.js`, stored only as SHA-256 fingerprints, so reading the code (or this repo) doesn't reveal them. A code marked `owner: 'one'` locks to the first account that redeems it.
 
 ### How purchases are kept safe
 - Coins are only granted after Stripe confirms payment. Each checkout can only be credited once, even if both the webhook and the buyer's browser report it.
