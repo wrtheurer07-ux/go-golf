@@ -32,13 +32,24 @@ const STORE_ON = !!SK && PERSISTENT;
 if (SK && !PERSISTENT) console.warn('[store] STRIPE_SECRET_KEY is set but storage is temporary. The Coin Store stays OFF until you add Upstash or a persistent disk (see README).');
 
 // What can be bought. The server is the only place prices and rewards live.
+const SET_ITEMS = {
+  Cyber: ['acc:hat:Cyber Helmet', 'acc:glasses:Cyber Visor', 'acc:aura:Neon Grid', 'acc:pet:Cyber Cat', 'acc:trail:Glitch', 'acc:club:Plasma', 'acc:design:Circuit', 'acc:holeout:Glitch Out', 'acc:title:Netrunner'],
+  Samurai: ['acc:hat:Kabuto', 'acc:aura:Sakura Storm', 'acc:pet:Kitsune', 'acc:trail:Sakura', 'acc:club:Katana', 'acc:design:Yin Yang', 'acc:holeout:Dojo', 'acc:title:Ronin'],
+  Space: ['acc:hat:Space Helmet', 'acc:aura:Orbit', 'acc:pet:Alien Buddy', 'acc:trail:Rocket Fuel', 'acc:club:Meteorite', 'acc:design:Saturn', 'acc:holeout:Launch', 'acc:title:Space Cadet'],
+  Royal: ['acc:hat:Emperor Crown', 'acc:aura:Regal', 'acc:pet:Royal Lion', 'acc:trail:Gold Dust', 'acc:club:Royal Scepter', 'acc:design:Royal Seal', 'acc:holeout:Coronation', 'acc:title:Your Majesty'],
+};
 const PACKS = [
-  { id: 'founder', name: "Founder's Pack", icon: '👑', cents: 499, coins: 25000, once: true, items: ['acc:title:Founder', 'acc:aura:Founder', 'acc:club:Founder'], desc: '25,000 coins plus the Founder title, gold aura and black-and-gold clubs. Only once per account.' },
-  { id: 'c5', name: 'Handful of Coins', icon: '🪙', cents: 99, coins: 5000 },
-  { id: 'c16', name: 'Pouch of Coins', icon: '👛', cents: 299, coins: 16500, bonus: '+10% bonus' },
-  { id: 'c30', name: 'Bag of Coins', icon: '💰', cents: 499, coins: 30000, bonus: '+20% bonus', best: 'Popular' },
-  { id: 'c70', name: 'Chest of Coins', icon: '🧰', cents: 999, coins: 70000, bonus: '+40% bonus' },
-  { id: 'c160', name: 'Vault of Coins', icon: '🏦', cents: 1999, coins: 160000, bonus: '+60% bonus', best: 'Best value' },
+  { id: 'founder', name: "Founder's Pack", icon: '👑', cents: 499, coins: 12500, once: true, items: ['acc:title:Founder', 'acc:aura:Founder', 'acc:club:Founder'], desc: '12,500 coins plus the Founder title, gold aura and black-and-gold clubs. Only once per account.' },
+  { id: 'set:cyber', name: 'Cyber Set', icon: '🤖', theme: 'Cyber', cents: 499, coins: 0, once: true, items: SET_ITEMS.Cyber, desc: 'Cyber Helmet, Cyber Visor, Plasma clubs, Circuit ball, Glitch trail, Glitch Out hole-out, Netrunner title, plus the Mythic Neon Grid aura and Cyber Cat pet.' },
+  { id: 'set:samurai', name: 'Samurai Set', icon: '⛩️', theme: 'Samurai', cents: 499, coins: 0, once: true, items: SET_ITEMS.Samurai, desc: 'Kabuto helmet, Katana clubs, Yin Yang ball, Sakura trail, Dojo hole-out, Ronin title, plus the Mythic Sakura Storm aura and Kitsune pet.' },
+  { id: 'set:space', name: 'Space Set', icon: '🚀', theme: 'Space', cents: 499, coins: 0, once: true, items: SET_ITEMS.Space, desc: 'Space Helmet, Meteorite clubs, Saturn ball, Rocket Fuel trail, Launch hole-out, Space Cadet title, plus the Mythic Orbit aura and Alien Buddy pet.' },
+  { id: 'set:royal', name: 'Royal Set', icon: '👑', theme: 'Royal', cents: 499, coins: 0, once: true, items: SET_ITEMS.Royal, desc: 'Emperor Crown, Royal Scepter clubs, Royal Seal ball, Gold Dust trail, Coronation hole-out, Your Majesty title, plus the Mythic Regal aura and Royal Lion pet.' },
+  { id: 'set:all', name: 'All Four Legendary Sets', icon: '🌟', theme: 'Royal', cents: 1499, coins: 0, once: true, items: [].concat(SET_ITEMS.Cyber, SET_ITEMS.Samurai, SET_ITEMS.Space, SET_ITEMS.Royal), desc: 'Every piece of the Cyber, Samurai, Space and Royal sets (33 items, 8 Mythics). Save 25%.' },
+  { id: 'c5', name: 'Handful of Coins', icon: '🪙', cents: 99, coins: 2500 },
+  { id: 'c16', name: 'Pouch of Coins', icon: '👛', cents: 299, coins: 8250, bonus: '+10% bonus' },
+  { id: 'c30', name: 'Bag of Coins', icon: '💰', cents: 499, coins: 15000, bonus: '+20% bonus', best: 'Popular' },
+  { id: 'c70', name: 'Chest of Coins', icon: '🧰', cents: 999, coins: 35000, bonus: '+40% bonus' },
+  { id: 'c160', name: 'Vault of Coins', icon: '🏦', cents: 1999, coins: 80000, bonus: '+60% bonus', best: 'Best value' },
 ];
 const packById = id => PACKS.find(p => p.id === id);
 
@@ -162,7 +173,7 @@ async function stripe(method, p, params) {
 console.log('[store]', JSON.stringify({ stripeKey: SK ? (SK.startsWith('sk_live_') ? 'live' : SK.startsWith('sk_test_') ? 'test' : 'unrecognized') : 'missing', webhookSecret: WHSEC ? 'set' : 'missing', storage: USE_UP ? 'upstash' : PERSISTENT ? 'file' : 'temporary' }));
 function config() {
   return { ok: true, enabled: STORE_ON, accounts: PERSISTENT, test: SK.startsWith('sk_test'),
-    packs: PACKS.map(({ id, name, icon, cents, coins, bonus, best, once, items, desc }) => ({ id, name, icon, cents, coins, bonus, best, once, items, desc })) };
+    packs: PACKS.map(({ id, name, icon, cents, coins, bonus, best, once, items, desc, theme }) => ({ id, name, icon, cents, coins, bonus, best, once, items, desc, theme })) };
 }
 // Credit a paid Checkout Session exactly once.
 async function credit(sess) {
