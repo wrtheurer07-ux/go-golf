@@ -1,9 +1,36 @@
 # Fairway Legends ⛳
 
-A golf game that runs in the browser. Everything is in `index.html`, so there is nothing to build.
+A golf game that runs in the browser. It's plain HTML, CSS and JavaScript, so there is nothing to build or install.
+
+## Project structure
+| Path | What's in it |
+|---|---|
+| `index.html` | The page markup and the list of scripts, loaded in order |
+| `css/main.css` | Layout and component styles |
+| `css/theme.css` | The "retro clubhouse arcade" look: fonts, chunky buttons, motion, cursors |
+| `fonts/` | Self-hosted Pixelify Sans and Nunito (SIL Open Font License, see `fonts/OFL.txt`) |
+| `js/core/` | Shared helpers, preferences, profiles and saving, sound, game feel (shake/vibration) |
+| `js/data/` | Clubs and abilities, cosmetics catalogue, courses and hole generation |
+| `js/render/` | Drawing: golfer (poses, outfits, Forms), cosmetics, particles, the course and camera |
+| `js/game/` | Match state, physics, computer golfers, turn flow, input |
+| `js/ui/` | Screens: title, setup, customize, shop, locker, progression, boxes, hub, HUD, quality-of-life |
+| `js/net/` | Accounts and cloud saves, trading, tournaments, players online, online rooms and chat |
+| `js/main.js` | The main loop and start-up |
+| `server.js`, `accounts.js`, `league.js` | The Node server (never sent to browsers) |
+
+The scripts share one global scope and must stay in the order listed in `index.html`.
+The server sends the files compressed (Brotli/gzip) and uses ETags, so returning players only re-download files that changed.
+
+## Settings, controls and pause
+- **⚙️ Settings** (title screen corner, or the in-game menu): sound and volume, screen shake, vibration on phones, motion (Auto follows the device's Reduce Motion setting), graphics quality, retro cursor, first-round tips and computer-turn speed. Saved on the device.
+- **Pause:** Esc, P or ☰ Menu pauses a local round. Computer turns and the clock stop until you resume. Switching tabs or locking the phone also pauses. Online rounds can't pause for everyone.
+- **Keyboard:** press **?** to see every control, and **M** to mute.
+- **⚡ Quick Play** starts a round straight from the title screen with your last match settings.
+- **Personal bests:** your best score on each course (for each number of holes) shows on the course cards, and the results screen celebrates a new best.
+- **First-round tips** walk new players through aiming, clubs and the swing meter. Turn them back on in Settings.
 
 ## Play solo or on one device
-Open `index.html` in a browser. Up to 4 people can take turns on one device, with or without computer opponents.
+Run `node server.js` and open the address it prints (opening `index.html` directly also works, but the custom fonts may not load). Up to 4 people can take turns on one device, with or without computer opponents.
 
 ## Play online with friends
 Online play needs Node.js 18 or newer. No npm packages are required.
@@ -105,7 +132,7 @@ Forms are a new kind of cosmetic. Instead of adding an item, a Form turns your w
 Equip a Form from the Locker's Form tab or from Customize.
 
 ### Clubs with special abilities
-Eight Arcana clubs (35k–50k 🪙) each have a power that triggers on the shot:
+Eight Arcana clubs (200,000 🪙 each) each have a power that triggers on the shot:
 - **Phantom Driver**: the ball passes through trees.
 - **Stone Skipper**: the ball skips once across water.
 - **Eye of the Storm**: wind has no effect.

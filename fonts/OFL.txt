@@ -1,0 +1,1 @@
+Fonts: Nunito and Pixelify Sans, both from Google Fonts, licensed under the SIL Open Font License 1.1 (https://openfontlicense.org). Self-hosted so the game makes no third-party requests.

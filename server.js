@@ -5,7 +5,7 @@
 //   node server.js 3000       -> serves the game on port 3000
 //
 // Friends then open http://<this-computer's-address>:<port> in their browser.
-// The server serves index.html and relays game messages between players in the same room.
+// The server serves the game's files (index.html, css/, js/, fonts/) and relays game messages between players in the same room.
 // Each player's browser runs the game simulation. The room host also runs the computer golfers.
 'use strict';
 const http = require('http');
@@ -25,16 +25,48 @@ let nextId = 1;
 const server = http.createServer((req, res) => {
   if (accounts.isAcctRoute((req.url || '').split('?')[0])) return accounts.handle(req, res);
   if ((req.url || '').startsWith('/api/')) return handleApi(req, res);
-  let file = decodeURIComponent((req.url || '/').split('?')[0]);
+  let file;
+  try { file = decodeURIComponent((req.url || '/').split('?')[0]); } catch (e) { res.writeHead(400); return res.end('Bad request'); }
   file = file === '/' ? 'index.html' : file.slice(1);
-  // Only plain files from this folder, never paths that escape it.
-  if (!/^[\w.-]+\.(html|md)$/.test(file)) { res.writeHead(404); return res.end('Not found'); }
-  fs.readFile(path.join(ROOT, file), (err, data) => {
-    if (err) { res.writeHead(404); return res.end('Not found'); }
-    res.writeHead(200, { 'Content-Type': file.endsWith('.html') ? 'text/html; charset=utf-8' : 'text/plain; charset=utf-8', 'Cache-Control': 'no-cache' });
-    res.end(data);
-  });
+  // Only the game's own client files are served. Server code (server.js, accounts.js, league.js) never is.
+  if (!STATIC_OK.some(re => re.test(file))) { res.writeHead(404); return res.end('Not found'); }
+  const full = path.join(ROOT, file);
+  if (!full.startsWith(ROOT + path.sep)) { res.writeHead(404); return res.end('Not found'); }
+  serveStatic(req, res, full);
 });
+
+// ---- Static files: compressed once, cached in memory, revalidated with ETags ----
+const STATIC_OK = [/^[\w.-]+\.(html|md)$/, /^css\/[\w.-]+\.css$/, /^js\/(?:[a-z]+\/)?[\w.-]+\.js$/, /^fonts\/[\w.-]+\.woff2$/];
+const TYPES = { '.html': 'text/html; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.woff2': 'font/woff2' };
+const zlib = require('zlib');
+const fileCache = new Map();
+function serveStatic(req, res, full) {
+  fs.stat(full, (err, st) => {
+    if (err || !st.isFile()) { res.writeHead(404); return res.end('Not found'); }
+    let ent = fileCache.get(full);
+    if (!ent || ent.mtime !== st.mtimeMs || ent.size !== st.size) {
+      let data;
+      try { data = fs.readFileSync(full); } catch (e) { res.writeHead(404); return res.end('Not found'); }
+      const ext = path.extname(full);
+      const text = ext !== '.woff2';
+      ent = { mtime: st.mtimeMs, size: st.size, data, type: TYPES[ext] || 'application/octet-stream',
+        etag: '"' + crypto.createHash('sha1').update(data).digest('base64').slice(0, 20) + '"',
+        br: text ? zlib.brotliCompressSync(data, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 9 } }) : null,
+        gz: text ? zlib.gzipSync(data, { level: 9 }) : null,
+        cache: text ? 'no-cache' : 'public, max-age=31536000, immutable' };
+      fileCache.set(full, ent);
+    }
+    const head = { 'Content-Type': ent.type, 'Cache-Control': ent.cache, ETag: ent.etag, Vary: 'Accept-Encoding', 'X-Content-Type-Options': 'nosniff' };
+    if (req.headers['if-none-match'] === ent.etag) { res.writeHead(304, head); return res.end(); }
+    const ae = String(req.headers['accept-encoding'] || '');
+    let body = ent.data;
+    if (ent.br && /\bbr\b/.test(ae)) { body = ent.br; head['Content-Encoding'] = 'br'; }
+    else if (ent.gz && /\bgzip\b/.test(ae)) { body = ent.gz; head['Content-Encoding'] = 'gzip'; }
+    head['Content-Length'] = body.length;
+    res.writeHead(200, head);
+    res.end(req.method === 'HEAD' ? undefined : body);
+  });
+}
 
 server.on('upgrade', (req, sock) => {
   const key = req.headers['sec-websocket-key'];

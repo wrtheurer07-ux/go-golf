@@ -1,0 +1,164 @@
+/* Fairway Legends — "Retro Clubhouse Arcade" theme.
+   Layered on top of main.css: chunky outlined buttons that press down, hard drop shadows, a pixel display font,
+   springy motion and custom cursors. Turn motion off in Settings (or the device's Reduce Motion setting). */
+
+@font-face{font-family:'Pixelify Sans';src:url(../fonts/pixelify-sans.woff2) format('woff2');font-weight:400 700;font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Nunito';src:url(../fonts/nunito.woff2) format('woff2');font-weight:200 1000;font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --disp:'Pixelify Sans','Nunito',ui-rounded,system-ui,sans-serif;
+  --ink:#06100a;              /* the dark "cartoon outline" colour */
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --gold-deep:#b97a10;--gold-dark:#5c3d05;
+}
+html,body{font-family:'Nunito',ui-rounded,"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+*{scrollbar-width:thin;scrollbar-color:#3d6b4b transparent}
+::selection{background:#f2c14e;color:#2a1d00}
+:focus-visible{outline:3px dashed var(--gold);outline-offset:2px}
+button:focus:not(:focus-visible){outline:none}
+
+/* ---------- Display type ---------- */
+.logo,.mbox h2,.panel h2,.shop-head h2,.preview-col h2,#banner .t,.rar,.sect,.sec-h,.hub-me .lv,.ps-tier,.lk-tabs button{font-family:var(--disp)}
+.mbox h2,.panel h2,.shop-head h2{letter-spacing:.5px;text-shadow:0 3px 0 var(--ink)}
+.sect,.sec-h{letter-spacing:1.5px}
+
+/* ---------- Buttons: chunky, outlined, press down when tapped ---------- */
+button{font-weight:700;box-shadow:inset 0 -3px 0 rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.07),0 2px 0 rgba(0,0,0,.45);
+  transition:transform .18s var(--spring),box-shadow .15s,background-color .15s,filter .15s,opacity .15s}
+button:not(:disabled):hover{transform:translateY(-2px);box-shadow:inset 0 -3px 0 rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.1),0 4px 0 rgba(0,0,0,.45)}
+button:not(:disabled):active{transform:translateY(2px) scale(.98);box-shadow:inset 0 -1px 0 rgba(0,0,0,.3),0 0 0 rgba(0,0,0,.45);transition-duration:.05s}
+button.ghost{box-shadow:none}
+button.big,.card .buy.gold,.hub-btns .glow{font-family:var(--disp);letter-spacing:.6px;text-shadow:0 1px 0 rgba(255,255,255,.45);
+  box-shadow:inset 0 -4px 0 var(--gold-deep),inset 0 2px 0 rgba(255,255,255,.45),0 0 0 2px var(--ink),0 5px 0 2px var(--ink)}
+button.big{border-radius:12px;font-weight:700}
+button.big:not(:disabled):hover{filter:brightness(1.08);box-shadow:inset 0 -4px 0 var(--gold-deep),inset 0 2px 0 rgba(255,255,255,.5),0 0 0 2px var(--ink),0 7px 0 2px var(--ink)}
+button.big:not(:disabled):active{transform:translateY(4px);box-shadow:inset 0 -2px 0 var(--gold-deep),0 0 0 2px var(--ink),0 1px 0 2px var(--ink)}
+.title-btns{gap:16px}
+.title-btns button.big{margin-bottom:6px}
+.seg button.on,.tabs button.on{box-shadow:inset 0 -3px 0 var(--gold-deep),inset 0 1px 0 rgba(255,255,255,.4),0 2px 0 rgba(0,0,0,.45)}
+#btn-swing{font-size:19px}
+#btn-swing:not(:disabled):not(.skip){animation:swingReady 2.4s ease-in-out infinite}
+@keyframes swingReady{0%,100%{filter:none}50%{filter:brightness(1.12) saturate(1.1)}}
+
+/* ---------- Panels, modals, HUD cards: thick frame + hard drop shadow ---------- */
+.panel,.mbox{border:2px solid #2f5a3d;box-shadow:0 0 0 3px var(--ink),0 10px 0 3px var(--ink),0 30px 60px rgba(0,0,0,.6);
+  background-image:linear-gradient(180deg,rgba(255,255,255,.035),transparent 120px)}
+.hc{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 3px 0 var(--ink)}
+.card,.ccard{box-shadow:0 3px 0 var(--ink);transition:transform .22s var(--spring),box-shadow .2s,border-color .15s,background-color .15s}
+.lk-it{transition:transform .2s var(--spring),border-color .15s,box-shadow .2s}
+.kbd{font-family:var(--disp);box-shadow:0 2px 0 var(--ink)}
+#hub{border-width:2px;box-shadow:0 0 0 3px var(--ink),0 8px 0 3px var(--ink);background:linear-gradient(180deg,rgba(17,38,26,.92),rgba(8,20,12,.94))}
+.coins{box-shadow:0 2px 0 var(--ink)}
+
+/* Card hover: lift + gentle 3D tilt toward the pointer (tilt set by js/ui/fx.js on desktop only). */
+@media (hover:hover){
+  .card:hover,.ccard:hover{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px);box-shadow:0 8px 0 var(--ink),0 16px 24px rgba(0,0,0,.35);border-color:#4f8a62}
+  .card.on:hover,.ccard.on:hover{border-color:var(--gold)}
+  .lk-it:hover{transform:translateY(-3px);border-color:#4f8a62;box-shadow:0 5px 0 var(--ink)}
+}
+
+/* ---------- Title screen: logo with a chunky 3D extrude, mowing stripes, drifting pixel clouds ---------- */
+#scr-title{background:
+  repeating-linear-gradient(0deg,rgba(0,0,0,.07) 0 2px,transparent 2px 4px),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.022) 0 70px,rgba(0,0,0,.035) 70px 140px),
+  radial-gradient(ellipse at 50% 120%,#2f7a3a 0%,#173d20 45%,#0a170d 100%)}
+#scr-title::before,#scr-title::after{content:'';position:absolute;pointer-events:none;width:132px;height:48px;opacity:.12;image-rendering:pixelated;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 8' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M6 1h5v1h2v1h3v1h3v1h2v2H0V5h2V3h2V2h2z'/%3E%3C/svg%3E") center/contain no-repeat;
+  animation:cloudDrift 70s linear infinite}
+#scr-title::before{top:9%;left:-160px}
+#scr-title::after{top:22%;left:-160px;width:96px;height:35px;opacity:.08;animation-duration:105s;animation-delay:-40s}
+@keyframes cloudDrift{to{transform:translateX(calc(100vw + 320px))}}
+.title-card{position:relative;z-index:1}
+.logo{font-weight:700;font-size:68px;letter-spacing:1px;line-height:1.05;color:#f4fbf3;
+  text-shadow:0 3px 0 #2b6a37,0 6px 0 #1b4a25,0 9px 0 var(--ink),0 16px 22px rgba(0,0,0,.55);animation:logoBob 4s ease-in-out infinite}
+.logo span{color:var(--gold);text-shadow:0 3px 0 #c98d1a,0 6px 0 #8a5c0b,0 9px 0 var(--ink),0 16px 22px rgba(0,0,0,.55)}
+@keyframes logoBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.tag{font-weight:600}
+@media (max-width:720px){.logo{font-size:44px}}
+
+/* ---------- Motion: screens slide in, modals spring open, toasts pop ---------- */
+.screen.active{animation:scrIn .32s var(--ease-out)}
+@keyframes scrIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#modal.m-enter{animation:mFade .2s ease-out}
+#modal.m-enter>.mbox{animation:mPop .36s var(--spring)}
+@keyframes mFade{from{background:rgba(0,0,0,0)}}
+@keyframes mPop{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
+#toast{font-family:var(--disp);letter-spacing:.3px;border-width:2px;box-shadow:0 0 0 2px var(--ink),0 6px 0 2px var(--ink);transition:transform .35s var(--spring),opacity .2s}
+.note-card{border-width:2px;box-shadow:0 0 0 2px var(--ink),0 6px 0 2px var(--ink),0 12px 24px rgba(0,0,0,.45);animation:nin .45s var(--spring)}
+#banner.show .t{animation:bannerPop .55s var(--spring)}
+@keyframes bannerPop{0%{transform:scale(.4) rotate(-4deg)}60%{transform:scale(1.08) rotate(1deg)}100%{transform:none}}
+#banner .t{font-weight:700;letter-spacing:1px;text-shadow:0 3px 0 #2b6a37,0 6px 0 var(--ink),0 0 30px rgba(0,0,0,.6)}
+
+/* Impact flashes on the course (holed putts etc.) */
+#game-wrap::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;z-index:2}
+#game-wrap.fx-flash::after{background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.55),transparent 60%);animation:fxFlash .35s ease-out}
+#game-wrap.fx-gold::after{background:radial-gradient(circle at 50% 45%,rgba(255,213,107,.5),transparent 65%);animation:fxFlash .6s ease-out}
+@keyframes fxFlash{0%{opacity:1}100%{opacity:0}}
+
+/* ---------- Custom cursors (desktop only; off in Settings) ---------- */
+html.fancy-cursor,html.fancy-cursor body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 13 13' shape-rendering='crispEdges'%3E%3Cpath d='M1 1h1v1h1v1h1v1h1v1h1v1h1v1h1v1H6v1h1v1h1v2H7v-1H6v-1H5V9H4v1H3v1H1z' fill='%23eef5ee' stroke='%2306100a' stroke-width='.8' paint-order='stroke'/%3E%3C/svg%3E") 2 2,auto}
+html.fancy-cursor button:not(:disabled),html.fancy-cursor a,html.fancy-cursor .card,html.fancy-cursor .ccard,html.fancy-cursor .lk-it,html.fancy-cursor [data-c],html.fancy-cursor label,html.fancy-cursor #cv-meter{
+  cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 13 13' shape-rendering='crispEdges'%3E%3Cpath d='M1 1h1v1h1v1h1v1h1v1h1v1h1v1h1v1H6v1h1v1h1v2H7v-1H6v-1H5V9H4v1H3v1H1z' fill='%23f2c14e' stroke='%2306100a' stroke-width='.8' paint-order='stroke'/%3E%3Ccircle cx='10.2' cy='10.2' r='2' fill='%23fff' stroke='%2306100a' stroke-width='.6'/%3E%3C/svg%3E") 2 2,pointer}
+html.fancy-cursor #cv-course{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cg fill='%23fff' stroke='%2306100a' stroke-width='.7' paint-order='stroke'%3E%3Cpath d='M7 1h2v4H7zM7 11h2v4H7zM1 7h4v2H1zM11 7h4v2h-4z'/%3E%3C/g%3E%3Crect x='7.25' y='7.25' width='1.5' height='1.5' fill='%23f2c14e'/%3E%3C/svg%3E") 16 16,crosshair}
+html.fancy-cursor input,html.fancy-cursor textarea{cursor:text}
+html.fancy-cursor button:disabled{cursor:not-allowed}
+
+/* ---------- Reduce motion ---------- */
+html.reduce-motion *,html.reduce-motion *::before,html.reduce-motion *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+html.reduce-motion .card:hover,html.reduce-motion .ccard:hover{transform:none}
+
+/* ---------- Notifications: queued, tap to dismiss; on phones one at a time at the top ---------- */
+.note-card{pointer-events:auto;cursor:pointer}
+.note-card.out{opacity:0;transform:translateX(-110%);transition:opacity .35s,transform .35s var(--ease-out)}
+@media (max-width:720px),(hover:none){
+  #notes{left:10px;right:10px;top:calc(10px + env(safe-area-inset-top,0px));bottom:auto;align-items:center}
+  .note-card{width:min(420px,100%);animation:ninTop .45s var(--spring)}
+  .note-card.out{transform:translateY(-130%)}
+}
+@keyframes ninTop{from{transform:translateY(-130%);opacity:0}}
+
+/* ---------- Title corner buttons, Quick Play ---------- */
+#title-corner{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;display:flex;gap:8px;z-index:3}
+#title-corner button{width:44px;height:44px;padding:0;font-size:20px;border-radius:12px;background:#17301f;box-shadow:0 0 0 2px var(--ink),0 4px 0 2px var(--ink)}
+button.big.quick{background:linear-gradient(#8ef0a7,#38b45d);color:#062a12;box-shadow:inset 0 -4px 0 #1f7a3a,inset 0 2px 0 rgba(255,255,255,.5),0 0 0 2px var(--ink),0 5px 0 2px var(--ink)}
+button.big.quick small{display:block;font-family:'Nunito',sans-serif;font-size:11.5px;font-weight:800;letter-spacing:0;opacity:.8;margin-top:1px}
+button.big.quick:not(:disabled):hover{box-shadow:inset 0 -4px 0 #1f7a3a,inset 0 2px 0 rgba(255,255,255,.5),0 0 0 2px var(--ink),0 7px 0 2px var(--ink)}
+@media (max-width:720px){#title-corner{top:8px;right:8px;gap:6px}#title-corner button{width:40px;height:40px;font-size:18px}.title-card{padding-top:56px}}
+
+/* ---------- Settings & controls ---------- */
+.set-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #1f3a28;flex-wrap:wrap}
+.set-row label{font-weight:800}.set-row label small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+.set-row .seg button{padding:6px 11px}
+.set-row input[type=range]{flex:1;min-width:160px;max-width:260px;accent-color:var(--gold);padding:0;border:0;background:none}
+.key-grid{display:grid;gap:6px;margin:6px 0 10px}
+.key-row{display:grid;grid-template-columns:minmax(110px,auto) 1fr;gap:12px;align-items:center;padding:7px 10px;background:#0b1a10;border-radius:10px;box-shadow:0 2px 0 var(--ink)}
+.key-row>span:first-child{font-weight:800;white-space:nowrap}.key-row .kbd{font-size:13px;padding:1px 7px}
+@media (max-width:520px){.key-row{grid-template-columns:1fr}.key-row>span:first-child{white-space:normal}}
+
+/* ---------- Personal bests ---------- */
+.pb-badge{margin-top:8px;display:inline-block;font-family:var(--disp);font-size:13px;background:linear-gradient(#ffd56b,#e7a92b);color:#2a1d00;border-radius:999px;padding:4px 12px;box-shadow:0 0 0 2px var(--ink),0 3px 0 2px var(--ink);animation:pbPop .6s var(--spring) .5s both}
+.pb-badge.first{background:#24452f;color:#ffd56b}
+@keyframes pbPop{from{transform:scale(0) rotate(-8deg);opacity:0}}
+.pb-line{font-size:11px;font-weight:800;color:#ffd56b;margin-top:2px}
+
+/* ---------- First-round tips ---------- */
+#coach{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:min(440px,calc(100% - 24px));z-index:6;background:linear-gradient(#1d3a26,#11261a);border:2px solid var(--gold);border-radius:14px;padding:10px 14px;
+  box-shadow:0 0 0 2px var(--ink),0 6px 0 2px var(--ink),0 14px 30px rgba(0,0,0,.5);animation:mPop .4s var(--spring);font-size:14px}
+#coach .co-h{display:flex;justify-content:space-between;align-items:center;font-family:var(--disp);font-size:16px;color:var(--gold)}#coach .co-h span{font-size:12px;color:var(--mut)}
+#coach .co-d{margin:4px 0 8px;line-height:1.45}
+#coach .co-b{display:flex;justify-content:flex-end;gap:8px}#coach .co-b button{padding:6px 14px;font-size:14px}
+.hole-card .hn b{font-family:"Nunito",sans-serif;font-weight:900}
+/* During a round, notifications sit above the swing meter so they never cover it. */
+@media (min-width:721px) and (hover:hover){body:has(#scr-game.active) #notes{bottom:112px}}
+@media (max-width:720px),(hover:none){body:has(#scr-game.active) #notes{top:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px))}}
+/* Phone title screen: compact two-column button grid with Quick Play as the hero button. */
+@media (max-width:720px){
+  .title-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;max-width:420px;margin:0 auto}
+  .title-btns button.big{margin:0;padding:12px 8px;font-size:15px;line-height:1.2}
+  #btn-quick{grid-column:1/-1;order:-1;font-size:18px;padding:13px 10px}
+  .tag{font-size:14px;margin-bottom:18px}
+}
+@media (max-width:720px){.hub-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hub-btns>*{margin:0;padding:9px 6px;font-size:13.5px}}
