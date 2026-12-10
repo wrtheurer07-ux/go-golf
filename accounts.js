@@ -65,6 +65,8 @@ const packById = id => PACKS.find(p => p.id === id);
 // owner: 'one' locks a code to the first account that redeems it.
 const CODES = [
   { h: '640c17d9696ec68ce6c5dd224daa43f59d9121478c5e324d9b3cb8263bd5813e', id: 'everything', name: 'Everything Code', coins: 1000000, all: true, owner: 'one' },
+  // owner 'each': every account can redeem it once.
+  { h: '31a16e131d088bf1a1c4ef1867a773794ff42e5b59ac6e1fc65264bfd84befa6', id: 'gift50k', name: 'Gift Code', coins: 50000, owner: 'each' },
 ];
 const normCode = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 
@@ -236,6 +238,7 @@ async function redeem(m) {
     if (!first && (await kv.get('code:' + code.id)) !== acct.id) return { err: 'That code has already been used by another account.' };
   }
   const list = await kv.list('grants:' + acct.id), again = list.some(g => g.code === code.id);
+  if (again && code.owner === 'each') return { err: "You've already redeemed this code on this account." };
   // Redeeming again on the same account re-unlocks anything added to the game since, without more coins.
   await kv.push('grants:' + acct.id, { id: 'code:' + code.id + ':' + now, code: code.id, name: code.name, coins: again ? 0 : code.coins, items: code.items || [], all: !!code.all, at: now });
   console.log('[store] code', code.id, 'redeemed by', acct.id);

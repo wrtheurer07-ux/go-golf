@@ -44,6 +44,7 @@ Notes:
 - **Mythics**: every coin box has a 0.5% Mythic chance. The Coin Store's **Mythic Box** ($1.99) always gives a Mythic you don't own, with each remaining one equally likely.
 - **Locker**: press 👕 Locker on the home screen to swap hats, auras, pets, clubs, trails and more. Save up to 3 outfits.
 - **Mythic items**: the rarest cosmetics, including auras, dragons, a Phoenix and special titles. Get them from boxes (0.5% chance), the weekly Mythic Vault (50,000 coins), prestige achievements, and Collection Book milestones.
+- **Skin effects**: a cosmetic category that changes your golfer's actual skin: Frostbite, Zombie, Deep Sea, Gold Plated, Chrome, and the Mythic **Holographic** skin, which shimmers through rainbow colors.
 - **Coin economy**: tuned so a dedicated player (about 3 rounds plus the daily challenges) earns roughly 1,000 coins a day and a casual player (1 round) roughly 300. That's about a Mystery Box a day, a Premium or Legendary set box every 3 to 4 days, and the Vault in about 7 weeks.
 
 ## Accounts, cloud saves and the Coin Store (real money)
@@ -73,7 +74,7 @@ Render's free disk is wiped every time the server restarts, so accounts need a r
 Prices and pack contents are set in `PACKS` at the top of `accounts.js`.
 
 ### Redeem codes
-Signed-in players can enter a code in **Pro Shop → 💳 Coin Store → Redeem a code**. Codes live in `CODES` in `accounts.js`, stored only as SHA-256 fingerprints, so reading the code (or this repo) doesn't reveal them. A code marked `owner: 'one'` locks to the first account that redeems it.
+Signed-in players can enter a code in **Pro Shop → 💳 Coin Store → Redeem a code**. Codes live in `CODES` in `accounts.js`, stored only as SHA-256 fingerprints, so reading the code (or this repo) doesn't reveal them. A code marked `owner: 'one'` locks to the first account that redeems it. A code marked `owner: 'each'` works once on every account (the 50,000-coin gift code works this way).
 
 ### How purchases are kept safe
 - Coins are only granted after Stripe confirms payment. Each checkout can only be credited once, even if both the webhook and the buyer's browser report it.
