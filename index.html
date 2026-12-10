@@ -237,6 +237,7 @@
   .st-fine{margin-top:14px;font-size:12px}.shake{animation:shk .4s}@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
   .redeem{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;padding:10px 14px;border-radius:12px;background:#0b1a10;border:1px dashed #5fd17a}.redeem input{flex:1;min-width:180px;padding:9px 12px;border-radius:10px;border:1px solid #2b4d36;background:#06110a;color:#eef5ee;font-size:15px;letter-spacing:1px;text-transform:uppercase}
   .lgt th.hot,.lgt td.hot{background:rgba(255,213,107,.12);color:#ffd56b}
+  .st-myth{background:linear-gradient(#1a0820,#0b0f2a) padding-box,linear-gradient(90deg,#ff4fd8,#fde047,#5eead4,#a78bfa,#ff4fd8) border-box;background-size:auto,300% 100%}.st-myth .buy{font-size:17px}
   .st-sets{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin-top:10px}.st-set canvas{display:block;margin:0 auto 6px;border-radius:12px}.st-set .buy{font-size:16px}.st-all{border:2px solid #ffd56b;box-shadow:0 0 18px rgba(255,213,107,.3)}
   .locker{width:min(980px,96vw)}.lk-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}.lk-head h2{margin:0}.lk-head #lk-x{margin-left:auto}
   .lk-body{display:flex;gap:18px;align-items:flex-start}.lk-left{flex:none;width:260px}.lk-left canvas{border-radius:14px;border:1px solid #2b4d36;display:block}
@@ -539,14 +540,14 @@ const BELTS=['#1f1f1f','#7c4a24','#f4f4f4','#1e3a8a','#b91c1c'];
 const GLOVES=['#ffffff','#111111','#e63946','#2563eb','#f2c14e'];
 const SOCKS=['#ffffff','#111111','#e63946','#1d4ed8','#16a34a'];
 const BALLS=['#ffffff','#facc15','#f97316','#ec4899','#22d3ee','#a3e635'];
-const ACC_THEMES={Classic:'⛳',Holiday:'🎄',Spooky:'🎃',Sports:'🏈',Party:'🎉',Spring:'🌷',Tropical:'🌴',Fantasy:'🐉',Cyber:'🤖',Samurai:'⛩️',Space:'🚀',Royal:'👑'};
+const ACC_THEMES={Classic:'⛳',Holiday:'🎄',Spooky:'🎃',Sports:'🏈',Party:'🎉',Spring:'🌷',Tropical:'🌴',Fantasy:'🐉',Cyber:'🤖',Samurai:'⛩️',Space:'🚀',Royal:'👑',Inferno:'🔥',Arcade:'🕹️',Candy:'🍭'};
 const ACC={
  hat:[['None',0],['Cap',0],['Visor',0],['Bucket',0],['Fedora',0],['Headband',100],['Beanie',150],['Tam',250],['Panama',300],['Flat Cap',350],['Cowboy',400],['Chef Hat',350],['Cat Ears',300,'Party'],['Shark Hat',700,'Tropical'],
   ['Santa Hat',400,'Holiday'],['Elf Hat',350,'Holiday'],['Antlers',450,'Holiday'],['Witch Hat',450,'Spooky'],['Devil Horns',350,'Spooky'],
   ['Backwards Cap',150,'Sports'],['Football Helmet',700,'Sports'],['Party Hat',250,'Party'],['Top Hat',500,'Party'],['Propeller Cap',300,'Party'],
   ['Bunny Ears',300,'Spring'],['Flower Crown',350,'Spring'],['Leprechaun',450,'Spring'],['Straw Hat',200,'Tropical'],
   ['Pirate Hat',600,'Fantasy'],['Viking Helmet',800,'Fantasy'],['Wizard Hat',900,'Fantasy'],['Halo',1200,'Fantasy'],['Crown',3000,'Fantasy'],
-  ['Cyber Helmet',null,'Cyber','box'],['Kabuto',null,'Samurai','box'],['Space Helmet',null,'Space','box'],['Emperor Crown',null,'Royal','box']],
+  ['Cyber Helmet',null,'Cyber','box'],['Kabuto',null,'Samurai','box'],['Space Helmet',null,'Space','box'],['Emperor Crown',null,'Royal','box'],['Flame Crown',null,'Inferno','box'],['Gamer Headset',null,'Arcade','box'],['Cupcake Hat',null,'Candy','box']],
  glasses:[['None',0],['Shades',0],['Retro',150],['Aviators',250],['Monocle',500],['Candy Specs',350,'Holiday'],['Glow Eyes',600,'Spooky'],['Sport Wraps',350,'Sports'],['Ski Goggles',400,'Sports'],
   ['Star Shades',600,'Party'],['3D Glasses',250,'Party'],['Pixel Shades',700,'Party'],['Heart Shades',300,'Spring'],['Snorkel Mask',350,'Tropical'],['Eyepatch',200,'Fantasy'],['Cyber Visor',null,'Cyber','box']],
  face:[['None',0],['Freckles',50],['Red Nose',250,'Holiday'],['Snowflake',200,'Holiday'],['Skull Paint',600,'Spooky'],['Stitches',300,'Spooky'],['Eye Black',100,'Sports'],['Team Stripes',200,'Sports'],
@@ -559,17 +560,17 @@ const ACC={
   ['Pumpkins',350,'Spooky'],['Skeleton',600,'Spooky'],['Jersey',400,'Sports'],['Racing Stripes',300,'Sports'],['Stars & Stripes',450,'Party'],['Tie-Dye',450,'Party'],['Flames',600,'Party'],
   ['Hearts',300,'Spring'],['Shamrocks',300,'Spring'],['Hawaiian',500,'Tropical'],['Galaxy',800,'Fantasy']],
  extra:[['None',0],['Wristband',100],['Towel',150],['Watch',200],['Smart Watch',300],['Gold Chain',600],['Holly Pin',150,'Holiday'],['Sweatbands',150,'Sports'],['Friendship Bands',200,'Party']],
- trail:[['Classic',0],['Sparkle',300],['Fire',700],['Lightning',900],['Rainbow',1200],['Snowfall',600,'Holiday'],['Candy Cane',500,'Holiday'],['Bats',700,'Spooky'],['Confetti',600,'Party'],['Hearts',500,'Spring'],['Bubbles',500,'Tropical'],['Stars',700,'Fantasy'],['Comet',1500,'Fantasy'],['Music Notes',600,'Party'],['Money',900],['Shooting Stars',null,'Fantasy','box','M'],['Crown Jewels',null,null,'ach:major','M'],['Glitch',null,'Cyber','box'],['Sakura',null,'Samurai','box'],['Rocket Fuel',null,'Space','box'],['Gold Dust',null,'Royal','box']],
+ trail:[['Classic',0],['Sparkle',300],['Fire',700],['Lightning',900],['Rainbow',1200],['Snowfall',600,'Holiday'],['Candy Cane',500,'Holiday'],['Bats',700,'Spooky'],['Confetti',600,'Party'],['Hearts',500,'Spring'],['Bubbles',500,'Tropical'],['Stars',700,'Fantasy'],['Comet',1500,'Fantasy'],['Music Notes',600,'Party'],['Money',900],['Shooting Stars',null,'Fantasy','box','M'],['Crown Jewels',null,null,'ach:major','M'],['Glitch',null,'Cyber','box'],['Sakura',null,'Samurai','box'],['Rocket Fuel',null,'Space','box'],['Gold Dust',null,'Royal','box'],['Ember',null,'Inferno','box'],['8-Bit',null,'Arcade','box'],['Sprinkles',null,'Candy','box']],
  celebrate:[['Fist Pump',0],['Hat Tip',200],['Arms Up',250],['Bow',300],['Shimmy',600],['Club Twirl',900],['Flex',400,'Sports'],['Dab',400,'Party'],['Robot',500,'Party']],
- design:[['Plain',0],['Stripe',100],['Smiley',250],['Moon',400],['Watermelon',300,'Tropical'],['Beach Ball',400,'Tropical'],['Soccer',400,'Sports'],['Basketball',400,'Sports'],['Baseball',350,'Sports'],['8-Ball',500,'Party'],['Disco',900,'Party'],['Pumpkin',400,'Spooky'],['Eyeball',600,'Spooky'],['Ornament',400,'Holiday'],['Flower',350,'Spring'],['Planet',1200,'Fantasy'],['Galaxy',null,'Fantasy','box'],['Gold',null,null,'lvl:25'],['Fireball',null,null,'box','M'],['Crystal',null,null,'box','M'],['Circuit',null,'Cyber','box'],['Yin Yang',null,'Samurai','box'],['Saturn',null,'Space','box'],['Royal Seal',null,'Royal','box']],
- club:[['Stock',0],['Black Out',400],['Wooden',500],['Copper',600],['Bone',600,'Spooky'],['Pumpkin Spice',500,'Spooky'],['Candy Cane',500,'Holiday'],['Team Colors',500,'Sports'],['Seashell',500,'Tropical'],['Gold',2500],['Rainbow',1800,'Party'],['Neon',null,null,'lvl:8'],['Diamond',null,null,'lvl:20'],['Lightsaber',null,'Fantasy','box'],['Molten Lava',null,null,'box','M'],['Cosmic',null,'Fantasy','box','M'],['Founder',null,null,'shop:founder'],['Plasma',null,'Cyber','box'],['Katana',null,'Samurai','box'],['Meteorite',null,'Space','box'],['Royal Scepter',null,'Royal','box']],
- holeout:[['Confetti',0],['Hearts',400,'Spring'],['Flowers',400,'Spring'],['Snow Burst',400,'Holiday'],['Bat Swarm',500,'Spooky'],['Touchdown',500,'Sports'],['Balloons',600,'Party'],['Tiki Party',500,'Tropical'],['Fireworks',1200,'Party'],['Coin Shower',1500],['Dragon Fire',2000,'Fantasy'],['Pizza Party',null,'Party','lvl:12'],['Rainbow Stars',null,'Fantasy','lvl:15'],['Black Hole',null,'Fantasy','box'],['Meteor Shower',null,'Fantasy','box','M'],['Golden Crowns',null,null,'book:75','M'],['Glitch Out',null,'Cyber','box'],['Dojo',null,'Samurai','box'],['Launch',null,'Space','box'],['Coronation',null,'Royal','box']],
+ design:[['Plain',0],['Stripe',100],['Smiley',250],['Moon',400],['Watermelon',300,'Tropical'],['Beach Ball',400,'Tropical'],['Soccer',400,'Sports'],['Basketball',400,'Sports'],['Baseball',350,'Sports'],['8-Ball',500,'Party'],['Disco',900,'Party'],['Pumpkin',400,'Spooky'],['Eyeball',600,'Spooky'],['Ornament',400,'Holiday'],['Flower',350,'Spring'],['Planet',1200,'Fantasy'],['Galaxy',null,'Fantasy','box'],['Gold',null,null,'lvl:25'],['Fireball',null,null,'box','M'],['Crystal',null,null,'box','M'],['Circuit',null,'Cyber','box'],['Yin Yang',null,'Samurai','box'],['Saturn',null,'Space','box'],['Royal Seal',null,'Royal','box'],['Magma',null,'Inferno','box'],['Pixel Heart',null,'Arcade','box'],['Gumball',null,'Candy','box']],
+ club:[['Stock',0],['Black Out',400],['Wooden',500],['Copper',600],['Bone',600,'Spooky'],['Pumpkin Spice',500,'Spooky'],['Candy Cane',500,'Holiday'],['Team Colors',500,'Sports'],['Seashell',500,'Tropical'],['Gold',2500],['Rainbow',1800,'Party'],['Neon',null,null,'lvl:8'],['Diamond',null,null,'lvl:20'],['Lightsaber',null,'Fantasy','box'],['Molten Lava',null,null,'box','M'],['Cosmic',null,'Fantasy','box','M'],['Founder',null,null,'shop:founder'],['Plasma',null,'Cyber','box'],['Katana',null,'Samurai','box'],['Meteorite',null,'Space','box'],['Royal Scepter',null,'Royal','box'],['Obsidian',null,'Inferno','box'],['Arcade',null,'Arcade','box'],['Candy Swirl',null,'Candy','box']],
+ holeout:[['Confetti',0],['Hearts',400,'Spring'],['Flowers',400,'Spring'],['Snow Burst',400,'Holiday'],['Bat Swarm',500,'Spooky'],['Touchdown',500,'Sports'],['Balloons',600,'Party'],['Tiki Party',500,'Tropical'],['Fireworks',1200,'Party'],['Coin Shower',1500],['Dragon Fire',2000,'Fantasy'],['Pizza Party',null,'Party','lvl:12'],['Rainbow Stars',null,'Fantasy','lvl:15'],['Black Hole',null,'Fantasy','box'],['Meteor Shower',null,'Fantasy','box','M'],['Golden Crowns',null,null,'book:75','M'],['Glitch Out',null,'Cyber','box'],['Dojo',null,'Samurai','box'],['Launch',null,'Space','box'],['Coronation',null,'Royal','box'],['Eruption',null,'Inferno','box'],['High Score',null,'Arcade','box'],['Sweet Treats',null,'Candy','box']],
  pet:[['None',0],['Puppy',800],['Kitty',800],['Red Panda',1500],['Bunny',900,'Spring'],['Reindeer',1200,'Holiday'],['Penguin',1000,'Holiday'],['Black Cat',900,'Spooky'],['Parrot',1200,'Tropical'],['Baby Dragon',4000,'Fantasy'],['Duck',null,null,'lvl:5'],['Gopher',null,null,'ach:chall25'],['Golden Retriever',null,null,'ach:streak7'],['Robot Dog',null,'Party','box'],['Unicorn',null,'Fantasy','lvl:30'],['Ice Dragon',null,'Holiday','box','M'],['Phoenix',null,'Fantasy','ach:streak30','M'],['Golden Dragon',null,'Fantasy','lvl:40','M'],
-  ['Cyber Cat',null,'Cyber','box','M'],['Kitsune',null,'Samurai','box','M'],['Alien Buddy',null,'Space','box','M'],['Royal Lion',null,'Royal','box','M']],
+  ['Cyber Cat',null,'Cyber','box','M'],['Kitsune',null,'Samurai','box','M'],['Alien Buddy',null,'Space','box','M'],['Royal Lion',null,'Royal','box','M'],['Lava Pup',null,'Inferno','box','M'],['Pixel Pup',null,'Arcade','box','M'],['Gummy Bear',null,'Candy','box','M']],
  aura:[['None',0],['Sparkle Ring',600],['Hearts',900,'Spring'],['Golden Glow',2500],['Frost',null,'Holiday','box'],['Flame',null,null,'box','M'],['Galaxy',null,'Fantasy','box','M'],['Rainbow',null,'Party','box','M'],['Shadow',null,'Spooky','box','M'],['Lightning',null,null,'ach:ace3','M'],['Celestial',null,null,'book:100','M'],['Founder',null,null,'shop:founder'],
-  ['Neon Grid',null,'Cyber','box','M'],['Sakura Storm',null,'Samurai','box','M'],['Orbit',null,'Space','box','M'],['Regal',null,'Royal','box','M']],
+  ['Neon Grid',null,'Cyber','box','M'],['Sakura Storm',null,'Samurai','box','M'],['Orbit',null,'Space','box','M'],['Regal',null,'Royal','box','M'],['Hellfire',null,'Inferno','box','M'],['Power-Up',null,'Arcade','box','M'],['Sugar Rush',null,'Candy','box','M']],
  title:[['None',0],['Rookie',0],['Grip It & Rip It',300],['Fairway Finder',400],['Sandbagger',400],['Putt Wizard',600],['The Shark',1500],['Holiday Hero',400,'Holiday'],['Ghoul of the Greens',500,'Spooky'],['MVP',600,'Sports'],['Party Starter',400,'Party'],['Lucky Charm',400,'Spring'],['Island Time',400,'Tropical'],['Dragon Tamer',1200,'Fantasy'],
-  ['Weekend Warrior',null,null,'lvl:2'],['Rising Star',null,null,'lvl:10'],['Club Pro',null,null,'lvl:20'],['Living Legend',null,null,'lvl:30'],['Ace',null,null,'ach:ace'],['Bomber',null,null,'ach:drive300'],['Birdie Hunter',null,null,'ach:birdie50'],['Heater',null,null,'ach:fire'],['Legend Slayer',null,null,'ach:legend'],['Globetrotter',null,null,'ach:courses'],['Champion',null,null,'ach:champ'],['Grinder',null,null,'ach:round50'],['Fashionista',null,null,'ach:collect30'],['High Roller',null,null,'ach:rich'],['Lucky',null,null,'box'],['Mythic',null,null,'box','M'],['The GOAT',null,null,'ach:chall100','M'],['Untouchable',null,null,'ach:flawless','M'],['Major Champion',null,null,'ach:major','M'],['Ace Machine',null,null,'ach:ace3','M'],['Founder',null,null,'shop:founder'],['Netrunner',null,'Cyber','box'],['Ronin',null,'Samurai','box'],['Space Cadet',null,'Space','box'],['Your Majesty',null,'Royal','box']],
+  ['Weekend Warrior',null,null,'lvl:2'],['Rising Star',null,null,'lvl:10'],['Club Pro',null,null,'lvl:20'],['Living Legend',null,null,'lvl:30'],['Ace',null,null,'ach:ace'],['Bomber',null,null,'ach:drive300'],['Birdie Hunter',null,null,'ach:birdie50'],['Heater',null,null,'ach:fire'],['Legend Slayer',null,null,'ach:legend'],['Globetrotter',null,null,'ach:courses'],['Champion',null,null,'ach:champ'],['Grinder',null,null,'ach:round50'],['Fashionista',null,null,'ach:collect30'],['High Roller',null,null,'ach:rich'],['Lucky',null,null,'box'],['Mythic',null,null,'box','M'],['The GOAT',null,null,'ach:chall100','M'],['Untouchable',null,null,'ach:flawless','M'],['Major Champion',null,null,'ach:major','M'],['Ace Machine',null,null,'ach:ace3','M'],['Founder',null,null,'shop:founder'],['Netrunner',null,'Cyber','box'],['Ronin',null,'Samurai','box'],['Space Cadet',null,'Space','box'],['Your Majesty',null,'Royal','box'],['Inferno',null,'Inferno','box'],['Player One',null,'Arcade','box'],['Sweet Tooth',null,'Candy','box']],
 };
 const ACC_SETS=[
  {name:'Holiday Cheer',theme:'Holiday',items:{hat:'Santa Hat',pattern:'Ugly Sweater',neck:'Winter Scarf',face:'Red Nose',back:'Gift Sack',trail:'Snowfall'}},
@@ -1043,6 +1044,13 @@ function drawHatX(c,h){const t=T_();
   if(h==='Space Helmet'){c.fillStyle='#e5e7eb';rr(c,-19,7,38,6,3);c.fill();c.fillStyle='#94a3b8';c.fillRect(-19,9,38,1.2);const g=c.createRadialGradient(-7,-12,2,0,-2,23);g.addColorStop(0,'rgba(255,255,255,.35)');g.addColorStop(.7,'rgba(147,197,253,.12)');g.addColorStop(1,'rgba(96,165,250,.38)');c.fillStyle=g;c.beginPath();c.arc(0,-2,22,0,TAU);c.fill();c.strokeStyle='rgba(226,232,240,.95)';c.lineWidth=1.8;c.stroke();c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=2.2;c.beginPath();c.arc(0,-2,18,Math.PI*1.15,Math.PI*1.42);c.stroke();circ(c,15,8,1.7,(t*2%1)<.5?'#ef4444':'#22c55e');return true}
   if(h==='Emperor Crown'){c.fillStyle='#6b21a8';c.beginPath();c.arc(0,-11,12,Math.PI,0);c.fill();const g=c.createLinearGradient(0,-36,0,-6);g.addColorStop(0,'#fff7cc');g.addColorStop(.5,'#f2c14e');g.addColorStop(1,'#a16207');c.fillStyle=g;c.beginPath();c.moveTo(-16,-6);c.lineTo(-17,-24);c.lineTo(-10,-15);c.lineTo(-6,-30);c.lineTo(0,-17);c.lineTo(6,-30);c.lineTo(10,-15);c.lineTo(17,-24);c.lineTo(16,-6);c.closePath();c.fill();
     c.fillStyle='#a16207';rr(c,-16.5,-10,33,4.5,2);c.fill();[[-10,-7.8,'#dc2626'],[0,-7.8,'#2563eb'],[10,-7.8,'#16a34a']].forEach(([x,y,cl])=>circ(c,x,y,1.9,cl));[[-17,-25],[-6,-31],[6,-31],[17,-25]].forEach(([x,y])=>circ(c,x,y,1.9,'#fff'));c.globalAlpha=.6+Math.sin(t*4)*.4;c.fillStyle='#fff';starP(c,-6,-31,4,1,4);c.fill();c.globalAlpha=1;return true}
+  if(h==='Flame Crown'){const g=c.createLinearGradient(0,-14,0,-6);g.addColorStop(0,'#fbbf24');g.addColorStop(1,'#92400e');c.fillStyle=g;rr(c,-15,-12,30,6,2);c.fill();
+    for(let k=0;k<5;k++){const x=-12+k*6,hh=(k%2?14:20)+Math.sin(t*9+k*1.7)*2.5,fg=c.createLinearGradient(0,-12-hh,0,-12);fg.addColorStop(0,'rgba(254,240,138,.95)');fg.addColorStop(.5,'#f97316');fg.addColorStop(1,'#dc2626');c.fillStyle=fg;c.beginPath();c.moveTo(x-3.6,-12);c.quadraticCurveTo(x-4,-12-hh*.6,x+Math.sin(t*7+k)*1.6,-12-hh);c.quadraticCurveTo(x+4,-12-hh*.6,x+3.6,-12);c.fill()}circ(c,-7,-9,1.6,'#dc2626');circ(c,0,-9,1.8,'#fde047');circ(c,7,-9,1.6,'#dc2626');return true}
+  if(h==='Gamer Headset'){const hue=(t*120)%360;c.strokeStyle='#1f2937';c.lineWidth=3.4;c.beginPath();c.arc(0,-2,17,Math.PI*1.05,Math.PI*1.95);c.stroke();c.strokeStyle=`hsl(${hue},95%,60%)`;c.lineWidth=1;c.beginPath();c.arc(0,-2,17,Math.PI*1.2,Math.PI*1.8);c.stroke();
+    for(const d of[-1,1]){c.fillStyle='#111827';rr(c,d*17-4.5,-6,9,13,3.5);c.fill();c.fillStyle=`hsl(${(hue+(d>0?180:0))%360},95%,60%)`;rr(c,d*17-2.6,-3.4,5.2,7.6,2);c.fill()}c.strokeStyle='#374151';c.lineWidth=1.4;c.beginPath();c.moveTo(-17,5);c.quadraticCurveTo(-15,13,-6,13);c.stroke();circ(c,-6,13,2,'#111827');return true}
+  if(h==='Cupcake Hat'){c.fillStyle='#f9a8d4';c.beginPath();c.moveTo(-13,-6);c.lineTo(-10,-16);c.lineTo(10,-16);c.lineTo(13,-6);c.closePath();c.fill();c.strokeStyle='#ec4899';c.lineWidth=1;for(let x=-9;x<=9;x+=4.5){c.beginPath();c.moveTo(x*1.2,-6);c.lineTo(x,-16);c.stroke()}
+    for(const[x,y,r]of[[-8,-19,6],[8,-19,6],[0,-21,7.5],[0,-28,5.5]])circ(c,x,y,r,'#fff1f2');for(let k=0;k<10;k++){c.fillStyle=['#f43f5e','#facc15','#38bdf8','#a3e635'][k%4];c.save();c.translate(-8+((k*37)%17),-28+((k*13)%12));c.rotate(k);c.fillRect(-1.6,-.5,3.2,1);c.restore()}
+    circ(c,0,-35.5,3.2,'#dc2626');circ(c,-1,-36.5,1,'#fecaca');c.strokeStyle='#15803d';c.lineWidth=.9;c.beginPath();c.moveTo(0,-38.5);c.quadraticCurveTo(2,-42,4.5,-42);c.stroke();return true}
   return false}
 function drawGlassesX(c,g){if(g==='Cyber Visor'){const t=T_();c.shadowColor='#22d3ee';c.shadowBlur=6;const gr=c.createLinearGradient(-15,0,15,0);gr.addColorStop(0,'rgba(34,211,238,.92)');gr.addColorStop(1,'rgba(232,121,249,.92)');c.fillStyle=gr;rr(c,-15.5,-4.5,31,7,3.5);c.fill();c.shadowBlur=0;c.fillStyle='rgba(255,255,255,.85)';c.fillRect(-14+((t*22)%27),-4,1.6,6);c.fillStyle='#0f172a';c.fillRect(-16.5,-1.5,1.6,2.2);c.fillRect(15,-1.5,1.6,2.2);return true}return false}
 function drawGlasses(c,L){
@@ -1283,6 +1291,9 @@ const CLUB_FINISH={
  Neon:{shaft:'#39ff14',glow:'#39ff14',wood:['#d9ffcc','#22c55e','#064e3b'],iron:['#eaffe0','#86efac','#16a34a'],put:['#4ade80','#065f46'],grip:'#111111'},
  Rainbow:{rainbow:1},
  Lightsaber:{shaft:'#bfdbfe',glow:'#3b82f6',wood:['#dbeafe','#60a5fa','#1e3a8a'],iron:['#ffffff','#bfdbfe','#3b82f6'],put:['#60a5fa','#1e3a8a'],grip:'#9ca3af'},
+ Obsidian:{shaft:'#0c0a09',glow:'#dc2626',wood:['#57534e','#1c1917','#000000'],iron:['#78716c','#292524','#0c0a09'],put:['#44403c','#000000'],grip:'#7f1d1d',lava:1},
+ Arcade:{shaft:'#111827',glow:'#a3e635',wood:['#d9f99d','#84cc16','#1e1b4b'],iron:['#ecfccb','#a3e635','#3730a3'],put:['#84cc16','#1e1b4b'],grip:'#7c3aed',sparkle:1},
+ 'Candy Swirl':{shaft:'#fce7f3',stripe:'#ec4899',wood:['#fbcfe8','#f472b6','#9d174d'],iron:['#ffffff','#fbcfe8','#f472b6'],put:['#f9a8d4','#9d174d'],grip:'#38bdf8'},
  Plasma:{shaft:'#0f172a',glow:'#e879f9',wood:['#a5f3fc','#22d3ee','#701a75'],iron:['#f5d0fe','#e879f9','#155e75'],put:['#22d3ee','#701a75'],grip:'#0f172a'},
  Katana:{shaft:'#e5e7eb',wood:['#ffffff','#cbd5e1','#334155'],iron:['#ffffff','#e2e8f0','#64748b'],put:['#cbd5e1','#1e293b'],grip:'#7f1d1d',stripe:'#111111',sparkle:1},
  Meteorite:{shaft:'#292524',glow:'#fb923c',wood:['#78716c','#44403c','#1c1917'],iron:['#a8a29e','#57534e','#292524'],put:['#57534e','#1c1917'],grip:'#1c1917',lava:1},
@@ -1294,7 +1305,7 @@ const CLUB_FINISH={
 };
 function clubFinish(){let F=CLUB_FINISH[CUR_FIN]||{};if(F.lava){const k=.5+Math.sin(T_()*4)*.5;F={...F,glow:`hsl(${20+k*20},100%,${50+k*10}%)`}}if(F.rainbow){const h=(T_()*90)%360,H=k=>`hsl(${(h+k)%360},90%,60%)`;F={shaft:H(0),wood:[H(40),H(120),H(200)],iron:[H(60),H(140),H(220)],put:[H(100),H(260)],glow:H(0)}}return F}
 
-const BALL_BASE={Circuit:'#0f172a','Yin Yang':'#f8fafc',Saturn:'#fbbf24','Royal Seal':'#6b21a8',Fireball:'#f97316',Crystal:'#a5f3fc',Basketball:'#ea7a2a','8-Ball':'#141414',Pumpkin:'#f97316',Ornament:'#dc2626',Galaxy:'#4c1d95',Gold:'#f2c14e',Planet:'#60a5fa',Disco:'#cbd5e1',Watermelon:'#16a34a',Moon:'#d6d3d1'};
+const BALL_BASE={Magma:'#1c1917','Pixel Heart':'#1e1b4b',Gumball:'#f472b6',Circuit:'#0f172a','Yin Yang':'#f8fafc',Saturn:'#fbbf24','Royal Seal':'#6b21a8',Fireball:'#f97316',Crystal:'#a5f3fc',Basketball:'#ea7a2a','8-Ball':'#141414',Pumpkin:'#f97316',Ornament:'#dc2626',Galaxy:'#4c1d95',Gold:'#f2c14e',Planet:'#60a5fa',Disco:'#cbd5e1',Watermelon:'#16a34a',Moon:'#d6d3d1'};
 function ballDesign(c,d,x,y,r){const lw=Math.max(.4,r*.1);c.lineCap='round';
  if(d==='Stripe'){c.fillStyle='#e63946';c.fillRect(x-r,y-r*.2,r*2,r*.4)}
  else if(d==='Smiley'){c.fillStyle='rgba(250,204,21,.9)';c.fillRect(x-r,y-r,r*2,r*2);circ(c,x-r*.33,y-r*.25,r*.13,'#1f1f1f');circ(c,x+r*.33,y-r*.25,r*.13,'#1f1f1f');c.strokeStyle='#1f1f1f';c.lineWidth=lw*1.2;c.beginPath();c.arc(x,y,r*.5,.2*Math.PI,.8*Math.PI);c.stroke()}
@@ -1312,6 +1323,9 @@ function ballDesign(c,d,x,y,r){const lw=Math.max(.4,r*.1);c.lineCap='round';
  else if(d==='Moon'){for(const[a,b,s]of[[-.3,-.3,.25],[.35,.1,.18],[-.1,.45,.14],[.4,-.45,.1]]){circ(c,x+a*r,y+b*r,s*r,'rgba(120,113,108,.55)')}}
  else if(d==='Planet'){c.fillStyle='rgba(34,197,94,.75)';ell(c,x-r*.3,y-r*.1,r*.35,r*.25,.4);c.fill();ell(c,x+r*.35,y+r*.35,r*.25,r*.18,-.3);c.fill()}
  else if(d==='Galaxy'){const g=c.createRadialGradient(x-r*.2,y-r*.2,0,x,y,r);g.addColorStop(0,'rgba(236,72,153,.85)');g.addColorStop(.6,'rgba(76,29,149,.3)');g.addColorStop(1,'rgba(15,23,42,.9)');c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);const rr2=mulberry32(3);for(let k=0;k<9;k++)circ(c,x+(rr2()-.5)*r*1.7,y+(rr2()-.5)*r*1.7,r*.05+rr2()*r*.04,'#fff')}
+ else if(d==='Magma'){const k=.6+Math.sin(T_()*4)*.4;c.strokeStyle=`rgba(249,115,22,${k})`;c.lineWidth=lw*1.1;for(const[a,b,e,f,g2,h2]of[[-.9,-.2,-.2,.1,.3,-.5],[-.3,.8,.1,.2,.8,.4],[-.1,-.9,0,-.4,.5,-.1]]){c.beginPath();c.moveTo(x+a*r,y+b*r);c.lineTo(x+e*r,y+f*r);c.lineTo(x+g2*r,y+h2*r);c.stroke()}}
+ else if(d==='Pixel Heart'){const P=['.XX.XX.','XXXXXXX','XXXXXXX','.XXXXX.','..XXX..','...X...'],q=r*1.6/7;c.fillStyle='#ef4444';P.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch==='X')c.fillRect(x-r*.8+i*q,y-r*.55+j*q,q+.2,q+.2)}))}
+ else if(d==='Gumball'){const rr2=mulberry32(7);for(let k=0;k<14;k++){c.fillStyle=['#fde047','#38bdf8','#a3e635','#ffffff'][k%4];c.save();c.translate(x+(rr2()-.5)*r*1.6,y+(rr2()-.5)*r*1.6);c.rotate(rr2()*3);c.fillRect(-r*.14,-r*.04,r*.28,r*.08);c.restore()}}
  else if(d==='Circuit'){c.strokeStyle='#22d3ee';c.lineWidth=lw*.8;for(const[a,b,e,f]of[[-.8,-.3,.1,-.3],[.1,-.3,.4,-.7],[-.6,.4,.2,.4],[.2,.4,.6,.1],[-.2,-.9,-.2,.9]]){c.beginPath();c.moveTo(x+a*r,y+b*r);c.lineTo(x+e*r,y+f*r);c.stroke()}for(const[a,b]of[[.1,-.3],[.2,.4],[.4,-.7],[.6,.1]])circ(c,x+a*r,y+b*r,r*.1,(T_()*3%1)<.5?'#e879f9':'#22d3ee')}
  else if(d==='Yin Yang'){c.save();c.translate(x,y);c.rotate(T_()*1.2);c.fillStyle='#111';c.beginPath();c.arc(0,0,r,-Math.PI/2,Math.PI/2);c.arc(0,r/2,r/2,Math.PI/2,Math.PI*1.5);c.arc(0,-r/2,r/2,Math.PI/2,-Math.PI/2,true);c.fill();circ(c,0,r/2,r*.15,'#f8fafc');circ(c,0,-r/2,r*.15,'#111');c.restore()}
  else if(d==='Saturn'){c.fillStyle='rgba(180,83,9,.35)';c.fillRect(x-r,y-r*.35,r*2,r*.15);c.fillRect(x-r,y+r*.1,r*2,r*.12);c.strokeStyle='#fef3c7';c.lineWidth=lw*1.2;c.beginPath();c.ellipse(x,y,r*1.05,r*.28,-.35,0,TAU);c.stroke()}
@@ -1323,7 +1337,7 @@ function ballDesign(c,d,x,y,r){const lw=Math.max(.4,r*.1);c.lineCap='round';
 
 // ---------- auras (drawn in golfer space behind the golfer; the ground is y=0) ----------
 const AURA={'Sparkle Ring':{c:'#fff3b0',p:'spark'},Hearts:{c:'#f472b6',p:'heart'},'Golden Glow':{c:'#facc15',p:'spark',col:1},Frost:{c:'#7dd3fc',p:'flake',col:1},
- Flame:{c:'#f97316',p:'flame',col:1,m:1},Galaxy:{c:'#a855f7',p:'star',col:1,m:1},Rainbow:{c:'#f472b6',p:'spark',rb:1,col:1,m:1},Shadow:{c:'#4c1d95',p:'smoke',col:1,m:1},Lightning:{c:'#60a5fa',p:'bolt',col:1,m:1},Founder:{c:'#fbbf24',p:'star',col:1,m:1},'Neon Grid':{c:'#22d3ee',p:'pixel',col:1,m:1},'Sakura Storm':{c:'#f9a8d4',p:'petal',col:1,m:1},Orbit:{c:'#93c5fd',p:'star',col:1,m:1,orbit:1},Regal:{c:'#a855f7',p:'gem',col:1,m:1},Celestial:{c:'#fde68a',p:'star',col:1,m:1,halo:1}};
+ Flame:{c:'#f97316',p:'flame',col:1,m:1},Galaxy:{c:'#a855f7',p:'star',col:1,m:1},Rainbow:{c:'#f472b6',p:'spark',rb:1,col:1,m:1},Shadow:{c:'#4c1d95',p:'smoke',col:1,m:1},Lightning:{c:'#60a5fa',p:'bolt',col:1,m:1},Founder:{c:'#fbbf24',p:'star',col:1,m:1},'Neon Grid':{c:'#22d3ee',p:'pixel',col:1,m:1},'Sakura Storm':{c:'#f9a8d4',p:'petal',col:1,m:1},Orbit:{c:'#93c5fd',p:'star',col:1,m:1,orbit:1},Regal:{c:'#a855f7',p:'gem',col:1,m:1},Hellfire:{c:'#dc2626',p:'flame',col:1,m:1},'Power-Up':{c:'#a3e635',p:'arcade',col:1,m:1},'Sugar Rush':{c:'#f472b6',p:'candy',col:1,m:1},Celestial:{c:'#fde68a',p:'star',col:1,m:1,halo:1}};
 const hexRgba=(h,a)=>{const n=parseInt(h.slice(1),16);return`rgba(${n>>16},${n>>8&255},${n&255},${a})`};
 function drawAura(c,L){const A=AURA[L&&L.aura];if(!A)return;const t=T_(),pulse=.75+Math.sin(t*3)*.25;
  const col=(a,i=0)=>A.rb?`hsla(${(t*140+i*45)%360},95%,65%,${a})`:hexRgba(A.c,a);c.save();
@@ -1340,6 +1354,8 @@ function drawAura(c,L){const A=AURA[L&&L.aura];if(!A)return;const t=T_(),pulse=.
   else if(A.p==='flame'){c.fillStyle=ph<.35?'#fef08a':ph<.65?'#fb923c':'#dc2626';c.beginPath();c.ellipse(x,y,z*.7*(1-ph*.5),z*1.3*(1-ph*.5),0,0,TAU);c.fill()}
   else if(A.p==='star'){starP(c,x,y,z,z*.42,5);c.fillStyle=i%3?col(1,i):'#ffffff';c.fill()}
   else if(A.p==='smoke'){c.globalAlpha=a*.45;circ(c,x,y,z*2.2,'#1e1b4b');c.globalAlpha=a;circ(c,x+z*.4,y,z*.3,'#c084fc')}
+  else if(A.p==='arcade'){c.fillStyle=`hsl(${(i*47+t*120)%360},95%,60%)`;const q=z*.95;c.fillRect(x-q/2,y-q/2,q,q)}
+  else if(A.p==='candy'){c.save();c.translate(x,y);c.rotate(i*1.3+t*2);c.fillStyle=['#f43f5e','#facc15','#38bdf8','#a3e635','#ffffff'][i%5];c.fillRect(-z*.7,-z*.2,z*1.4,z*.4);c.restore()}
   else if(A.p==='pixel'){c.fillStyle=i%2?'#22d3ee':'#e879f9';const q=z*.9;c.fillRect(x-q/2,y-q/2,q,q)}
   else if(A.p==='petal'){c.save();c.translate(x,y);c.rotate(t*2+i);c.fillStyle=i%3?'#f9a8d4':'#fbcfe8';c.beginPath();c.ellipse(0,0,z*.9,z*.45,0,0,TAU);c.fill();c.restore()}
   else if(A.p==='gem'){c.beginPath();c.moveTo(x,y-z);c.lineTo(x+z*.7,y);c.lineTo(x,y+z);c.lineTo(x-z*.7,y);c.closePath();c.fillStyle=i%2?'#c084fc':'#fde047';c.fill()}
@@ -1349,16 +1365,17 @@ function drawAura(c,L){const A=AURA[L&&L.aura];if(!A)return;const t=T_(),pulse=.
 // ---------- pets (drawn in golfer space; the ground is y=0) ----------
 const PET_Q={Puppy:{b:'#a0703c',d:'#6b4423',ear:'flop',tail:'dog',tongue:1},'Golden Retriever':{b:'#e8b45f',d:'#b7792f',ear:'flop',tail:'dog',s:1.15,tongue:1},Kitty:{b:'#a8a29e',d:'#78716c',ear:'cat',tail:'cat',str:1},'Black Cat':{b:'#2a2633',d:'#0b0a10',ear:'cat',tail:'cat',eye:'#facc15'},
  Bunny:{b:'#f5f5f4',d:'#d6d3d1',ear:'bunny',tail:'puff'},'Robot Dog':{b:'#cbd5e1',d:'#64748b',ear:'robot',tail:'ant',eye:'#22d3ee',robot:1},Unicorn:{b:'#fdf4ff',d:'#e9d5ff',ear:'cat',tail:'rainbow',horn:1,s:1.2},'Baby Dragon':{b:'#22c55e',d:'#15803d',ear:'horn',tail:'dragon',wings:1,eye:'#fde047',hover:1},
+ 'Lava Pup':{b:'#44403c',d:'#1c1917',ear:'horn',tail:'dragon',eye:'#fb923c',fx:'fire'},'Pixel Pup':{b:'#60a5fa',d:'#1d4ed8',ear:'robot',tail:'ant',eye:'#fde047',robot:1,fx:'neon'},'Gummy Bear':{b:'#f87171',d:'#dc2626',ear:'round',tail:'puff',s:1.05,fx:'candy'},
  'Cyber Cat':{b:'#334155',d:'#0f172a',ear:'cat',tail:'ant',eye:'#22d3ee',robot:1,fx:'neon'},Kitsune:{b:'#fb923c',d:'#c2410c',ear:'cat',tail:'dog',s:1.1,eye:'#fde047',fx:'spirit'},'Alien Buddy':{b:'#86efac',d:'#16a34a',ear:'antenna',tail:'puff',hover:1,fx:'neon'},'Royal Lion':{b:'#f59e0b',d:'#b45309',ear:'cat',tail:'dog',s:1.2,mane:'#92400e',fx:'gold'},
  Phoenix:{b:'#fb923c',d:'#dc2626',ear:'horn',tail:'dragon',wings:1,eye:'#fde047',hover:1,s:1.15,fx:'fire'},'Ice Dragon':{b:'#bae6fd',d:'#0369a1',ear:'horn',tail:'dragon',wings:1,eye:'#e0f2fe',hover:1,s:1.3,fx:'ice'},'Golden Dragon':{b:'#fde047',d:'#a16207',ear:'horn',tail:'dragon',wings:1,eye:'#dc2626',hover:1,s:1.4,fx:'gold'},
  'Red Panda':{b:'#c2410c',d:'#7c2d12',ear:'cat',tail:'ringed',mask:1},Reindeer:{b:'#8b5a2b',d:'#5c3a1a',ear:'flop',tail:'puff',antler:1,nose:'#ef4444'}};
 function drawPet(c,L){const k=L.pet;if(!k||k==='None')return;const t=T_();c.save();c.translate(-50,0);
  const fx=PET_Q[k]&&PET_Q[k].fx;if(fx)petFx(c,fx,t,PET_Q[k].s||1,true);
  if(k==='Duck'||k==='Penguin'||k==='Parrot')drawBird(c,k,t);else if(k==='Gopher')drawGopher(c,t);else if(PET_Q[k])drawQuad(c,PET_Q[k],t);c.restore();if(fx){c.save();c.translate(-50,0);petFx(c,fx,t,PET_Q[k].s||1,false);c.restore()}}
-function petFx(c,fx,t,s,back){const col=fx==='fire'?['#f97316','#fde047','#dc2626']:fx==='ice'?['#e0f2fe','#7dd3fc','#ffffff']:fx==='neon'?['#22d3ee','#e879f9','#ffffff']:fx==='spirit'?['#60a5fa','#c4b5fd','#ffffff']:['#fde047','#fff7c2','#f59e0b'];const cy=(-17-Math.sin(t*4)*3)*s;
+function petFx(c,fx,t,s,back){const col=fx==='fire'?['#f97316','#fde047','#dc2626']:fx==='ice'?['#e0f2fe','#7dd3fc','#ffffff']:fx==='neon'?['#22d3ee','#e879f9','#ffffff']:fx==='candy'?['#f472b6','#fde047','#38bdf8']:fx==='spirit'?['#60a5fa','#c4b5fd','#ffffff']:['#fde047','#fff7c2','#f59e0b'];const cy=(-17-Math.sin(t*4)*3)*s;
  if(back){const g=c.createRadialGradient(0,cy,2,0,cy,26*s);g.addColorStop(0,col[0]+'88');g.addColorStop(1,col[0]+'00');c.fillStyle=g;c.beginPath();c.arc(0,cy,26*s,0,TAU);c.fill();return}
  for(let i=0;i<7;i++){const ph=(t*.8+i/7)%1,x=Math.sin(i*2.3+t)*12*s,y=cy+8*s-ph*30*s;c.globalAlpha=Math.sin(ph*Math.PI)*.9;
-  if(fx==='fire'||fx==='spirit'){circ(c,x,y,(2.4-ph*1.6)*s,col[i%3])}else if(fx==='neon'){c.fillStyle=col[i%3];c.fillRect(x-1.2*s,y-1.2*s,2.4*s,2.4*s)}else if(fx==='ice'){c.strokeStyle=col[i%3];c.lineWidth=.6*s;flakeP(c,x,y,2.2*s)}else{starP(c,x,y,2.4*s,.9*s,4);c.fillStyle=col[i%3];c.fill()}}c.globalAlpha=1}
+  if(fx==='fire'||fx==='spirit'){circ(c,x,y,(2.4-ph*1.6)*s,col[i%3])}else if(fx==='neon'||fx==='candy'){c.fillStyle=col[i%3];c.fillRect(x-1.2*s,y-1.2*s,2.4*s,2.4*s)}else if(fx==='ice'){c.strokeStyle=col[i%3];c.lineWidth=.6*s;flakeP(c,x,y,2.2*s)}else{starP(c,x,y,2.4*s,.9*s,4);c.fillStyle=col[i%3];c.fill()}}c.globalAlpha=1}
 function petEyes(c,x,y,col,t,r=1.3){if((t%4)<.12){c.strokeStyle='#1f1f1f';c.lineWidth=.7;c.beginPath();c.moveTo(x-r,y);c.lineTo(x+r,y);c.stroke();return}circ(c,x,y,r,col||'#1f1f1f');circ(c,x-r*.35,y-r*.35,r*.38,'#fff')}
 function drawQuad(c,Q,t){const s=Q.s||1;c.scale(s,s);const hov=Q.hover?-9-Math.sin(t*4)*3:0,bob=Math.sin(t*2.2)*.6;
  c.fillStyle='rgba(0,0,0,.22)';ell(c,0,0,12,2.6);c.fill();c.translate(0,hov);
@@ -1378,6 +1395,7 @@ function drawQuad(c,Q,t){const s=Q.s||1;c.scale(s,s);const hov=Q.hover?-9-Math.s
  if(Q.antler){c.strokeStyle='#d6b48c';c.lineWidth=1.3;for(const d of[-1,1]){c.beginPath();c.moveTo(d*3,-5);c.lineTo(d*6,-12);c.moveTo(d*4.6,-8.5);c.lineTo(d*8,-9.5);c.moveTo(d*5.5,-10.5);c.lineTo(d*4,-14);c.stroke()}}
  if(Q.ear==='cat'){for(const d of[-1,1]){c.fillStyle=Q.b;c.beginPath();c.moveTo(d*6.5,-2.5);c.lineTo(d*4.8,-10);c.lineTo(d*1,-5.5);c.fill();c.fillStyle='#f9a8d4';c.beginPath();c.moveTo(d*5.5,-3.5);c.lineTo(d*4.6,-8);c.lineTo(d*2.2,-5.2);c.fill()}}
  else if(Q.ear==='bunny'){for(const d of[-1,1]){c.fillStyle=Q.b;ell(c,d*2.8,-11,2.3,7.5,d*.15);c.fill();c.fillStyle='#f9a8d4';ell(c,d*2.8,-11,1.1,5.5,d*.15);c.fill()}}
+ else if(Q.ear==='round'){for(const d of[-1,1]){circ(c,d*5.5,-5.5,3.3,Q.b);circ(c,d*5.5,-5.5,1.6,Q.d)}}
  else if(Q.ear==='antenna'){c.strokeStyle=Q.d;c.lineWidth=1.1;for(const d of[-1,1]){c.beginPath();c.moveTo(d*3,-5);c.lineTo(d*6,-14);c.stroke();circ(c,d*6,-14,1.9,(T_()*2%1)<.5?'#fde047':'#f0abfc')}}
  else if(Q.ear==='robot'){c.fillStyle='#64748b';c.fillRect(-6,-9,2.5,5);c.fillRect(3.5,-9,2.5,5)}
  else if(Q.ear==='horn'){c.fillStyle='#fef3c7';for(const d of[-1,1]){c.beginPath();c.moveTo(d*2,-5);c.lineTo(d*4.5,-11);c.lineTo(d*5,-4);c.fill()}}
@@ -1410,7 +1428,7 @@ function drawGopher(c,t){const up=Math.max(0,Math.sin(t*1.3)),y=-1-up*10;c.fillS
  c.fillStyle='#78350f';ell(c,0,0,12,2.2,0);c.fill();circ(c,-8,-1.4,1.4,'#6b4423');circ(c,7,-1.8,1.2,'#6b4423')}
 
 // ---------- hole-out effects ----------
-const HOLE_FX={Hearts:['❤️','💖','💕'],'Snow Burst':['❄️','⛄','✨'],'Bat Swarm':['🦇','🦇','🎃'],Balloons:['🎈','🎈','🎉'],Touchdown:['🏈','🏆','⭐'],Flowers:['🌸','🌷','🌼'],'Tiki Party':['🌺','🍍','🥥'],'Dragon Fire':['🔥','🐉','🔥'],'Coin Shower':['💰','🪙','✨'],'Rainbow Stars':['⭐','🌈','✨'],'Black Hole':['🌀','⭐','🪐'],'Pizza Party':['🍕','🎉','🥤'],'Meteor Shower':['☄️','🌠','⭐'],'Golden Crowns':['👑','💎','🪙'],'Glitch Out':['💾','⚡','🤖'],Dojo:['🌸','🏮','⛩️'],Launch:['🚀','🛸','🪐'],Coronation:['👑','💜','💎']};
+const HOLE_FX={Hearts:['❤️','💖','💕'],'Snow Burst':['❄️','⛄','✨'],'Bat Swarm':['🦇','🦇','🎃'],Balloons:['🎈','🎈','🎉'],Touchdown:['🏈','🏆','⭐'],Flowers:['🌸','🌷','🌼'],'Tiki Party':['🌺','🍍','🥥'],'Dragon Fire':['🔥','🐉','🔥'],'Coin Shower':['💰','🪙','✨'],'Rainbow Stars':['⭐','🌈','✨'],'Black Hole':['🌀','⭐','🪐'],'Pizza Party':['🍕','🎉','🥤'],'Meteor Shower':['☄️','🌠','⭐'],'Golden Crowns':['👑','💎','🪙'],'Glitch Out':['💾','⚡','🤖'],Eruption:['🌋','🔥','💥'],'High Score':['🕹️','👾','⭐'],'Sweet Treats':['🍭','🍬','🧁'],Dojo:['🌸','🏮','⛩️'],Launch:['🚀','🛸','🪐'],Coronation:['👑','💜','💎']};
 function holeFx(style,x,y,big){const n=big?46:24;
  if(style==='Fireworks'){for(let k=0;k<(big?6:3);k++)setTimeout(()=>{const fx=x+(Math.random()-.5)*10,fy=y+(Math.random()-.5)*8,col=pick(['#f43f5e','#facc15','#22d3ee','#a3e635','#c084fc','#fb923c']);for(let i=0;i<34;i++){const a=i/34*TAU,v=5+Math.random()*2;addP({x:fx,y:fy,z:14+Math.random()*4,vx:Math.cos(a)*v,vy:Math.sin(a)*v*.8,vz:Math.random()*2,g:3,life:1.3+Math.random()*.5,col,kind:'star',size:.32,bounce:0})}noise(.25,900,.6,.35,'lowpass')},k*280);confetti(x,y,big?60:20);return}
  const E=HOLE_FX[style];if(!E){confetti(x,y,big?140:70);return}
@@ -1425,7 +1443,7 @@ function drawHoleFxPreview(c,style,t){c.fillStyle='#3f8f35';c.fillRect(0,0,120,1
   if(E){c.font='15px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText(E[i%E.length],x,y)}
   else if(style==='Fireworks'){if(i<3){const ph2=(t*.6+i/3)%1,fx=32+i*28,fy=26+(i%2)*16,col=['#f43f5e','#facc15','#22d3ee'][i];c.globalAlpha=1-ph2;for(let k=0;k<12;k++){const a=k/12*TAU;starP(c,fx+Math.cos(a)*ph2*22,fy+Math.sin(a)*ph2*22+ph2*ph2*8,2.2,1,4);c.fillStyle=col;c.fill()}}}
   else{c.fillStyle=['#e63946','#f2c14e','#5fd17a','#3a86ff','#ff70a6'][i%5];c.fillRect(x,y,4,2.4)}}c.globalAlpha=1}
-const MYTH_TITLES=new Set(['Your Majesty','Netrunner','Ronin','Space Cadet','Mythic','The GOAT','Untouchable','Major Champion','Ace Machine']);
+const MYTH_TITLES=new Set(['Inferno','Player One','Sweet Tooth','Your Majesty','Netrunner','Ronin','Space Cadet','Mythic','The GOAT','Untouchable','Major Champion','Ace Machine']);
 function drawTitlePreview(c,title,name,t){if(MYTH_TITLES.has(title)){const g=c.createLinearGradient(0,0,120,120);g.addColorStop(0,'#2a0b33');g.addColorStop(1,'#0b0f2a');c.fillStyle=g;c.fillRect(0,0,120,120);for(let i=0;i<14;i++){const ph=(t*.3+i/14)%1;c.globalAlpha=Math.sin(ph*Math.PI);starP(c,(i*37)%120,120-ph*120,1.6+(i%3));c.fillStyle=i%2?'#ff4fd8':'#fde68a';c.fill()}c.globalAlpha=1;
   c.font='700 12px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#eef5ee';c.fillText(name.slice(0,14),60,44);c.font='900 12px system-ui';const w=Math.min(114,c.measureText(title).width+26);
   const gg=c.createLinearGradient(60-w/2,0,60+w/2,0);for(let k=0;k<=4;k++)gg.addColorStop(k/4,`hsl(${(t*120+k*70)%360},95%,62%)`);c.fillStyle='#1a0820';rr(c,60-w/2,58,w,24,12);c.fill();c.strokeStyle=gg;c.lineWidth=2.2;c.stroke();c.fillStyle=gg;c.fillText(title,60,70.5);return}const g=c.createLinearGradient(0,0,0,120);g.addColorStop(0,'#1d3a26');g.addColorStop(1,'#0b1a10');c.fillStyle=g;c.fillRect(0,0,120,120);
@@ -1615,7 +1633,7 @@ const ACE_COINS=10000;
 const xpNeed=l=>150+l*75;
 function levelOf(xp){let l=1;while(xp>=xpNeed(l)){xp-=xpNeed(l);l++}return{l,into:xp,need:xpNeed(l)}}
 const LEVEL_ITEMS={2:['acc:title:Weekend Warrior'],5:['acc:pet:Duck'],8:['acc:club:Neon'],10:['acc:title:Rising Star'],12:['acc:holeout:Pizza Party'],15:['acc:holeout:Rainbow Stars'],20:['acc:club:Diamond','acc:title:Club Pro'],25:['acc:design:Gold'],30:['acc:pet:Unicorn','acc:title:Living Legend'],40:['acc:pet:Golden Dragon']};
-const levelCoins=l=>l*30;
+const levelCoins=l=>l*15;
 const todayKey=()=>new Date().toLocaleDateString('en-CA');
 const dayDiff=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
 const RARITY=[['Common','#9ca3af'],['Rare','#3b82f6'],['Epic','#a855f7'],['Legendary','#f59e0b'],['Mythic','#ff4fd8']];
@@ -1634,7 +1652,7 @@ function addXP(pr,n){pr.xp+=n;const L=levelOf(pr.xp).l;
     if(lv%5===0)liveEvent(pr,{type:'level',level:lv});notify('⭐',`${esc(pr.name)} reached level ${lv}!`,`+${coins} 🪙${items.length?' · Unlocked '+items.map(id=>`<b>${esc(id.split(':')[2])}</b>`).join(', '):''}`);SFX.cheer()}}
 
 /* ---------- daily login reward ---------- */
-const DAILY_REWARDS=[30,45,60,90,120,150,300];
+const DAILY_REWARDS=[15,25,30,45,60,75,150];
 function dailyState(pr){const t=todayKey(),L=pr.login;if(L.last===t)return{claimed:true,day:L.streak};const gap=L.last?dayDiff(L.last,t):99;return{claimed:false,day:gap===1?L.streak%7+1:1}}
 function claimDaily(pr){const st=dailyState(pr);if(st.claimed)return;const amt=DAILY_REWARDS[st.day-1],t=todayKey(),L=pr.login;
   L.run=L.last&&dayDiff(L.last,t)===1?(L.run||0)+1:1;L.best=Math.max(L.best||0,L.run);L.streak=st.day;L.last=t;
@@ -1659,7 +1677,7 @@ const CHALLENGES=[
  {id:'eagle',txt:'Make an eagle (or a hole in one!)',goal:1,ev:'hole',f:d=>d.diff<=-2,coins:700},
  {id:'fire',txt:'Get on fire: 2 birdies in a row',goal:1,ev:'hole',f:d=>d.fire>=2,coins:450},
 ];
-CHALLENGES.forEach(c=>c.coins=Math.round(c.coins*.3/5)*5);const CH_BONUS=150;
+CHALLENGES.forEach(c=>c.coins=Math.round(c.coins*.15/5)*5);const CH_BONUS=75;
 function hashStr(s){let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
 function todaysChallenges(){const r=mulberry32(hashStr('ch'+todayKey())),pool=[...CHALLENGES],out=[];while(out.length<3){const i=Math.floor(r()*pool.length);out.push(pool.splice(i,1)[0])}return out}
 function chState(pr){const t=todayKey();if(!pr.daily||pr.daily.date!==t)pr.daily={date:t,prog:{},done:[],bonus:false};return pr.daily}
@@ -1696,14 +1714,14 @@ const ACH=[
  {id:'major',icon:'👑',name:'Major Champion',desc:'Win a monthly Major tournament',coins:15000,item:['acc:title:Major Champion','acc:trail:Crown Jewels'],myth:1,t:c=>c.majorWins>=1},
  {id:'lvl40',icon:'🐲',name:'Dragon Master',desc:'Reach level 40',coins:8000,myth:1,t:(c,p)=>p.level>=40},
 ];
-ACH.forEach(a=>a.coins=Math.round(a.coins*.3/50)*50);
+ACH.forEach(a=>a.coins=Math.round(a.coins*.15/25)*25);
 function checkAch(pr){for(const a of ACH){if(pr.ach.includes(a.id)||!a.t(pr.career,pr))continue;pr.ach.push(a.id);pr.coins+=a.coins;pr.career.earned+=a.coins;const its=[].concat(a.item||[]);its.forEach(id=>grant(pr,id));addXP(pr,a.myth?500:100);
   notify(a.icon,`${a.myth?'<span class="mythtxt">MYTHIC</span> ':''}Achievement: ${a.name}`,`${esc(a.desc)}${a.coins?` · +${a.coins.toLocaleString()} 🪙`:''}${its.length?` · Unlocked <b>${its.map(id=>esc(id.split(':')[2])).join(' + ')}</b>`:''}`);SFX.cheer();if(a.myth)liveEvent(pr,{type:'mythic',item:a.name,how:'ach'})}
   checkBook(pr)}
 
 /* ---------- collection book: milestones for owning cosmetics ---------- */
 const BOOK=[{n:10,coins:500},{n:20,coins:1000,pbox:1},{n:35,coins:2000},{n:50,coins:3000,pbox:1},{n:65,coins:4000,pbox:2},{n:75,coins:5000,item:'acc:holeout:Golden Crowns'},{n:90,coins:6000,pbox:2},{n:100,coins:10000,item:'acc:aura:Celestial'},{n:125,coins:15000,pbox:3},{n:150,coins:25000,pbox:5}];
-BOOK.forEach(m=>m.coins=Math.round(m.coins*.3/50)*50);
+BOOK.forEach(m=>m.coins=Math.round(m.coins*.15/25)*25);
 const accOwned=pr=>{let n=0;for(const k in ACC)for(const e of ACC[k])if(e[1]!==0&&pr.owned.includes(`acc:${k}:${e[0]}`))n++;return n};
 const accTotal=()=>{let n=0;for(const k in ACC)for(const e of ACC[k])if(e[1]!==0)n++;return n};
 const mythAll=()=>{const o=[];for(const k in ACC)for(const e of ACC[k])if(e[4]==='M')o.push({id:`acc:${k}:${e[0]}`,k,v:e[0],e});return o};
@@ -1780,9 +1798,13 @@ async function cloudSaveAll(force){let ok=true;for(const pr of PROFILES){const a
 addEventListener('pagehide',()=>{if(!navigator.sendBeacon)return;for(const pr of PROFILES){const a=acctOf(pr);if(!a)continue;const body=cloudBody(pr),js=JSON.stringify(body);if(CLOUD.last.get(a.user)===js)continue;
   navigator.sendBeacon(apiBase()+'/api/acct/save',new Blob([JSON.stringify({user:a.user,token:a.token,profile:body})],{type:'application/json'}))}});
 function applyGrants(pr,list){pr.iap=pr.iap||[];const fresh=(list||[]).filter(g=>!pr.iap.includes(g.id));
-  for(const g of fresh){pr.iap.push(g.id);pr.coins+=g.coins;(g.items||[]).forEach(id=>grant(pr,id));if(g.all)unlockAll(pr);
+  let reveal=null;
+  for(const g of fresh){if(g.mythBox){const pool=mythPaidPool(pr);if(pool.length){const x=pick(pool);grant(pr,x.id);g.items=[x.id];reveal={id:x.id,k:x.k,v:x.v,r:4}}else g.coins=(g.coins||0)+5000}
+    pr.iap.push(g.id);pr.coins+=g.coins;(g.items||[]).forEach(id=>grant(pr,id));if(g.all)unlockAll(pr);
     notify(g.code?'🎟️':'💳',`${esc(g.name)} ${g.code?'redeemed':'delivered'}!`,[g.coins?`+${g.coins.toLocaleString()} 🪙`:'',g.items&&g.items.length?g.items.map(i=>`<b>${esc(i.split(':')[2])}</b>`).join(', '):'',g.all?'<b>Everything in the game is unlocked!</b>':''].filter(Boolean).join(' · '))}
-  if(fresh.length){saveProfiles();checkAch(pr);SFX.coin();confettiDom();renderTitleWallet()}return fresh}
+  if(fresh.length){saveProfiles();checkAch(pr);SFX.coin();confettiDom();renderTitleWallet()}
+  if(reveal){liveEvent(pr,{type:'mythic',item:reveal.v,how:'box'});setTimeout(()=>mythicReveal(pr,reveal,'🌈',()=>{if($('#scr-shop').classList.contains('active'))renderShop()}),400)}return fresh}
+const mythPaidPool=pr=>mythAll().filter(x=>x.e[3]==='box'&&!pr.owned.includes(x.id));
 function unlockAll(pr){for(const k in ACC)for(const e of ACC[k])if(e[1]!==0)grant(pr,`acc:${k}:${e[0]}`);for(const cat in BRANDS)BRANDS[cat].forEach((_,i)=>grant(pr,`club:${cat}:${i}`));BALL_GEAR.forEach((_,i)=>grant(pr,`ball:${i}`));COURSES.forEach(c=>grant(pr,'course:'+c.id))}
 const redeemHTML=()=>`<div class="redeem"><b>🎟️ Redeem a code</b><input id="rd-code" placeholder="Enter your code" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="big" id="rd-go">Redeem</button></div>`;
 async function redeemCode(pr){const a=acctOf(pr),inp=$('#rd-code'),code=inp.value.trim();if(!code){SFX.err();toast('Type a code first.');return}
@@ -1842,15 +1864,18 @@ function storeHTML(pr){const cfg=CLOUD.cfg;if(!cfg){storeCfg().then(()=>{if(S.sh
     <label class="st-18"><input type="checkbox" id="st-18"> I'm 18 or older, or a parent or guardian said it's OK to buy this.</label>`
    :`<div class="legend st-need" style="margin-top:10px">☁️ <b>Make a free account first</b> so anything you buy is saved to your account and can never be lost. <button class="big" id="st-acct" style="margin-left:10px">Create account / Sign in</button></div>`}
   ${fp&&!fOwn?`<div class="vault st-founder"><canvas width="120" height="120" data-ap="aura|Founder"></canvas><div style="flex:1"><div class="vt">👑 ONE TIME ONLY</div><h2 style="margin:4px 0;color:#ffd56b">${esc(fp.name)}</h2><div class="note">${esc(fp.desc)}</div></div><button class="buy gold" data-pack="founder">${usd(fp.cents)}</button></div>`:''}
-  ${setsHTML(pr,cfg)}
-  <h3>🪙 Coin packs</h3><div class="cards st-packs">${cfg.packs.filter(x=>!x.items).map(x=>`<div class="card st-pack">${x.best?`<span class="tagp own">${esc(x.best)}</span>`:''}<div class="st-ic">${x.icon}</div><div class="br" style="text-align:center">${esc(x.name)}</div><div class="st-coins">🪙 ${x.coins.toLocaleString()}</div><div class="st-bonus">${x.bonus?esc(x.bonus):'&nbsp;'}</div><button class="buy gold" data-pack="${x.id}">${usd(x.cents)}</button></div>`).join('')}</div>
-  <p class="note st-fine">Coins and items only work inside Fairway Legends. They can't be traded or turned back into money. Payments are handled securely by Stripe, so your card details never touch the game server. Mystery Boxes can't be bought with money, only with coins you earn or buy, and their odds are always shown.</p>`}
+  ${mythBoxHTML(pr,cfg)}${setsHTML(pr,cfg)}
+  <h3>🪙 Coin packs</h3><div class="cards st-packs">${cfg.packs.filter(x=>!x.items&&!x.mythBox).map(x=>`<div class="card st-pack">${x.best?`<span class="tagp own">${esc(x.best)}</span>`:''}<div class="st-ic">${x.icon}</div><div class="br" style="text-align:center">${esc(x.name)}</div><div class="st-coins">🪙 ${x.coins.toLocaleString()}</div><div class="st-bonus">${x.bonus?esc(x.bonus):'&nbsp;'}</div><button class="buy gold" data-pack="${x.id}">${usd(x.cents)}</button></div>`).join('')}</div>
+  <p class="note st-fine">Coins and items only work inside Fairway Legends. They can't be traded or turned back into money. Payments are handled securely by Stripe, so your card details never touch the game server. Coin Mystery Boxes always show their odds. The paid Mythic Box always gives a Mythic you don't own, with every remaining Mythic equally likely.</p>`}
 const lookOfItems=items=>{const L={};(items||[]).forEach(id=>{const[t,k,v]=id.split(':');if(t==='acc')L[k]=v});return L};
+function mythBoxHTML(pr,cfg){const mb=cfg.packs.find(x=>x.mythBox);if(!mb)return'';const n=mythPaidPool(pr).length;
+  return`<div class="vault st-myth"><div class="st-ic" style="font-size:64px;margin:0 6px">🌈</div><div style="flex:1"><div class="vt">✨ GUARANTEED MYTHIC</div><h2 class="mythtxt" style="margin:4px 0">${esc(mb.name)}</h2><div class="note">${esc(mb.desc)}</div>
+    <div class="note" style="margin-top:4px">${n?`<b>${n}</b> Mythics left for you. Each one is equally likely (1 in ${n}).`:'You own every Mythic it can give! Buying one now gives 5,000 coins instead.'}</div></div><button class="buy gold" data-pack="${mb.id}">${usd(mb.cents)}</button></div>`}
 function setsHTML(pr,cfg){const sets=cfg.packs.filter(x=>x.id.startsWith('set:'));if(!sets.length)return'';
   return`<h3>🌟 Legendary Theme Sets <span class="sub">in the game these only come from boxes</span></h3><div class="cards st-sets">${sets.map(x=>{const own=x.items.every(id=>pr.owned.includes(id)),have=x.items.filter(id=>pr.owned.includes(id)).length;
-    return`<div class="card st-set ${x.id==='set:all'?'st-all':''}"><canvas width="200" height="190" data-iset="${x.id}"></canvas><div class="br" style="text-align:center">${x.icon} ${esc(x.name)}</div><div class="bl">${esc(x.desc)}</div><div class="note" style="text-align:center">${x.items.length} items${have&&!own?` · you have ${have}`:''}</div><button class="buy ${own?'':'gold'}" ${own?'disabled':''} data-pack="${x.id}">${own?'Owned ✓':usd(x.cents)}</button></div>`}).join('')}</div>`}
+    return`<div class="card st-set ${x.id.startsWith('set:all')?'st-all':''}"><canvas width="200" height="190" data-iset="${x.id}"></canvas><div class="br" style="text-align:center">${x.icon} ${esc(x.name)}</div><div class="bl">${esc(x.desc)}</div><div class="note" style="text-align:center">${x.items.length} items${have&&!own?` · you have ${have}`:''}</div><button class="buy ${own?'':'gold'}" ${own?'disabled':''} data-pack="${x.id}">${own?'Owned ✓':usd(x.cents)}</button></div>`}).join('')}</div>`}
 function drawSetCanvases(t){const pr=PROFILES[S.shopWho],cfg=CLOUD.cfg;if(!pr||!cfg||!cfg.packs)return;$$('#shop-body canvas[data-iset]').forEach(cv=>{const R=cv.getBoundingClientRect();if(t>0&&(R.bottom<0||R.top>innerHeight))return;const x=cfg.packs.find(q=>q.id===cv.dataset.iset);if(!x)return;
-  const c=cv.getContext('2d'),L={...pr.look,...lookOfItems(x.id==='set:all'?x.items.filter(id=>id.includes('Emperor')||id.includes('Regal')||id.includes('Royal Lion')||id.includes('Royal Scepter')):x.items)};c.setTransform(1,0,0,1,0,0);miniStage(c,cv.width,cv.height,x.theme||'Royal');drawGolferOutlined(c,'iset',cv.width,cv.height,1,L,cv.width/2+12,cv.height-10,.72,poseIdle(t,false),'driver',null,1)})}
+  const c=cv.getContext('2d'),L={...pr.look,...lookOfItems(x.id.startsWith('set:all')?x.items.filter(id=>id.includes('Emperor')||id.includes('Regal')||id.includes('Royal Lion')||id.includes('Royal Scepter')):x.items)};c.setTransform(1,0,0,1,0,0);miniStage(c,cv.width,cv.height,x.theme||'Royal');drawGolferOutlined(c,'iset',cv.width,cv.height,1,L,cv.width/2+12,cv.height-10,.72,poseIdle(t,false),'driver',null,1)})}
 function wireStore(pr,el){drawSetCanvases(0);if($('#rd-go')){$('#rd-go').onclick=()=>redeemCode(pr);$('#rd-code').onkeydown=e=>{if(e.key==='Enter')redeemCode(pr)}}el.querySelectorAll('[data-pack]').forEach(b=>b.onclick=()=>buyPack(pr,b.dataset.pack,b));if($('#st-acct'))$('#st-acct').onclick=()=>showAccount(pr)}
 async function buyPack(pr,id,btn){const a=acctOf(pr);if(!a){showAccount(pr);return}
   if(!$('#st-18')||!$('#st-18').checked){SFX.err();toast('Please tick the box first to confirm you\'re 18+ or have a parent\'s OK.');const l=$('.st-18');if(l){l.classList.remove('shake');void l.offsetWidth;l.classList.add('shake')}return}
@@ -1861,7 +1886,7 @@ async function buyPack(pr,id,btn){const a=acctOf(pr);if(!a){showAccount(pr);retu
 
 /* ---------- mystery boxes ---------- */
 const BOXES=[{id:'std',name:'Mystery Box',price:600,icon:'🎁',odds:[55,30,11.5,3,.5],desc:'A random cosmetic you don\'t own yet. Mostly Common and Rare, with a small chance of Epic, Legendary, or even Mythic.'},
- {id:'pre',name:'Premium Box',price:2500,icon:'💎',odds:[0,0,65,30,5],desc:'Guaranteed Epic or better, with a 5% Mythic chance. A Mythic is guaranteed within 15 Premium Boxes.'},
+ {id:'pre',name:'Premium Box',price:2500,icon:'💎',odds:[0,0,65,30,5],desc:'Guaranteed Epic or better, with a tiny 0.05% Mythic chance.'},
  {id:'lucky',name:'Lucky Dip',price:250,icon:'🍀',odds:[75,22,3,0,0],group:'classic',desc:'Cheap and cheerful. Mostly Common items, with a small shot at Rare or Epic.'},
  {id:'th:Holiday',name:'Holiday Box',price:900,icon:'🎄',theme:'Holiday',odds:[40,35,19,5,1],desc:'Only Holiday items: Santa hats, ugly sweaters, snowy trails and more.'},
  {id:'th:Spooky',name:'Spooky Box',price:900,icon:'🎃',theme:'Spooky',odds:[40,35,19,5,1],desc:'Only Spooky items: witch hats, bat wings, skull paint and more.'},
@@ -1870,16 +1895,21 @@ const BOXES=[{id:'std',name:'Mystery Box',price:600,icon:'🎁',odds:[55,30,11.5
  {id:'th:Spring',name:'Spring Box',price:900,icon:'🌷',theme:'Spring',odds:[40,35,19,5,1],desc:'Only Spring items: bunny ears, butterfly wings, hearts and more.'},
  {id:'th:Tropical',name:'Tropical Box',price:900,icon:'🌴',theme:'Tropical',odds:[40,35,19,5,1],desc:'Only Tropical items: straw hats, surfboards, leis and more.'},
  {id:'th:Fantasy',name:'Fantasy Box',price:1500,icon:'🐉',theme:'Fantasy',odds:[20,30,30,16,4],desc:'Only Fantasy items: wizard hats, wings, dragons and the best Mythics.'},
- {id:'th:Cyber',name:'Cyber Crate',price:3000,icon:'🤖',theme:'Cyber',legend:1,odds:[0,0,0,80,20],desc:'Legendary Cyber set pieces only: helmet, visor, Plasma clubs, Glitch trail and more. 20% Mythic.'},
- {id:'th:Samurai',name:'Samurai Chest',price:3000,icon:'⛩️',theme:'Samurai',legend:1,odds:[0,0,0,80,20],desc:'Legendary Samurai set pieces only: Kabuto, Katana clubs, Sakura trail and more. 20% Mythic.'},
- {id:'th:Space',name:'Space Capsule',price:3000,icon:'🚀',theme:'Space',legend:1,odds:[0,0,0,80,20],desc:'Legendary Space set pieces only: Space Helmet, Meteorite clubs, Rocket Fuel trail and more. 20% Mythic.'},
- {id:'th:Royal',name:'Royal Treasury',price:3000,icon:'👑',theme:'Royal',legend:1,odds:[0,0,0,80,20],desc:'Legendary Royal set pieces only: Emperor Crown, Royal Scepter clubs, Gold Dust trail and more. 20% Mythic.'},
+ {id:'th:Cyber',name:'Cyber Crate',price:3000,icon:'🤖',theme:'Cyber',legend:1,odds:[0,0,0,80,20],desc:'Legendary Cyber set pieces only: helmet, visor, Plasma clubs, Glitch trail and more.'},
+ {id:'th:Samurai',name:'Samurai Chest',price:3000,icon:'⛩️',theme:'Samurai',legend:1,odds:[0,0,0,80,20],desc:'Legendary Samurai set pieces only: Kabuto, Katana clubs, Sakura trail and more.'},
+ {id:'th:Space',name:'Space Capsule',price:3000,icon:'🚀',theme:'Space',legend:1,odds:[0,0,0,80,20],desc:'Legendary Space set pieces only: Space Helmet, Meteorite clubs, Rocket Fuel trail and more.'},
+ {id:'th:Royal',name:'Royal Treasury',price:3000,icon:'👑',theme:'Royal',legend:1,odds:[0,0,0,80,20],desc:'Legendary Royal set pieces only: Emperor Crown, Royal Scepter clubs, Gold Dust trail and more.'},
+ {id:'th:Inferno',name:'Inferno Chest',price:3000,icon:'🔥',theme:'Inferno',legend:1,odds:[0,0,0,80,20],desc:'Legendary Inferno set pieces only: Flame Crown, Obsidian clubs, Magma ball, Ember trail and more.'},
+ {id:'th:Arcade',name:'Arcade Cabinet',price:3000,icon:'🕹️',theme:'Arcade',legend:1,odds:[0,0,0,80,20],desc:'Legendary Arcade set pieces only: Gamer Headset, Arcade clubs, Pixel Heart ball, 8-Bit trail and more.'},
+ {id:'th:Candy',name:'Candy Jar',price:3000,icon:'🍭',theme:'Candy',legend:1,odds:[0,0,0,80,20],desc:'Legendary Candy set pieces only: Cupcake Hat, Candy Swirl clubs, Gumball ball, Sprinkles trail and more.'},
  {id:'pet',name:'Pet Carrier',price:2000,icon:'🐾',cat:['pet'],odds:[0,0,60,35,5],desc:'A pet you don\'t own yet. It could even be a Mythic dragon!'},
  {id:'fx',name:'Effects Orb',price:2000,icon:'🔮',cat:['aura','trail','holeout','celebrate'],odds:[0,25,45,25,5],desc:'Auras, ball trails, hole-out effects and celebrations only.'},
  {id:'gear',name:'Club Locker',price:1200,icon:'🏌️',cat:['club','design'],odds:[15,30,35,17,3],desc:'Club finishes and golf ball designs only.'}];
 const boxFits=(b,x)=>b.theme?accTheme(x.k,x.v)===b.theme:b.cat?b.cat.includes(x.k):true;
 const boxLeft=(pr,b)=>boxPool(pr).filter(x=>boxFits(b,x)).length;
-const PITY=15,VAULT_PRICE=30000;
+const PITY=15,VAULT_PRICE=100000,MYTHIC_ODDS=0.05;
+// Every coin box: a 0.05% Mythic chance. The rest of the old Mythic chance moves to Legendary.
+BOXES.forEach(b=>{if(b.odds[4]>0){b.odds[3]=+(b.odds[3]+b.odds[4]-MYTHIC_ODDS).toFixed(2);b.odds[4]=MYTHIC_ODDS}});
 const weekKey=()=>{const d=new Date(),day=(d.getUTCDay()+6)%7;d.setUTCDate(d.getUTCDate()-day);return d.toISOString().slice(0,10)};
 function vaultItem(){const box=mythAll().filter(x=>x.e[3]==='box');return box[hashStr('vault'+weekKey())%box.length]}
 function buyVault(pr,done){const v=vaultItem();if(pr.owned.includes(v.id)){toast('You already own this week\'s Mythic!');return}
@@ -1888,7 +1918,6 @@ function buyVault(pr,done){const v=vaultItem();if(pr.owned.includes(v.id)){toast
 const vaultLeft=()=>{const d=new Date(),day=(d.getUTCDay()+6)%7,end=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()-day+7);const h=Math.max(0,Math.floor((end-Date.now())/36e5));return h>=24?`${Math.floor(h/24)}d ${h%24}h`:`${h}h`};
 function boxPool(pr){const out=[];for(const k in ACC)for(const e of ACC[k]){const id=`acc:${k}:${e[0]}`;if(owns(pr,id))continue;if((e[1]>0&&!e[3])||e[3]==='box')out.push({id,k,v:e[0],r:rarityOf(e)})}return out}
 function rollBox(pr,box){const pool=boxPool(pr).filter(x=>boxFits(box,x));if(!pool.length)return null;
-  if(box.id==='pre'&&(pr.pity||0)>=PITY-1&&pool.some(x=>x.r===4))return pick(pool.filter(x=>x.r===4));
   const tiers=[0,1,2,3,4].filter(r=>box.odds[r]>0&&pool.some(x=>x.r===r));
   if(!tiers.length)return pick(pool);let tot=tiers.reduce((a,r)=>a+box.odds[r],0),x=Math.random()*tot,tier=tiers[0];for(const r of tiers){x-=box.odds[r];if(x<0){tier=r;break}}return pick(pool.filter(q=>q.r===tier))}
 function openBox(pr,box,free,done){
@@ -1909,7 +1938,7 @@ function mythicReveal(pr,got,icon,done){const myth=got.r===4;
   md.onclick=e=>{if(e.target.id==='bx-ok')fin();if(e.target.id==='bx-wear'){pr.look[got.k]=got.v;saveProfiles();toast(`${got.v} equipped!`);fin()}}}
 function boxCard(pr,b){const i=BOXES.indexOf(b),left=boxLeft(pr,b),pity=pr.pity||0;
   return`<div class="card boxcard ${left?'':'locked'}"><div style="font-size:58px;text-align:center">${b.icon}</div><div class="br" style="text-align:center">${b.name}</div><div class="bl">${b.desc}</div>
-    <div class="odds">${RARITY.map(([n,c],r)=>b.odds[r]?`<span style="color:${c}" class="${r===4?'mythtxt':''}">${n} ${b.odds[r]}%</span>`:'').join(' ')}</div>${b.id==='pre'?`<div class="pity"><div class="xpbar"><i style="width:${pity/(PITY-1)*100}%"></i></div><small>Mythic guaranteed in <b>${Math.max(1,PITY-pity)}</b> Premium Box${PITY-pity>1?'es':''}</small></div>`:''}
+    <div class="odds">${RARITY.map(([n,c],r)=>b.odds[r]?`<span style="color:${c}" class="${r===4?'mythtxt':''}">${n} ${b.odds[r]}%</span>`:'').join(' ')}</div>
     <div class="note" style="text-align:center;margin:2px 0 6px">${left?`${left} item${left>1?'s':''} left to win`:'You own everything in this box!'}</div><button class="buy gold" data-box="${i}" ${left?'':'disabled'}>${left?`Open · ${b.price.toLocaleString()} 🪙`:'Complete ✓'}</button></div>`}
 function boxCards(pr){const grid=list=>`<div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr));margin-top:10px">${list.map(b=>boxCard(pr,b)).join('')}</div>`;
   return`<h3>🎁 Classic boxes</h3>${grid(BOXES.filter(b=>!b.theme&&!b.cat))}<h3>🌟 Legendary set boxes <span class="sub">the only way to win these sets with coins</span></h3>${grid(BOXES.filter(b=>b.legend))}<h3>🎨 Theme boxes <span class="sub">every item matches the theme</span></h3>${grid(BOXES.filter(b=>b.theme&&!b.legend))}<h3>✨ Specialty boxes</h3>${grid(BOXES.filter(b=>b.cat))}
@@ -2498,7 +2527,7 @@ function finishShot(A){
   renderHUD();renderLB();
   setTimeout(nextTurn,msg?dur+100:cm==='Skip'?220:cm==='Fast'?450:1000);
 }
-function payout(str,par){if(str===1)return ACE_COINS;const d=str-par;const b=d<=-3?90:d===-2?45:d===-1?24:d===0?12:d===1?5:2;return Math.round(b*G.course.mult)}
+function payout(str,par){if(str===1)return ACE_COINS;const d=str-par;const b=d<=-3?45:d===-2?24:d===-1?12:d===0?6:d===1?3:1;return Math.round(b*G.course.mult)}
 let infoT=null;function showShotInfo(html){const e=$('#shotinfo');e.innerHTML=html;e.classList.add('show');clearTimeout(infoT);infoT=setTimeout(()=>e.classList.remove('show'),4200)}
 function dropFrom(px,py,tx,ty){const L=hyp(tx-px,ty-py)||1,ux=(tx-px)/L,uy=(ty-py)/L;let x=px,y=py;for(let i=0;i<300;i++){x+=ux;y+=uy;if(terrainAt(x,y)!=='water'){x+=ux*2;y+=uy*2;break}}return{x,y}}
 function endHole(){
@@ -2661,13 +2690,16 @@ function drawMinimap(c){const h=G.hd;if(!h||CW<640)return;const mw=96,ms=mw/W,mh
   const[vx0,vy0]=s2w(0,0),[vx1,vy1]=s2w(CW,CH);c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=1;c.strokeRect(x0+clamp(vx0,0,W)*ms,y0+clamp(vy0,0,h.H)*ms,(clamp(vx1,0,W)-clamp(vx0,0,W))*ms,(clamp(vy1,0,h.H)-clamp(vy0,0,h.H))*ms);
   circ(c,x0+h.pin.x*ms,y0+h.pin.y*ms,2.2,'#e63946');
   G.players.forEach(q=>{if(!q.holed)circ(c,x0+q.ball.x*ms,y0+q.ball.y*ms,2.2,q.look.ball)});c.restore()}
-const TRAIL_GLYPH={Snowfall:1,Hearts:1,Bats:1,Confetti:1,Bubbles:1,'Music Notes':1,Money:1,Stars:1,'Shooting Stars':1,'Crown Jewels':1,Glitch:1,Sakura:1,'Rocket Fuel':1,'Gold Dust':1};
+const TRAIL_GLYPH={Snowfall:1,Hearts:1,Bats:1,Confetti:1,Bubbles:1,'Music Notes':1,Money:1,Stars:1,'Shooting Stars':1,'Crown Jewels':1,Glitch:1,Sakura:1,'Rocket Fuel':1,'Gold Dust':1,Ember:1,'8-Bit':1,Sprinkles:1};
 function trailGlyph(c,st,x,y,s,i,t){
  if(st==='Snowfall'){c.strokeStyle='#e0f2fe';c.lineWidth=Math.max(.6,s*.22);flakeP(c,x,y,s)}
  else if(st==='Hearts'){heartP(c,x,y,s*.8);c.fillStyle=i%2?'#f43f5e':'#f9a8d4';c.fill()}
  else if(st==='Bats'){batP(c,x,y,s*.9,Math.sin(t*14+i)*.25);c.fillStyle='#1e1b2e';c.fill()}
  else if(st==='Confetti'){c.save();c.translate(x,y);c.rotate(i+t*4);c.fillStyle=`hsl(${(i*57)%360},90%,60%)`;c.fillRect(-s*.6,-s*.25,s*1.2,s*.5);c.restore()}
  else if(st==='Music Notes'||st==='Money'){c.font=`${s*2.1}px system-ui`;c.textAlign='center';c.textBaseline='middle';c.fillText(st==='Money'?(i%2?'💵':'💰'):(i%2?'🎵':'🎶'),x,y)}
+ else if(st==='Ember'){circ(c,x,y,s*.9,i%3?'rgba(220,38,38,.7)':'#fb923c');circ(c,x,y,s*.35,'#fde68a')}
+ else if(st==='8-Bit'){c.fillStyle=`hsl(${(i*40+t*150)%360},95%,60%)`;c.fillRect(x-s*.6,y-s*.6,s*1.2,s*1.2)}
+ else if(st==='Sprinkles'){c.save();c.translate(x,y);c.rotate(i*1.7);c.fillStyle=['#f43f5e','#facc15','#38bdf8','#a3e635'][i%4];c.fillRect(-s*.8,-s*.22,s*1.6,s*.44);c.restore()}
  else if(st==='Glitch'){c.fillStyle=i%2?'#22d3ee':'#e879f9';const o=Math.sin(t*30+i)>.6?s:0;c.fillRect(x-s*.6+o,y-s*.6,s*1.2,s*1.2)}
  else if(st==='Sakura'){c.save();c.translate(x,y);c.rotate(t*3+i);c.fillStyle=i%2?'#f9a8d4':'#fbcfe8';c.beginPath();c.ellipse(0,0,s,s*.5,0,0,TAU);c.fill();c.restore()}
  else if(st==='Rocket Fuel'){circ(c,x,y,s*1.1,i%3?'rgba(148,163,184,.55)':'#fb923c');circ(c,x,y,s*.45,'#fde047')}
@@ -2828,7 +2860,7 @@ function showFinal(){
   const net=G.scoring==='Net';
   const rows=G.players.map(p=>{const tot=p.scores.reduce((a,s)=>a+(s||0),0),nt=tot-courseHcp(p.hcp,nH);return{p,tot,tp:tot-parT,nt,ntp:nt-parT,bonus:0}}).sort((a,b)=>net?a.nt-b.nt||a.tot-b.tot:a.tot-b.tot);
   const mult=G.players.some(p=>p.cpu)?(DIFF[G.diff]||DIFF.Pro).mult:1,lenMul=nH/9;
-  rows.forEach((r,i)=>{if(r.p.prof<0)return;let b;if(rows.length===1)b=r.tp<0?60:r.tp===0?35:20;else{b=[75,35,20,10][i];b+=rows.filter((o,j)=>j>i&&o.p.cpu).length*15}
+  rows.forEach((r,i)=>{if(r.p.prof<0)return;let b;if(rows.length===1)b=r.tp<0?30:r.tp===0?18:10;else{b=[40,20,10,5][i];b+=rows.filter((o,j)=>j>i&&o.p.cpu).length*8}
     b=Math.round(b*mult*G.course.mult*lenMul);r.bonus=b;r.p.earned+=b;const pr=PROFILES[r.p.prof];pr.coins+=b;pr.career.earned+=b;pr.career.rounds++;recordRound(pr,r.p);const bk=String(nH);pr.career.best[bk]=Math.min(pr.career.best[bk]??999,r.tp)});saveProfiles();
   if(rows.length>1&&rows[0].p.prof>=0&&!G.tour)liveEvent(PROFILES[rows[0].p.prof],{type:'win',course:G.course.id,tp:rows[0].tp});
   setTimeout(()=>{if(liveOn())rows.forEach(r=>{if(r.p.prof>=0&&PROFILES[r.p.prof])leagueSync(PROFILES[r.p.prof]).catch(()=>{})})},1500);
@@ -2886,7 +2918,7 @@ window.addEventListener('keydown',e=>{
 });
 
 /* ===================== AVATAR STAGE ===================== */
-const STAGE_BG={Classic:['#5bb262','#1c4a25'],Holiday:['#2b5c8f','#0b1628'],Spooky:['#4c2a73','#120a1f'],Sports:['#2f7a4f','#0c1f14'],Party:['#7c3aed','#1e0b3a'],Spring:['#9fd27f','#2f5a3a'],Tropical:['#4cc3f0','#0e5f74'],Fantasy:['#4338ca','#0f0a2a'],Cyber:['#0e7490','#0b0b1f'],Samurai:['#be123c','#1c0a0a'],Space:['#1e3a8a','#020617'],Royal:['#7e22ce','#1a0b2e']};
+const STAGE_BG={Classic:['#5bb262','#1c4a25'],Holiday:['#2b5c8f','#0b1628'],Spooky:['#4c2a73','#120a1f'],Sports:['#2f7a4f','#0c1f14'],Party:['#7c3aed','#1e0b3a'],Spring:['#9fd27f','#2f5a3a'],Tropical:['#4cc3f0','#0e5f74'],Fantasy:['#4338ca','#0f0a2a'],Cyber:['#0e7490','#0b0b1f'],Samurai:['#be123c','#1c0a0a'],Space:['#1e3a8a','#020617'],Royal:['#7e22ce','#1a0b2e'],Inferno:['#b91c1c','#1c0a05'],Arcade:['#4c1d95','#0b0b1f'],Candy:['#f9a8d4','#831843']};
 function miniStage(c,w,h,th){const B=STAGE_BG[th]||STAGE_BG.Classic,g=c.createRadialGradient(w/2,h*.4,4,w/2,h*.5,h*.85);g.addColorStop(0,B[0]);g.addColorStop(1,B[1]);c.fillStyle=g;c.fillRect(0,0,w,h);
   const fy=h-10,sg=c.createRadialGradient(w/2,fy,2,w/2,fy,w*.45);sg.addColorStop(0,'rgba(255,255,255,.3)');sg.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=sg;c.beginPath();c.ellipse(w/2,fy,w*.45,h*.07,0,0,TAU);c.fill()}
 function drawAvatarStage(c,w,h,L,t){const th=lookTheme(L),B=STAGE_BG[th];const g=c.createRadialGradient(w/2,h*.35,10,w/2,h*.5,h*.8);g.addColorStop(0,B[0]);g.addColorStop(1,B[1]);c.fillStyle=g;c.fillRect(0,0,w,h);

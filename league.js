@@ -23,9 +23,9 @@ const MONTHS = ['January','February','March','April','May','June','July','August
 
 // Tournament tiers. Points go to every finisher; coins go to the top finishers.
 const TYPES = {
-  D: { name: 'Daily Open', holes: 9, base: 25, coins: [240, 150, 90], top10: 45, play: 15 },
-  W: { name: 'Weekly Classic', holes: 18, base: 75, coins: [600, 360, 240], top10: 120, play: 35 },
-  M: { name: 'Major', holes: 18, base: 200, coins: [1500, 900, 600], top10: 300, play: 90 },
+  D: { name: 'Daily Open', holes: 9, base: 25, coins: [120, 75, 45], top10: 25, play: 10 },
+  W: { name: 'Weekly Classic', holes: 18, base: 75, coins: [300, 180, 120], top10: 60, play: 20 },
+  M: { name: 'Major', holes: 18, base: 200, coins: [750, 450, 300], top10: 150, play: 45 },
 };
 
 /* ---------- storage ---------- */

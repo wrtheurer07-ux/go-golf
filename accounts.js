@@ -36,6 +36,9 @@ const SET_ITEMS = {
   Cyber: ['acc:hat:Cyber Helmet', 'acc:glasses:Cyber Visor', 'acc:aura:Neon Grid', 'acc:pet:Cyber Cat', 'acc:trail:Glitch', 'acc:club:Plasma', 'acc:design:Circuit', 'acc:holeout:Glitch Out', 'acc:title:Netrunner'],
   Samurai: ['acc:hat:Kabuto', 'acc:aura:Sakura Storm', 'acc:pet:Kitsune', 'acc:trail:Sakura', 'acc:club:Katana', 'acc:design:Yin Yang', 'acc:holeout:Dojo', 'acc:title:Ronin'],
   Space: ['acc:hat:Space Helmet', 'acc:aura:Orbit', 'acc:pet:Alien Buddy', 'acc:trail:Rocket Fuel', 'acc:club:Meteorite', 'acc:design:Saturn', 'acc:holeout:Launch', 'acc:title:Space Cadet'],
+  Inferno: ['acc:hat:Flame Crown', 'acc:aura:Hellfire', 'acc:pet:Lava Pup', 'acc:trail:Ember', 'acc:club:Obsidian', 'acc:design:Magma', 'acc:holeout:Eruption', 'acc:title:Inferno'],
+  Arcade: ['acc:hat:Gamer Headset', 'acc:aura:Power-Up', 'acc:pet:Pixel Pup', 'acc:trail:8-Bit', 'acc:club:Arcade', 'acc:design:Pixel Heart', 'acc:holeout:High Score', 'acc:title:Player One'],
+  Candy: ['acc:hat:Cupcake Hat', 'acc:aura:Sugar Rush', 'acc:pet:Gummy Bear', 'acc:trail:Sprinkles', 'acc:club:Candy Swirl', 'acc:design:Gumball', 'acc:holeout:Sweet Treats', 'acc:title:Sweet Tooth'],
   Royal: ['acc:hat:Emperor Crown', 'acc:aura:Regal', 'acc:pet:Royal Lion', 'acc:trail:Gold Dust', 'acc:club:Royal Scepter', 'acc:design:Royal Seal', 'acc:holeout:Coronation', 'acc:title:Your Majesty'],
 };
 const PACKS = [
@@ -44,7 +47,11 @@ const PACKS = [
   { id: 'set:samurai', name: 'Samurai Set', icon: '⛩️', theme: 'Samurai', cents: 499, coins: 0, once: true, items: SET_ITEMS.Samurai, desc: 'Kabuto helmet, Katana clubs, Yin Yang ball, Sakura trail, Dojo hole-out, Ronin title, plus the Mythic Sakura Storm aura and Kitsune pet.' },
   { id: 'set:space', name: 'Space Set', icon: '🚀', theme: 'Space', cents: 499, coins: 0, once: true, items: SET_ITEMS.Space, desc: 'Space Helmet, Meteorite clubs, Saturn ball, Rocket Fuel trail, Launch hole-out, Space Cadet title, plus the Mythic Orbit aura and Alien Buddy pet.' },
   { id: 'set:royal', name: 'Royal Set', icon: '👑', theme: 'Royal', cents: 499, coins: 0, once: true, items: SET_ITEMS.Royal, desc: 'Emperor Crown, Royal Scepter clubs, Royal Seal ball, Gold Dust trail, Coronation hole-out, Your Majesty title, plus the Mythic Regal aura and Royal Lion pet.' },
-  { id: 'set:all', name: 'All Four Legendary Sets', icon: '🌟', theme: 'Royal', cents: 1499, coins: 0, once: true, items: [].concat(SET_ITEMS.Cyber, SET_ITEMS.Samurai, SET_ITEMS.Space, SET_ITEMS.Royal), desc: 'Every piece of the Cyber, Samurai, Space and Royal sets (33 items, 8 Mythics). Save 25%.' },
+  { id: 'set:inferno', name: 'Inferno Set', icon: '🔥', theme: 'Inferno', cents: 499, coins: 0, once: true, items: SET_ITEMS.Inferno, desc: 'Flame Crown, Obsidian clubs, Magma ball, Ember trail, Eruption hole-out, Inferno title, plus the Mythic Hellfire aura and Lava Pup pet.' },
+  { id: 'set:arcade', name: 'Arcade Set', icon: '🕹️', theme: 'Arcade', cents: 499, coins: 0, once: true, items: SET_ITEMS.Arcade, desc: 'Gamer Headset, Arcade clubs, Pixel Heart ball, 8-Bit trail, High Score hole-out, Player One title, plus the Mythic Power-Up aura and Pixel Pup pet.' },
+  { id: 'set:candy', name: 'Candy Set', icon: '🍭', theme: 'Candy', cents: 499, coins: 0, once: true, items: SET_ITEMS.Candy, desc: 'Cupcake Hat, Candy Swirl clubs, Gumball ball, Sprinkles trail, Sweet Treats hole-out, Sweet Tooth title, plus the Mythic Sugar Rush aura and Gummy Bear pet.' },
+  { id: 'set:all7', name: 'All 7 Legendary Sets', icon: '🌟', theme: 'Royal', cents: 2499, coins: 0, once: true, items: [].concat(...Object.values(SET_ITEMS)), desc: 'Every piece of all seven sets: Cyber, Samurai, Space, Royal, Inferno, Arcade and Candy (57 items, 14 Mythics). Save almost 30%.' },
+  { id: 'mythbox', name: 'Mythic Box', icon: '🌈', cents: 199, coins: 0, mythBox: true, desc: "Always gives a Mythic you don't own yet, picked at random from every Mythic that drops from boxes. No duplicates, ever." },
   { id: 'c5', name: 'Handful of Coins', icon: '🪙', cents: 99, coins: 2500 },
   { id: 'c16', name: 'Pouch of Coins', icon: '👛', cents: 299, coins: 8250, bonus: '+10% bonus' },
   { id: 'c30', name: 'Bag of Coins', icon: '💰', cents: 499, coins: 15000, bonus: '+20% bonus', best: 'Popular' },
@@ -173,14 +180,14 @@ async function stripe(method, p, params) {
 console.log('[store]', JSON.stringify({ stripeKey: SK ? (SK.startsWith('sk_live_') ? 'live' : SK.startsWith('sk_test_') ? 'test' : 'unrecognized') : 'missing', webhookSecret: WHSEC ? 'set' : 'missing', storage: USE_UP ? 'upstash' : PERSISTENT ? 'file' : 'temporary' }));
 function config() {
   return { ok: true, enabled: STORE_ON, accounts: PERSISTENT, test: SK.startsWith('sk_test'),
-    packs: PACKS.map(({ id, name, icon, cents, coins, bonus, best, once, items, desc, theme }) => ({ id, name, icon, cents, coins, bonus, best, once, items, desc, theme })) };
+    packs: PACKS.map(({ id, name, icon, cents, coins, bonus, best, once, items, desc, theme, mythBox }) => ({ id, name, icon, cents, coins, bonus, best, once, items, desc, theme, mythBox })) };
 }
 // Credit a paid Checkout Session exactly once.
 async function credit(sess) {
   const acctId = sess.metadata && sess.metadata.acct, pack = packById(sess.metadata && sess.metadata.pack);
   if (!acctId || !pack || sess.payment_status !== 'paid') return false;
   if (!(await kv.setnx('paid:' + sess.id, { acct: acctId, at: Date.now() }))) return false;
-  await kv.push('grants:' + acctId, { id: sess.id, pack: pack.id, name: pack.name, coins: pack.coins, items: pack.items || [], at: Date.now() });
+  await kv.push('grants:' + acctId, { id: sess.id, pack: pack.id, name: pack.name, coins: pack.coins, items: pack.items || [], mythBox: !!pack.mythBox, at: Date.now() });
   console.log('[store] credited', pack.id, 'to', acctId);
   return true;
 }
