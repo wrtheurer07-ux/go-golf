@@ -149,7 +149,7 @@ async function login(m) {
   const save = await kv.get('save:' + id);
   return { ok: true, user: acct.user, token, profile: save ? save.profile : null, at: save ? save.at : 0, grants: await kv.list('grants:' + id) };
 }
-async function logout(m) { const a = await authed(m); if (a.err) return { ok: true }; const h = sha(m.token); a.acct.sessions = a.acct.sessions.filter(s => s.h !== h); await kv.set('acct:' + a.acct.id, a.acct); return { ok: true }; }
+async function logout(m) { const a = await authed(m); if (a.err) return { ok: true }; const h = sha(m.token); AUTHC.delete(String(m.user || '').toLowerCase() + ':' + h); a.acct.sessions = a.acct.sessions.filter(s => s.h !== h); await kv.set('acct:' + a.acct.id, a.acct); return { ok: true }; }
 async function password(m) {
   const a = await authed(m); if (a.err) return a; const acct = a.acct, np = String(m.newPass || '');
   if (!crypto.timingSafeEqual(Buffer.from(await scrypt(String(m.pass || ''), acct.salt), 'hex'), Buffer.from(acct.hash, 'hex'))) return { err: 'Your current password is wrong.' };
@@ -313,6 +313,7 @@ async function tradeOffer(m) {
   const id = crypto.randomBytes(6).toString('hex'), at = Date.now();
   const t = { id, from: me.id, fromUser: me.user, to: toId, toUser: other.user, give, get, status: 'open', at };
   await kv.set('trade:' + id, t); await kv.push('trades:' + me.id, id); await kv.push('trades:' + toId, id);
+  pushInbox(toName, { id: crypto.randomBytes(6).toString('hex'), type: 'trade', from: me.user, at: Date.now() });
   if (give.items.length || give.coins) await kv.push('grants:' + me.id, { id: 'trade:' + id + ':out', trade: id, name: 'Trade offer sent to ' + other.user + ' (held until they answer)', coins: -give.coins, items: [], take: give.items, at });
   console.log('[trade] offer', id);
   return { ok: true, trade: tview(t, me.id), grants: await kv.list('grants:' + me.id) };
@@ -352,11 +353,80 @@ async function tradeInventory(m) {
 /* ---------- HTTP ---------- */
 const hits = new Map();
 setInterval(() => hits.clear(), 60000);
+
+/* ---------- social: who's online, game invites and direct messages ----------
+   Kept in memory only (nothing is written to storage), so it resets when the server restarts.
+   Each signed-in player checks in every ~15 seconds; anyone seen in the last 45 seconds counts as online. */
+const PRES = new Map(), INBOX = new Map(), THREADS = new Map(), AUTHC = new Map(), RATE = new Map();
+const ONLINE_MS = 45000, STATUSES = ['home', 'playing', 'lobby'];
+async function authFast(m) {
+  const user = String(m.user || '').toLowerCase(), key = user + ':' + sha(String(m.token || ''));
+  const hit = AUTHC.get(key); if (hit && hit.exp > Date.now()) return { acct: hit.acct };
+  const a = await authed(m); if (a.err) return a;
+  if (AUTHC.size > 5000) AUTHC.clear();
+  const acct = { id: a.acct.id, user: a.acct.user }; AUTHC.set(key, { acct, exp: Date.now() + 10 * 60e3 });
+  return { acct };
+}
+const isOnline = k => { const p = PRES.get(k); return !!p && Date.now() - p.at < ONLINE_MS; };
+function limited(k, gapMs, perMin) {
+  const now = Date.now(), r = RATE.get(k) || { last: 0, n: 0, win: now };
+  if (now - r.win > 60e3) { r.win = now; r.n = 0; }
+  if (now - r.last < gapMs || r.n >= perMin) return true;
+  r.last = now; r.n++; RATE.set(k, r); return false;
+}
+function pushInbox(k, msg) { const q = INBOX.get(k) || []; q.push(msg); INBOX.set(k, q.slice(-50)); }
+function cleanLook(l) {
+  const o = {}; if (!l || typeof l !== 'object') return o; let n = 0;
+  for (const k in l) { if (n++ > 40) break; if (/^\w{1,12}$/.test(k) && typeof l[k] === 'string') o[k] = l[k].slice(0, 24); }
+  return o;
+}
+async function socialPing(m) {
+  const a = await authFast(m); if (a.err) return a;
+  const me = a.acct.user, k = me.toLowerCase(), now = Date.now();
+  PRES.set(k, { user: me, at: now, lvl: Math.max(1, Math.min(999, Math.floor(Number(m.lvl) || 1))), title: String(m.title || '').slice(0, 24),
+    status: STATUSES.includes(m.status) ? m.status : 'home', look: cleanLook(m.look) });
+  for (const [u, p] of PRES) if (now - p.at > ONLINE_MS * 4) PRES.delete(u);
+  const online = [...PRES.values()].filter(p => now - p.at < ONLINE_MS && p.user.toLowerCase() !== k).sort((x, y) => y.lvl - x.lvl).slice(0, 100);
+  const inbox = INBOX.get(k) || []; INBOX.delete(k);
+  return { ok: true, online, inbox };
+}
+async function socialDm(m) {
+  const a = await authFast(m); if (a.err) return a;
+  const me = a.acct.user, k = me.toLowerCase(), to = String(m.to || '').trim().toLowerCase();
+  if (!USER_RE.test(to) || to === k) return { err: 'Pick another player.' };
+  if (!isOnline(to)) return { err: 'That player just went offline.' };
+  const text = String(m.text || '').replace(/\s+/g, ' ').trim().slice(0, 200);
+  if (!text) return { err: 'Type a message first.' };
+  if (BAD.test(text)) return { err: 'Please keep messages friendly.' };
+  if (limited('dm:' + k, 600, 25)) return { err: "You're sending messages too fast." };
+  const msg = { id: crypto.randomBytes(6).toString('hex'), type: 'dm', from: me, text, at: Date.now() };
+  pushInbox(to, msg);
+  const tk = [k, to].sort().join('|'), th = THREADS.get(tk) || []; th.push({ from: me, text, at: msg.at }); THREADS.set(tk, th.slice(-60));
+  if (THREADS.size > 20000) THREADS.clear();
+  return { ok: true, msg };
+}
+async function socialThread(m) {
+  const a = await authFast(m); if (a.err) return a;
+  const k = a.acct.user.toLowerCase(), other = String(m.with || '').trim().toLowerCase();
+  if (!USER_RE.test(other)) return { ok: true, msgs: [] };
+  return { ok: true, msgs: THREADS.get([k, other].sort().join('|')) || [], online: isOnline(other) };
+}
+async function socialInvite(m) {
+  const a = await authFast(m); if (a.err) return a;
+  const me = a.acct.user, k = me.toLowerCase(), to = String(m.to || '').trim().toLowerCase(), code = String(m.code || '').toUpperCase();
+  if (!USER_RE.test(to) || to === k) return { err: 'Pick another player.' };
+  if (!/^[A-Z]{4}$/.test(code)) return { err: 'Create a room first.' };
+  if (!isOnline(to)) return { err: 'That player just went offline.' };
+  if (limited('inv:' + k, 1500, 12)) return { err: 'Slow down a little.' };
+  pushInbox(to, { id: crypto.randomBytes(6).toString('hex'), type: 'invite', from: me, code, at: Date.now() });
+  return { ok: true };
+}
 const ROUTES = { 'acct/register': register, 'acct/login': login, 'acct/logout': logout, 'acct/password': password, 'acct/save': save, 'acct/load': load,
   'shop/checkout': checkout, 'shop/verify': verify, 'shop/grants': grants, 'shop/redeem': redeem,
   'trade/offer': tradeOffer, 'trade/accept': m => tradeAnswer(m, 'accept'), 'trade/decline': m => tradeAnswer(m, 'decline'), 'trade/cancel': m => tradeAnswer(m, 'cancel'),
-  'trade/list': tradeList, 'trade/inventory': tradeInventory };
-function isAcctRoute(p) { return /^\/api\/(acct|shop|stripe|trade)\//.test(p); }
+  'trade/list': tradeList, 'trade/inventory': tradeInventory,
+  'social/ping': socialPing, 'social/dm': socialDm, 'social/thread': socialThread, 'social/invite': socialInvite };
+function isAcctRoute(p) { return /^\/api\/(acct|shop|stripe|trade|social)\//.test(p); }
 function handle(req, res) {
   const url = new URL(req.url, 'http://x'), route = url.pathname.replace(/^\/api\//, '');
   const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS' };

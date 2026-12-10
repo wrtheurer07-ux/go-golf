@@ -97,6 +97,40 @@ Each club type has two Mythic Forge clubs with stats past the normal 10-point ca
 - **Double XP weekends:** all XP counts twice on Saturdays and Sundays, Pass progress included.
 - New achievements: Season Ticket (Pass tier 10), Storm Chaser (tier 40) and Jackpot!
 
+### Forms
+Forms are a new kind of cosmetic. Instead of adding an item, a Form turns your whole golfer into something else, and the rest of your outfit, pet and aura still show. There are 8 Forms:
+- **8-Bit** (12,000 🪙) and **Shadow Walker** and **Tidal** (15,000 🪙 each), sold in the Pro Shop under the 🌀 Forms theme.
+- **Living Flame**, **Neon Wireframe**, **Glitch**, **Cosmic Void** and **Phantom** are Mythic and come only from the Form Shifter box (4,000 🪙).
+
+Equip a Form from the Locker's Form tab or from Customize.
+
+### Clubs with special abilities
+Eight Arcana clubs (35k–50k 🪙) each have a power that triggers on the shot:
+- **Phantom Driver**: the ball passes through trees.
+- **Stone Skipper**: the ball skips once across water.
+- **Eye of the Storm**: wind has no effect.
+- **Laser Line**: mishits fly dead straight.
+- **Dune Walker**: no distance lost from sand or rough.
+- **Homing Wedge**: the roll curls toward the pin.
+- **Magnetar**: the cup pulls in putts that come close.
+- **Flatliner**: putts ignore slope.
+
+A banner shows when an ability fires.
+
+### Par-3 courses
+All three are 18 holes at par 54:
+- **Sunny Acres Par 3** (Easy, 800 🪙): 75–130 yds with big greens.
+- **Island Hopper** (Medium, 3,000 🪙): lots of water, and almost half the greens are islands.
+- **Devil's Thimble** (Hard, 6,000 🪙): 180–230 yds with tiny greens ringed by bunkers and water.
+
+### Players online
+When you're signed in, the home screen lists the accounts online right now, with their level and what they're doing. Next to each player you can:
+- 💬 message them
+- ⛳ invite them to a room (one is created for you if needed)
+- 🤝 open a trade with them
+
+Messages are filtered for bad language and rate-limited. Who's online and recent messages are kept in server memory, so they reset when the server restarts. Saved accounts and trades don't.
+
 ### Redeem codes
 Signed-in players can enter a code in **Pro Shop → 💳 Coin Store → Redeem a code**. Codes live in `CODES` in `accounts.js`, stored only as SHA-256 fingerprints, so reading the code (or this repo) doesn't reveal them. A code marked `owner: 'one'` locks to the first account that redeems it. A code marked `owner: 'each'` works once on every account (the 50,000-coin gift code works this way).
 
