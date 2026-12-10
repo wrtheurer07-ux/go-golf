@@ -1886,7 +1886,7 @@ async function buyPack(pr,id,btn){const a=acctOf(pr);if(!a){showAccount(pr);retu
 
 /* ---------- mystery boxes ---------- */
 const BOXES=[{id:'std',name:'Mystery Box',price:600,icon:'🎁',odds:[55,30,11.5,3,.5],desc:'A random cosmetic you don\'t own yet. Mostly Common and Rare, with a small chance of Epic, Legendary, or even Mythic.'},
- {id:'pre',name:'Premium Box',price:2500,icon:'💎',odds:[0,0,65,30,5],desc:'Guaranteed Epic or better, with a tiny 0.05% Mythic chance.'},
+ {id:'pre',name:'Premium Box',price:2500,icon:'💎',odds:[0,0,65,30,5],desc:'Guaranteed Epic or better, with a 0.5% Mythic chance.'},
  {id:'lucky',name:'Lucky Dip',price:250,icon:'🍀',odds:[75,22,3,0,0],group:'classic',desc:'Cheap and cheerful. Mostly Common items, with a small shot at Rare or Epic.'},
  {id:'th:Holiday',name:'Holiday Box',price:900,icon:'🎄',theme:'Holiday',odds:[40,35,19,5,1],desc:'Only Holiday items: Santa hats, ugly sweaters, snowy trails and more.'},
  {id:'th:Spooky',name:'Spooky Box',price:900,icon:'🎃',theme:'Spooky',odds:[40,35,19,5,1],desc:'Only Spooky items: witch hats, bat wings, skull paint and more.'},
@@ -1907,9 +1907,10 @@ const BOXES=[{id:'std',name:'Mystery Box',price:600,icon:'🎁',odds:[55,30,11.5
  {id:'gear',name:'Club Locker',price:1200,icon:'🏌️',cat:['club','design'],odds:[15,30,35,17,3],desc:'Club finishes and golf ball designs only.'}];
 const boxFits=(b,x)=>b.theme?accTheme(x.k,x.v)===b.theme:b.cat?b.cat.includes(x.k):true;
 const boxLeft=(pr,b)=>boxPool(pr).filter(x=>boxFits(b,x)).length;
-const PITY=15,VAULT_PRICE=100000,MYTHIC_ODDS=0.05;
-// Every coin box: a 0.05% Mythic chance. The rest of the old Mythic chance moves to Legendary.
-BOXES.forEach(b=>{if(b.odds[4]>0){b.odds[3]=+(b.odds[3]+b.odds[4]-MYTHIC_ODDS).toFixed(2);b.odds[4]=MYTHIC_ODDS}});
+const PITY=15,VAULT_PRICE=100000,MYTHIC_ODDS=0.5,MYTHIC_BOX_BUMP=500;
+// Every coin box that can drop a Mythic: a 0.5% Mythic chance (the rest of the old chance moves to Legendary),
+// and 500 coins added to its price, about what that extra 0.45% chance is worth with a Mythic valued at the Vault price.
+BOXES.forEach(b=>{if(b.odds[4]>0){b.odds[3]=+(b.odds[3]+b.odds[4]-MYTHIC_ODDS).toFixed(2);b.odds[4]=MYTHIC_ODDS;b.price+=MYTHIC_BOX_BUMP}});
 const weekKey=()=>{const d=new Date(),day=(d.getUTCDay()+6)%7;d.setUTCDate(d.getUTCDate()-day);return d.toISOString().slice(0,10)};
 function vaultItem(){const box=mythAll().filter(x=>x.e[3]==='box');return box[hashStr('vault'+weekKey())%box.length]}
 function buyVault(pr,done){const v=vaultItem();if(pr.owned.includes(v.id)){toast('You already own this week\'s Mythic!');return}

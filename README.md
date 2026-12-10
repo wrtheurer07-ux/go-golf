@@ -41,7 +41,7 @@ Notes:
 - **Overall leaderboard**: Tournaments & Rankings → National Rankings ranks everyone by level and XP from every round they play. You can also sort by tournament points, handicap, rounds, birdies, aces or longest drive.
 - **Mystery Boxes**: Classic (Mystery, Premium, Lucky Dip), a box for each theme, and specialty boxes (Pet Carrier, Effects Orb, Club Locker).
 - **Legendary theme sets**: Cyber, Samurai, Space, Royal, Inferno, Arcade and Candy. In the game they only come from boxes. In the Coin Store each set is $4.99, or all seven for $24.99.
-- **Mythics**: every coin box has a 0.05% Mythic chance. The Coin Store's **Mythic Box** ($1.99) always gives a Mythic you don't own, with each remaining one equally likely.
+- **Mythics**: every coin box has a 0.5% Mythic chance. The Coin Store's **Mythic Box** ($1.99) always gives a Mythic you don't own, with each remaining one equally likely.
 - **Locker**: press 👕 Locker on the home screen to swap hats, auras, pets, clubs, trails and more. Save up to 3 outfits.
 - **Mythic items**: the rarest cosmetics, including auras, dragons, a Phoenix and special titles. Get them from boxes (Premium Boxes guarantee one within 15 opens), the weekly Mythic Vault, prestige achievements, and Collection Book milestones.
 
