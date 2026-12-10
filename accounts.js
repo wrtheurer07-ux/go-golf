@@ -21,8 +21,10 @@ const FILE = path.join(DATA_DIR, 'accounts.json');
 const UP_URL = (process.env.UPSTASH_REDIS_REST_URL || '').replace(/\/$/, '');
 const UP_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || '';
 const USE_UP = !!(UP_URL && UP_TOKEN);
-const SK = process.env.STRIPE_SECRET_KEY || '';
-const WHSEC = process.env.STRIPE_WEBHOOK_SECRET || '';
+// Forgive stray spaces or quote marks pasted around a value.
+const envVal = k => String(process.env[k] || '').trim().replace(/^["']|["']$/g, '').trim();
+const SK = envVal('STRIPE_SECRET_KEY');
+const WHSEC = envVal('STRIPE_WEBHOOK_SECRET');
 // Render's free disk is wiped on every deploy and restart, so only call storage "persistent"
 // when it really is: Upstash, an explicit DATA_DIR (a mounted disk), or not running on Render.
 const PERSISTENT = USE_UP || !!process.env.DATA_DIR || !process.env.RENDER;
@@ -148,8 +150,16 @@ async function stripe(method, p, params) {
   if (j.error) throw new Error(j.error.message || 'Stripe error');
   return j;
 }
+// Setup check: which setting NAMES the server can see and whether each value looks right. Never shows values.
+function diag() {
+  const kind = SK ? (SK.startsWith('sk_test_') ? 'ok (test key)' : SK.startsWith('sk_live_') ? 'ok (live key)' : SK.startsWith('pk_') ? 'WRONG: this is the publishable key, use the secret key (sk_...)' : SK.startsWith('rk_') ? 'restricted key: use the standard secret key (sk_...)' : SK.startsWith('whsec_') ? 'WRONG: this is the webhook secret, not the API key' : 'unrecognized (should start with sk_test_)') : 'missing';
+  return { build: 'store-2', names: Object.keys(process.env).filter(k => /stripe|upstash|public_url|data_dir/i.test(k)).sort(),
+    stripeKey: kind, webhookSecret: WHSEC ? (WHSEC.startsWith('whsec_') ? 'ok' : 'unrecognized (should start with whsec_)') : 'missing',
+    publicUrl: process.env.PUBLIC_URL ? 'set' : 'missing', storage: USE_UP ? 'upstash' : PERSISTENT ? 'file' : 'temporary' };
+}
+console.log('[store] setup check', JSON.stringify(diag()));
 function config() {
-  return { ok: true, enabled: STORE_ON, accounts: PERSISTENT, test: SK.startsWith('sk_test'),
+  return { ok: true, enabled: STORE_ON, accounts: PERSISTENT, test: SK.startsWith('sk_test'), setup: diag(),
     packs: PACKS.map(({ id, name, icon, cents, coins, bonus, best, once, items, desc }) => ({ id, name, icon, cents, coins, bonus, best, once, items, desc })) };
 }
 // Credit a paid Checkout Session exactly once.
