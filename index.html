@@ -263,16 +263,17 @@
   .lk-it:hover{border-color:#5fd17a}.lk-it.on{border-color:#ffd56b;background:#2a2108}.lk-it.myth{border-color:#ff4fd8}.lk-it canvas{width:84px;height:84px;border-radius:9px}.lk-it small{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
   .lk-outfits{margin-top:10px}.lk-outfits .lbl{font-size:12px;color:#9db5a3;margin-bottom:4px}.lk-of{display:flex;gap:5px;margin-bottom:5px}.lk-of button:first-child{flex:1;padding:6px}.lk-of .sm{padding:6px 9px}
   @media (max-width:720px){
-   #modal .mbox.locker{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0;padding:10px 10px 16px;display:flex;flex-direction:column;overflow:hidden}
+   #modal .mbox.locker{width:100vw;max-width:100vw;height:100vh;max-height:100vh;border-radius:0;padding:10px 10px 28px;display:block;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+   @supports (height:100dvh){#modal .mbox.locker{height:100dvh;max-height:100dvh}}
    .lk-head{margin-bottom:6px;flex:none}.lk-head h2{font-size:20px}.lk-head .seg{overflow-x:auto;flex-wrap:nowrap;max-width:60vw}
-   .lk-body{flex-direction:column;gap:8px;flex:1;min-height:0}
+   .lk-body{flex-direction:column;align-items:stretch;gap:8px}
    .lk-left{width:100%;display:grid;grid-template-columns:120px 1fr;gap:8px;align-items:start;flex:none}
    .lk-left canvas{width:120px;height:auto;grid-row:span 2}
    .lk-outfits{margin-top:0}.lk-outfits .lbl{margin-bottom:3px}.lk-of{margin-bottom:3px}.lk-of button:first-child{padding:5px;font-size:12px}.lk-of .sm{padding:5px 8px}
    .lk-left .row{margin-top:0!important;flex-wrap:wrap;justify-content:flex-start!important}.lk-left .row button{padding:6px 9px;font-size:12px}
-   .lk-right{display:flex;flex-direction:column;min-height:0;flex:1}
-   .lk-tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-bottom:6px;flex:none;scrollbar-width:none}.lk-tabs::-webkit-scrollbar{display:none}.lk-tabs .tb{flex:none;margin:0}
-   .lk-grid{grid-template-columns:repeat(auto-fill,minmax(86px,1fr));align-content:start;max-height:none;flex:1;min-height:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+   .lk-right{display:block}
+   .lk-tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:6px 0;margin:0 0 6px;scrollbar-width:none;position:sticky;top:-10px;z-index:3;background:var(--panel);touch-action:pan-x}.lk-tabs::-webkit-scrollbar{display:none}.lk-tabs .tb{flex:none;margin:0}
+   .lk-grid{grid-template-columns:repeat(auto-fill,minmax(86px,1fr));align-content:start;max-height:none;overflow:visible}.lk-it{touch-action:pan-y}
    .lk-it canvas{width:72px;height:72px}.lk-right .note{flex:none}}
   .card .rtag{display:block;text-align:center;font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
   .boxcard{cursor:default}
@@ -2004,9 +2005,9 @@ function track(p,ev,d){if(!p||p.prof<0)return;const pr=PROFILES[p.prof];if(!pr)r
 /* ---------- locker: swap your look from the home screen ---------- */
 const LOCKER_TABS=[['hat','🧢 Hats'],['glasses','🕶️ Eyewear'],['face','🎨 Face'],['neck','🎀 Neck'],['back','🎒 Back'],['pattern','👕 Shirt'],['extra','⌚ Wrist'],['aura','🌟 Aura'],['pet','🐶 Pet'],['club','🏌️ Clubs'],['design','⚪ Ball'],['trail','☄️ Trail'],['holeout','🎉 Hole-out'],['celebrate','🙌 Celebrate'],['title','🏷️ Title'],['skinfx','✨ Skin']];
 const LOCKER_KEYS=LOCKER_TABS.map(x=>x[0]);
-function showLocker(pi){S.hubProf=pi??S.hubProf??0;const pr=hubPr();pr.outfits=pr.outfits||[null,null,null];S.lockTab=S.lockTab||'hat';
+function showLocker(pi){S.hubProf=pi??S.hubProf??0;const pr=hubPr();pr.outfits=pr.outfits||[null,null,null];S.lockTab=S.lockTab||'hat';S.lockDrawn=null;
   const md=$('#modal');md.classList.remove('hidden');
-  const draw=()=>{const key=S.lockTab,items=ACC[key].filter(e=>owns(pr,`acc:${key}:${e[0]}`)),locked=ACC[key].length-items.length;
+  const draw=()=>{const ob=md.querySelector('.mbox.locker'),og=md.querySelector('.lk-grid'),ot=md.querySelector('.lk-tabs'),obTop=ob?ob.scrollTop:0,otLeft=ot?ot.scrollLeft:0,keep=ob&&S.lockDrawn===S.lockTab?{b:ob.scrollTop,g:og?og.scrollTop:0,t:ot?ot.scrollLeft:0}:null;S.lockDrawn=S.lockTab;const key=S.lockTab,items=ACC[key].filter(e=>owns(pr,`acc:${key}:${e[0]}`)),locked=ACC[key].length-items.length;
    md.innerHTML=`<div class="mbox locker"><div class="lk-head"><h2>👕 Locker</h2>${PROFILES.length>1?`<div class="seg" id="lk-who">${PROFILES.map((q,i)=>`<button class="${q===pr?'on':''}" data-w="${i}">${esc(q.name)}</button>`).join('')}</div>`:`<b style="color:#9db5a3">${esc(pr.name)}</b>`}<button class="ghost" id="lk-x" title="Close">✕</button></div>
     <div class="lk-body"><div class="lk-left"><canvas id="lk-cv" width="260" height="330"></canvas>
       <div class="lk-outfits"><div class="lbl">Saved outfits</div>${pr.outfits.map((o,i)=>`<div class="lk-of"><button class="${o?'':'ghost'}" data-wear="${i}" ${o?'':'disabled'}>${o?esc(o.name):'Empty slot'}</button><button class="ghost sm" data-save="${i}" title="Save what you're wearing here">💾</button></div>`).join('')}</div>
@@ -2014,6 +2015,7 @@ function showLocker(pi){S.hubProf=pi??S.hubProf??0;const pr=hubPr();pr.outfits=p
      <div class="lk-right"><div class="lk-tabs">${LOCKER_TABS.map(([k,n])=>`<button class="tb ${k===key?'on':''}" data-lt="${k}">${n}</button>`).join('')}</div>
       <div class="lk-grid">${items.map(e=>{const rk=rarityOf(e),on=pr.look[key]===e[0];return`<button class="lk-it ${on?'on':''} ${rk===4?'myth':''}" data-v="${esc(e[0])}"><canvas width="120" height="120" data-lp="${key}|${esc(e[0])}"></canvas><span>${esc(e[0])}</span><small class="${rk===4?'mythtxt':''}" style="color:${RARITY[rk][1]}">${on?'✓ Wearing':RARITY[rk][0]}</small></button>`}).join('')}</div>
       ${locked?`<div class="note" style="margin-top:8px">🔒 ${locked} more ${ACC_LABEL[key].toLowerCase()} to unlock. <a href="#" id="lk-shop">Visit the Pro Shop →</a></div>`:`<div class="note" style="margin-top:8px">You own every one of these!</div>`}</div></div></div>`;
+   {const nb=md.querySelector('.mbox.locker'),ng=md.querySelector('.lk-grid'),nt=md.querySelector('.lk-tabs');if(keep){nb.scrollTop=keep.b;ng.scrollTop=keep.g;nt.scrollLeft=keep.t}else if(ot&&nt){nt.scrollLeft=otLeft;if(obTop>0)nb.scrollTop=Math.min(obTop,nt.getBoundingClientRect().top-nb.getBoundingClientRect().top+nb.scrollTop-4)}}
    md.querySelectorAll('[data-lt]').forEach(b=>b.onclick=()=>{S.lockTab=b.dataset.lt;SFX.click();draw()});
    md.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{S.hubProf=+b.dataset.w;md.classList.add('hidden');showLocker(S.hubProf)});
    md.querySelectorAll('.lk-it').forEach(b=>b.onclick=()=>{pr.look[key]=b.dataset.v;saveProfiles();SFX.click();if(key==='holeout'||key==='celebrate')S.lockPlay=performance.now();draw()});
