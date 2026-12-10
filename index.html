@@ -151,6 +151,26 @@
   .mbox{background:var(--panel);border:1px solid #2b4d36;border-radius:18px;padding:22px 26px;max-width:96vw;max-height:92vh;overflow:auto;box-shadow:0 20px 60px #000}
   .mbox h2{margin:0 0 14px}
   table.sc{border-collapse:collapse;font-size:13.5px}
+  select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid #3d6b4b;background:#0b1a10;color:var(--txt)}
+  #scr-league .panel{width:min(1020px,97vw)}
+  .lg-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .chip{display:inline-block;background:#0b1a10;border:1px solid #2b4d36;border-radius:999px;padding:3px 10px;font-size:12.5px;margin:2px 4px 2px 0;color:#c7dccb;white-space:nowrap}
+  .chip b{color:var(--gold)}
+  .tcard{background:#0f2416;border:1px solid #2b4d36;border-radius:14px;padding:12px 14px;margin:10px 0}
+  .tcard.t-W{border-color:#3b6ea5}.tcard.t-M{border-color:#d4a017;box-shadow:0 0 18px #d4a01733}
+  .thead{display:grid;grid-template-columns:150px 1fr 190px;gap:14px;align-items:center}
+  .thead canvas{border-radius:10px;width:150px;height:100px;background:#0b1a10}
+  .tname{font-size:19px;font-weight:800}.tname small{font-size:12px;color:var(--mut);font-weight:600;margin-left:6px}
+  .tact{text-align:center}.tact .big{width:100%}
+  .tres{background:#0b1a10;border-radius:10px;padding:8px;font-size:13px;line-height:1.5}
+  .tres b{font-size:20px;color:var(--gold)}
+  details>summary{cursor:pointer;color:var(--gold);margin-top:8px;font-weight:700}
+  table.lgt{width:100%;margin-top:6px}
+  table.lgt tr.me td{background:#33461a}
+  table.lgt .nm{text-align:left}
+  .hcpbig{font-size:52px;font-weight:900;color:var(--gold);line-height:1}
+  .lg-grid{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+  @media(max-width:760px){.thead{grid-template-columns:1fr}.thead canvas{display:none}}
   table.sc th,table.sc td{padding:5px 7px;text-align:center;border-bottom:1px solid #2b4d36}
   table.sc td:first-child,table.sc th:first-child{text-align:left;min-width:120px}
   table.sc .par td{color:var(--mut)}
@@ -174,7 +194,7 @@
   <div class="title-card">
     <div class="logo">⛳ Fairway <span>Legends</span></div>
     <div class="tag">7 courses · 5 to 18 holes · real club brands · shot shaping · weather · online play</div>
-    <div class="title-btns"><button class="big" id="btn-play">Tee It Up</button><button class="big" id="btn-online">🌐 Play Online</button><button class="big" id="btn-shop-title">🛒 Pro Shop</button></div>
+    <div class="title-btns"><button class="big" id="btn-play">Tee It Up</button><button class="big" id="btn-online">🌐 Play Online</button><button class="big" id="btn-league">🏆 Tournaments &amp; Rankings</button><button class="big" id="btn-shop-title">🛒 Pro Shop</button></div>
     <div id="title-wallet"></div>
     <div class="howto">
       <b>How to play</b><br>
@@ -216,6 +236,19 @@
     </div>
     <p class="note" id="on-status"></p>
     <div class="row"><button class="ghost" id="on-back">← Main Menu</button></div>
+  </div>
+</section>
+
+<section id="scr-league" class="screen">
+  <div class="panel">
+    <div class="lg-top"><h2 style="margin:0">🏆 Tournaments &amp; Rankings</h2><div id="lg-me"></div></div>
+    <div class="lg-top">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="note">Golfer</span><div class="seg" id="lg-golfer"></div></div>
+      <div style="display:flex;gap:8px;align-items:center"><span class="note">Home state</span><select id="lg-state"></select><button id="lg-refresh" title="Refresh">🔄</button></div>
+    </div>
+    <div class="tabs" id="lg-tabs"><button data-lt="tours">🏆 Tournaments</button><button data-lt="rank">🇺🇸 National Rankings</button><button data-lt="hcp">📊 My Handicap</button></div>
+    <div id="lg-body"></div>
+    <div class="row"><button class="ghost" id="lg-back">← Main Menu</button></div>
   </div>
 </section>
 
@@ -666,6 +699,7 @@ function fixProfile(p){p.coins=p.coins??500;p.owned=p.owned||[];p.bag={...DEFAUL
   const rl=randomLook();p.look={...rl,hand:'Right',...(p.look||{})};
   for(const k in LIST_KEYS)if(!LIST_KEYS[k].includes(p.look[k]))p.look[k]=k==='hand'?'Right':rl[k];
   p.career={rounds:0,best:{},longest:0,aces:0,eagles:0,birdies:0,earned:0,...(p.career||{})};
+  p.hist=Array.isArray(p.hist)?p.hist:[];p.tours=p.tours||{};p.ledger=p.ledger||{};p.claimed=p.claimed||[];p.state=p.state||'';
   for(const cat in DEFAULT_BAG){if(!BRANDS[cat][p.bag[cat]]||!owns(p,`club:${cat}:${p.bag[cat]}`))p.bag[cat]=DEFAULT_BAG[cat]}
   if(!BALL_GEAR[p.gear.ball]||!owns(p,`ball:${p.gear.ball}`))p.gear.ball=0;
   if(!FLEX[p.gear.flex])p.gear.flex='Stiff';if(!LOFT[p.gear.loft])p.gear.loft='10.5°';
@@ -674,6 +708,23 @@ function loadProfiles(){try{let a=JSON.parse(localStorage.getItem(PKEY)||'null')
 let PROFILES=loadProfiles();
 function saveProfiles(){try{localStorage.setItem(PKEY,JSON.stringify(PROFILES))}catch(e){}}
 function ensureProfiles(n){while(PROFILES.length<n)PROFILES.push(newProfile('Player '+(PROFILES.length+1)));saveProfiles()}
+/* ===================== HANDICAP ===================== */
+// Each finished round gets a differential: strokes over par, scaled to 18 holes, minus the round's difficulty rating.
+// A hole counts as at most par+3. The handicap index is the average of the best 8 of your last 10 differentials
+// (best 80% when you have fewer than 10; at least 3 rounds are needed).
+const CPU_HCP={Rookie:5,Pro:-3,Legend:-10};
+const r1=v=>Math.round(v*10)/10;
+function roundRating(m,weather,courseId){return r1(({Forward:-1.5,Back:1.5}[m.tees]||0)+({Easy:-1,Hard:1}[m.pins]||0)+({Slow:-.5,Fast:.5}[m.greens]||0)+({Calm:-1,Strong:1.5}[m.windSet]||0)+({Rain:.5,Windy:1}[weather]||0)+(m.assist==='Off'?1:0)+(courseById(courseId).mult-1)*3)}
+function hcpInfo(pr){const R=(pr.hist||[]).slice(-10),n=R.length;if(n<3)return{idx:null,n,R,used:new Set(),k:0};
+  const k=Math.max(1,Math.round(n*.8)),best=R.map((r,i)=>i).sort((a,b)=>R[a].diff-R[b].diff).slice(0,k);
+  return{idx:clamp(r1(best.reduce((t,i)=>t+R[i].diff,0)/k),-20,54),n,R,used:new Set(best),k}}
+const hcpOf=pr=>hcpInfo(pr).idx;
+const fmtHcp=h=>h==null?'—':h<0?'+'+(-h).toFixed(1):h.toFixed(1);
+const courseHcp=(h,holes)=>h==null?0:Math.round(h*holes/18);
+function recordRound(pr,p){const H=G.holes,nH=H.length,par=H.reduce((a,h)=>a+h.par,0);
+  const g=p.scores.reduce((a,x)=>a+x,0),adj=p.scores.reduce((a,x,i)=>a+Math.min(x,H[i].par+3),0),rating=roundRating(G.match,G.weather,G.course.id);
+  pr.hist.push({d:Date.now(),c:G.course.id,h:nH,g,a:adj,par,r:rating,diff:r1((adj-par)*18/nH-rating),t:G.tour?G.tour.id:undefined});
+  if(pr.hist.length>30)pr.hist=pr.hist.slice(-30)}
 let toastT=null;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),2200)}
 function confirmBox(html,yes){const md=$('#modal');md.classList.remove('hidden');md.innerHTML=`<div class="mbox" style="max-width:420px"><h2>Confirm purchase</h2><p>${html}</p><div class="row"><button class="ghost" id="cb-no">Cancel</button><button class="big" id="cb-yes">Buy</button></div></div>`;
   $('#cb-no').onclick=()=>md.classList.add('hidden');$('#cb-yes').onclick=()=>{md.classList.add('hidden');yes()}}
@@ -1085,16 +1136,16 @@ function drawGolfer(c,L,cx,by,sc,P,ct='driver',ghosts){
 /* ===================== SETTINGS ===================== */
 const MATCH_OPTS={holes:[5,9,12,18],tees:['Forward','Middle','Back'],pins:['Easy','Medium','Hard'],greens:['Slow','Medium','Fast'],weather:['Random','Sunny','Overcast','Rain','Windy'],windSet:['Calm','Normal','Strong'],assist:['On','Off']};
 const GREEN_FR={Slow:4.2,Medium:3.2,Fast:2.4};
-const S={cpuView:'Watch',humans:1,cpus:2,diff:'Pro',course:'pines',holes:9,tees:'Middle',pins:'Medium',greens:'Medium',weather:'Random',windSet:'Normal',assist:'On',idx:0,shopWho:0,shopTab:'clubs',shopReturn:'scr-title',shopLock:false,customReturn:null};
-const SETTING_KEYS=['cpuView','humans','cpus','diff','course','holes','tees','pins','greens','weather','windSet','assist'];
+const S={scoring:'Gross',cpuView:'Watch',humans:1,cpus:2,diff:'Pro',course:'pines',holes:9,tees:'Middle',pins:'Medium',greens:'Medium',weather:'Random',windSet:'Normal',assist:'On',idx:0,shopWho:0,shopTab:'clubs',shopReturn:'scr-title',shopLock:false,customReturn:null};
+const SETTING_KEYS=['scoring','cpuView','humans','cpus','diff','course','holes','tees','pins','greens','weather','windSet','assist'];
 try{const sv=JSON.parse(localStorage.getItem('fl_settings')||'{}');for(const k of SETTING_KEYS)if(sv[k]!=null)S[k]=sv[k]}catch(e){}
 function saveSettings(){const o={};for(const k of SETTING_KEYS)o[k]=S[k];try{localStorage.setItem('fl_settings',JSON.stringify(o))}catch(e){}}
-const matchSettings=()=>({course:S.course,holes:S.holes,tees:S.tees,pins:S.pins,greens:S.greens,weather:S.weather,windSet:S.windSet,assist:S.assist,cpus:S.cpus,diff:S.diff});
+const matchSettings=()=>({course:S.course,holes:S.holes,tees:S.tees,pins:S.pins,greens:S.greens,weather:S.weather,windSet:S.windSet,assist:S.assist,cpus:S.cpus,diff:S.diff,scoring:S.scoring});
 
 /* ===================== UI: TITLE / SETUP ===================== */
 function show(id){$$('.screen').forEach(s=>s.classList.toggle('active',s.id===id));if(id==='scr-title')renderTitleWallet()}
 function seg(el,opts,val,fn,disabled=()=>false,label=o=>o){el.innerHTML='';opts.forEach(o=>{const b=document.createElement('button');b.textContent=label(o);b.className=o==val?'on':'';b.disabled=disabled(o);b.onclick=()=>{SFX.click();fn(o)};el.appendChild(b)})}
-function renderTitleWallet(){$('#title-wallet').innerHTML=PROFILES.map(p=>`<span class="coins">${esc(p.name)} · 🪙 ${p.coins.toLocaleString()}${p.career.rounds?` · ${p.career.rounds} rounds`:''}</span>`).join('')}
+function renderTitleWallet(){$('#title-wallet').innerHTML=PROFILES.map(p=>`<span class="coins">${esc(p.name)} · 🪙 ${p.coins.toLocaleString()}${p.career.rounds?` · ${p.career.rounds} rounds`:''}${hcpOf(p)!=null?` · HCP ${fmtHcp(hcpOf(p))}`:''}</span>`).join('')}
 const previewCache={};
 function drawCoursePreview(cv,id){
   const c=cv.getContext('2d'),T=THEMES[courseById(id).theme];
@@ -1116,12 +1167,14 @@ function renderMatchSettings(el,editable,ownFn,opt={}){
     <div class="field"><label>Weather</label><div class="seg" data-k="weather"></div></div>
     <div class="field"><label>Wind</label><div class="seg" data-k="windSet"></div></div>
     <div class="field"><label>Caddie tips &amp; putt preview</label><div class="seg" data-k="assist"></div></div>
+    <div class="field"><label>Scoring (net uses each golfer's handicap)</label><div class="seg" data-k="scoring"></div></div>
   </div><div class="field"><label>Course</label><div class="course-cards"></div></div>`;
   const ch=k=>v=>{if(!editable)return;S[k]=v;saveSettings();opt.onChange&&opt.onChange();renderMatchSettings(el,editable,ownFn,opt)};
   const dis=()=>!editable;
   if(opt.cpus){seg(el.querySelector('[data-k=cpus]'),[0,1,2,3],S.cpus,ch('cpus'),v=>!editable||v>opt.maxCpus);seg(el.querySelector('[data-k=diff]'),['Rookie','Pro','Legend'],S.diff,ch('diff'),()=>!editable||S.cpus===0,o=>`${o} ×${DIFF[o].mult}`);seg(el.querySelector('[data-k=cpuView]'),['Watch','Fast','Skip'],S.cpuView,v=>{S.cpuView=v;saveSettings();renderMatchSettings(el,editable,ownFn,opt)},()=>S.cpus===0,o=>({Watch:'👀 Watch',Fast:'⏩ Fast',Skip:'⏭ Skip'})[o])}
   seg(el.querySelector('[data-k=holes]'),MATCH_OPTS.holes,S.holes,ch('holes'),dis);
   for(const k of['tees','pins','greens','weather','windSet','assist'])seg(el.querySelector(`[data-k=${k}]`),MATCH_OPTS[k],S[k],ch(k),dis);
+  seg(el.querySelector('[data-k=scoring]'),['Gross','Net'],S.scoring,ch('scoring'),dis,o=>o==='Net'?'⚖️ Net (handicaps)':'Gross (strokes)');
   if(!ownFn('course:'+S.course)&&editable){S.course='pines'}
   const cc=el.querySelector('.course-cards');
   cc.innerHTML=COURSES.map(cd=>{const own=ownFn('course:'+cd.id);return`<div class="ccard ${cd.id===S.course?'on':''} ${own?'':'locked'}" data-c="${cd.id}"><canvas width="150" height="100"></canvas><b>${cd.name}</b><div style="color:#9db5a3;font-size:12px">Par ${parOf(cd.id)} · 🪙 ×${cd.mult}</div>${own?'':`<div class="lk">🔒 ${cd.price}</div>`}</div>`}).join('');
@@ -1243,6 +1296,117 @@ function drawShopPreviews(t){
 function drawTrailPreview(c,style,t){c.fillStyle='#2f6f34';c.fillRect(0,0,120,120);const pts=[];for(let i=0;i<=30;i++){const u=i/30;pts.push({x:10+u*100,y:105-Math.sin(u*Math.PI)*80})}
   drawTrailLine(c,pts.map(p=>[p.x,p.y]),style,t,1.6);const e=pts[Math.floor((t*.6%1)*30)];drawBallAt(c,e.x,e.y,4,'#ffffff');if(style==='Sparkle'||style==='Fire'||style==='Comet'){for(let i=0;i<6;i++){const q=pts[Math.floor(((t*.6%1)*30+30-i*2)%30)];circ(c,q.x+Math.sin(t*9+i)*3,q.y+Math.cos(t*7+i)*3,1.4,style==='Fire'?'#ffb703':style==='Comet'?'#a5f3fc':'#fff7c2')}}}
 
+/* ===================== TOURNAMENTS & RANKINGS ===================== */
+const US_STATES={AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'Washington DC',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming',INTL:'Outside the US'};
+const LG={tab:'tours',prof:0,data:null,sort:'pts',filter:'',lbNet:{},busy:false,err:'',skew:0};
+const TOUR_ICON={D:'☀️',W:'📅',M:'👑'};
+const MONTH_N=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function tourName(tid){const t=tid[0];return t==='D'?'Daily Open':t==='W'?'Weekly Classic':`${MONTH_N[+tid.slice(7,9)-1]||''} Major`}
+const ordinal=n=>{const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])};
+function fmtLeft(ms){if(ms<=0)return'closed';const m=Math.floor(ms/6e4),d=Math.floor(m/1440),h=Math.floor(m%1440/60);return d?`${d}d ${h}h`:h?`${h}h ${m%60}m`:`${m%60}m ${Math.floor(ms/1e3)%60}s`}
+const srvNow=()=>Date.now()+LG.skew;
+function apiBase(){if(location.protocol.startsWith('http'))return'';const a=(localStorage.getItem('fl_server')||'localhost:8080').replace(/^(https?|wss?):\/\//,'').replace(/\/(ws)?$/,'');
+  return(/^(localhost|127\.|10\.|192\.168\.|\d+\.\d+\.\d+\.\d+)/.test(a)?'http://':'https://')+a}
+async function api(path,body){const r=await fetch(apiBase()+'/api/'+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'});
+  const j=await r.json().catch(()=>({err:'The server sent a bad response.'}));if(!r.ok&&!j.err)j.err='Server error '+r.status;return j}
+const hexId=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(b=>b.toString(16).padStart(2,'0')).join('');
+function onlineId(pr){if(!pr.online){pr.online={pid:hexId(12),key:hexId(24)};saveProfiles()}return{pid:pr.online.pid,key:pr.online.key}}
+function leagueSync(pr){const h=hcpInfo(pr),entries={};for(const[tid,e]of Object.entries(pr.tours))if(e.sc)entries[tid]=e;
+  return api('sync',{...onlineId(pr),name:pr.name,state:pr.state,hcp:h.idx,nr:h.n,entries,ledger:pr.ledger})}
+// Tournament results come back from the server once an event closes; prize coins are added once.
+function claimLedger(pr,ledger){const msgs=[];
+  for(const[tid,L]of Object.entries(ledger||{})){pr.ledger[tid]={pos:L.pos,field:L.field,g:L.g,pts:L.pts,coins:L.coins};
+    if(!pr.claimed.includes(tid)){pr.claimed.push(tid);pr.coins+=L.coins;pr.career.earned+=L.coins;msgs.push(`<b>${esc(tourName(tid))}</b>: finished <b>${ordinal(L.pos)}</b> of ${L.field} → <span style="color:#ffd56b">+${L.coins} 🪙</span> · +${L.pts} ranking pts`)}}
+  const old=Date.now()-80*864e5;for(const tid in pr.ledger)if(Date.parse(tid.slice(2,12).length===7?tid.slice(2)+'-01':tid.slice(2))<old)delete pr.ledger[tid];
+  if(pr.claimed.length>300)pr.claimed=pr.claimed.slice(-300);saveProfiles();return msgs}
+function openLeague(tab,prof){ac();ensureProfiles(1);if(tab)LG.tab=tab;if(prof!=null)LG.prof=prof;show('scr-league');renderLeague();if(LG.tab!=='hcp'||!LG.data)loadLeague()}
+async function loadLeague(){const pr=PROFILES[LG.prof];if(!pr)return;LG.busy=true;renderLeague();
+  try{const s=await leagueSync(pr);if(s.err)throw new Error(s.err);pr.tag=s.tag;
+    const d=await api(`league?pid=${pr.online.pid}&sort=${LG.sort}&state=${LG.filter}`);if(d.err)throw new Error(d.err);
+    LG.data=d;LG.skew=d.now-Date.now();LG.err='';
+    for(const tid in pr.tours)if(!d.tours.some(t=>t.id===tid)&&Date.now()-pr.tours[tid].st>10*864e5)delete pr.tours[tid];
+    const msgs=d.me?claimLedger(pr,d.me.ledger):[];saveProfiles();
+    if(msgs.length){SFX.cheer();setTimeout(()=>SFX.coin(),400);const md=$('#modal');md.classList.remove('hidden');
+      md.innerHTML=`<div class="mbox" style="max-width:520px"><h2>🏆 Tournament results are in!</h2><p style="line-height:1.8">${msgs.join('<br>')}</p><div class="row"><span class="note">${esc(pr.name)} now has 🪙 ${pr.coins.toLocaleString()}</span><button class="big" id="msg-ok">Nice!</button></div></div>`;$('#msg-ok').onclick=()=>md.classList.add('hidden')}
+  }catch(e){LG.err=`Could not reach the tournament server (${e.message}). Tournaments and rankings need the online server, so open the game from its web address, for example your onrender.com link. Your handicap still works offline.`}
+  LG.busy=false;renderLeague()}
+function parFor(courseId,holes){return getCourseHoles(courseId).slice(0,holes).reduce((a,h)=>a+h.par,0)}
+function renderLeague(){
+  if(!$('#scr-league').classList.contains('active'))return;
+  ensureProfiles(1);LG.prof=Math.min(LG.prof,PROFILES.length-1);const pr=PROFILES[LG.prof],d=LG.data;
+  seg($('#lg-golfer'),PROFILES.map((_,i)=>i),LG.prof,i=>{LG.prof=i;LG.data=null;renderLeague();loadLeague()},()=>false,i=>PROFILES[i].name);
+  $('#lg-state').innerHTML='<option value="">Choose…</option>'+Object.entries(US_STATES).map(([k,v])=>`<option value="${k}" ${pr.state===k?'selected':''}>${v}</option>`).join('');
+  $$('#lg-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.lt===LG.tab));
+  const me=d&&d.me,h=hcpInfo(pr);
+  $('#lg-me').innerHTML=`<span class="chip">Handicap <b>${fmtHcp(h.idx)}</b></span>`+(me?`<span class="chip">National rank <b>${me.rank?'#'+me.rank:'—'}</b></span>${pr.state&&me.stateRank?`<span class="chip">${esc(pr.state)} rank <b>#${me.stateRank}</b></span>`:''}<span class="chip">Points <b>${me.pts}</b></span>`:'')+(LG.busy?'<span class="chip">⏳ syncing…</span>':'');
+  const box=$('#lg-body');
+  if(LG.tab==='hcp'){box.innerHTML=hcpHTML(pr);return}
+  if(LG.err){box.innerHTML=`<div class="legend">⚠️ ${esc(LG.err)}</div>`;return}
+  if(!d){box.innerHTML='<p class="note">Connecting to the league server… (a sleeping free server can take up to a minute to wake up)</p>';return}
+  box.innerHTML=LG.tab==='tours'?toursHTML(pr,d):rankHTML(d);
+  if(LG.tab==='tours'){
+    box.querySelectorAll('canvas[data-course]').forEach(cv=>drawCoursePreview(cv,cv.dataset.course));
+    box.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>playTour(d.tours.find(t=>t.id===b.dataset.play)));
+    box.querySelectorAll('[data-lbmode]').forEach(b=>b.onclick=()=>{LG.lbNet[b.dataset.tid]=b.dataset.lbmode==='net';SFX.click();renderLeague()});
+    box.querySelectorAll('details[data-tid]').forEach(e=>e.ontoggle=()=>{LG.open=LG.open||{};LG.open[e.dataset.tid]=e.open});
+  }else{
+    seg($('#lg-sort'),['pts','hcp'],LG.sort,v=>{LG.sort=v;loadLeague()},()=>false,o=>o==='pts'?'🏆 Ranking points':'⛳ Lowest handicap');
+    const f=$('#lg-filter');f.innerHTML='<option value="">🇺🇸 All (national)</option>'+Object.entries(US_STATES).map(([k,v])=>`<option value="${k}" ${LG.filter===k?'selected':''}>${v}</option>`).join('');f.onchange=()=>{LG.filter=f.value;loadLeague()};
+  }
+}
+function condChips(st){const w={Sunny:'☀️',Overcast:'☁️',Rain:'🌧️',Windy:'💨'}[st.weather]||'';
+  return[`${st.tees} tees`,`${st.pins} pins`,`${st.greens} greens`,`${w} ${st.weather}`,`${st.windSet} wind`,st.assist==='Off'?'No caddie':'Caddie on'].map(x=>`<span class="chip">${x}</span>`).join('')}
+function toursHTML(pr,d){
+  const now=srvNow();
+  const cards=d.tours.map(t=>{const cd=courseById(t.settings.course),par=parFor(cd.id,t.holes),net=!!LG.lbNet[t.id],loc=pr.tours[t.id];
+    const maxPts=Math.round({D:25,W:75,M:200}[t.type]*Math.min(3,1+(Math.max(t.field,1)-1)/10));
+    let act;
+    if(t.mine&&t.mine.done)act=`<div class="tres">Your score<br><b>${toPar(t.mine.g-par)}</b> (${t.mine.g})<br>${ordinal(t.mine.pos)} of ${t.field} so far</div>`;
+    else if(t.mine||loc)act=`<div class="tres">You started this round but did not finish it.<br><span class="note">One round per golfer.</span></div>`;
+    else act=`<button class="big" data-play="${t.id}">⛳ Play now</button><div class="note" style="margin-top:6px">One round per golfer</div>`;
+    let rows=t.leaderboard.slice();if(net){rows.sort((a,b)=>a.n-b.n||a.g-b.g);rows.forEach((r,i)=>r.np=i&&rows[i-1].n===r.n?rows[i-1].np:i+1)}
+    const lb=rows.length?`<table class="sc lgt"><tr><th>Pos</th><th class="nm">Golfer</th><th>State</th><th>HCP</th><th>Score</th><th>${net?'Net':'Strokes'}</th></tr>${rows.map(r=>`<tr class="${r.me?'me':''}"><td>${(net?r.np:r.pos)===1?'🥇':''}${net?r.np:r.pos}</td><td class="nm">${esc(r.name)} <span class="note">#${esc(r.tag)}</span></td><td>${esc(r.state||'')}</td><td>${fmtHcp(r.hcp)}</td><td><b>${toPar((net?r.n:r.g)-par)}</b></td><td>${net?r.n:r.g}</td></tr>`).join('')}</table>`:'<p class="note">No scores yet. Be the first on the board!</p>';
+    return`<div class="tcard t-${t.type}"><div class="thead"><canvas width="150" height="100" data-course="${cd.id}"></canvas>
+      <div><div class="tname">${TOUR_ICON[t.type]} ${esc(t.name)}<small>${t.type==='D'?'today':t.type==='W'?'this week':'this month'}</small></div>
+        <div class="note">${cd.name} · ${t.holes} holes · Par ${par}</div><div style="margin:4px 0">${condChips(t.settings)}</div>
+        <div class="note">⏳ Closes in <b data-end="${t.end}">${fmtLeft(t.end-now)}</b> · ${t.field} finished · Prizes 🥇${t.prizes.coins[0]} 🥈${t.prizes.coins[1]} 🥉${t.prizes.coins[2]} · top 10: ${t.prizes.top10} · everyone: ${t.prizes.play} 🪙 · winner gets ${maxPts} pts</div></div>
+      <div class="tact">${act}</div></div>
+      <details data-tid="${t.id}" ${(LG.open&&LG.open[t.id])||(t.mine&&t.mine.done)?'open':''}><summary>Leaderboard (${t.field})</summary><div class="tabs" style="margin-top:6px"><button data-tid="${t.id}" data-lbmode="gross" class="${net?'':'on'}">Gross</button><button data-tid="${t.id}" data-lbmode="net" class="${net?'on':''}">⚖️ Net (handicap)</button></div>${lb}</details></div>`}).join('');
+  const up=d.upcoming.map(t=>`<span class="chip">${TOUR_ICON[t.type]} ${esc(t.name)} at ${courseById(t.settings.course).name} · starts in <b data-end="${t.start}">${fmtLeft(t.start-now)}</b></span>`).join('');
+  const recent=d.recent.length?d.recent.map(r=>{const par=parFor(r.course,tourInfoHoles(r.type));return`<details><summary>${TOUR_ICON[r.type]} ${esc(r.name)} · ${courseById(r.course).name} · ${new Date(r.end-1).toLocaleDateString()} · ${r.field} golfers</summary><table class="sc lgt"><tr><th>Pos</th><th class="nm">Golfer</th><th>State</th><th>Score</th><th>Points</th><th>🪙</th></tr>${r.rows.map(x=>`<tr class="${x.me?'me':''}"><td>${x.pos===1?'🏆':''}${x.pos}</td><td class="nm">${esc(x.name)} <span class="note">#${esc(x.tag)}</span></td><td>${esc(x.state||'')}</td><td><b>${toPar(x.g-par)}</b> (${x.g})</td><td>${x.pts}</td><td style="color:#ffd56b">${x.coins}</td></tr>`).join('')}</table></details>`}).join(''):'<p class="note">No finished tournaments yet.</p>';
+  return`<div class="legend">Everyone plays the <b>same course, wind and weather</b>. You get <b>one round</b> per tournament. Rankings use <b>gross</b> scores. When a tournament closes, every finisher earns <b>ranking points</b> and <b>coins</b>. Daily events close at midnight UTC, weekly ones on Sunday night, and Majors at the end of the month.</div>
+    ${cards}<div style="margin-top:8px"><span class="note">Coming up:</span> ${up}</div><h3 style="margin:16px 0 4px">Recent results</h3>${recent}`}
+const tourInfoHoles=type=>type==='D'?9:18;
+function rankHTML(d){const R=d.rankings,pts=R.sort==='pts',me=d.me;
+  const rows=R.list.map(r=>`<tr class="${r.me?'me':''}"><td><b>${(pts?r.rank:r.hrank)<=3?['🥇','🥈','🥉'][(pts?r.rank:r.hrank)-1]:''}${pts?r.rank:r.hrank}</b></td><td class="nm">${esc(r.name)} <span class="note">#${esc(r.tag)}</span></td><td>${esc(r.state||'—')}</td>${R.state?`<td>#${r.nat}</td>`:''}<td><b>${r.pts}</b></td><td>${r.ev}</td><td>${r.wins}</td><td>${r.top10}</td><td>${fmtHcp(r.hcp)}</td></tr>`).join('');
+  return`<div class="row" style="justify-content:flex-start;margin-top:0"><div class="seg" id="lg-sort"></div><select id="lg-filter"></select><span class="note">${R.total} ranked · ${R.players} registered golfers</span></div>
+    ${me?`<div class="legend" style="margin:8px 0">You: national rank <b>${me.rank?'#'+me.rank:'unranked'}</b>${me.stateRank?` · state rank <b>#${me.stateRank}</b>`:''} · <b>${me.pts}</b> points · handicap rank <b>${me.hrank?'#'+me.hrank:'—'}</b></div>`:''}
+    ${rows?`<table class="sc lgt"><tr><th>Rank</th><th class="nm">Golfer</th><th>State</th>${R.state?'<th>National</th>':''}<th>Points</th><th>Events</th><th>Wins</th><th>Top 10s</th><th>HCP</th></tr>${rows}</table>`:`<p class="note">${pts?'Nobody has ranking points yet. Points are awarded when a tournament closes.':'Nobody has a handicap yet. Finish 3 rounds to get one.'}</p>`}
+    <p class="note">Ranking points come from tournament finishes in the last 8 weeks, so stay active to keep your spot. Bigger fields are worth more points: up to ${25*3} for a Daily Open, ${75*3} for a Weekly Classic and ${200*3} for a Major. Pick a home state above to show up in state rankings.</p>`}
+function hcpHTML(pr){const h=hcpInfo(pr);
+  const rows=h.R.map((r,i)=>({r,i})).reverse().map(({r,i})=>`<tr><td>${new Date(r.d).toLocaleDateString()}</td><td class="nm">${r.t?'🏆 ':''}${courseById(r.c).name}</td><td>${r.h}</td><td>${r.g}${r.a!==r.g?` <span class="note">(${r.a} adj.)</span>`:''}</td><td>${toPar(r.g-r.par)}</td><td>${r.r>0?'+':''}${r.r}</td><td><b>${r.diff>0?'':''}${r.diff.toFixed(1)}</b></td><td>${h.used.has(i)?'✅':''}</td></tr>`).join('');
+  return`<div class="lg-grid"><div style="text-align:center"><div class="note">Handicap index</div><div class="hcpbig">${fmtHcp(h.idx)}</div><div class="note">${h.idx==null?`${3-h.n} more round${3-h.n===1?'':'s'} needed`:`best ${h.k} of last ${h.n}`}</div></div>
+    <div class="legend"><b>How it works.</b> Every round you finish (5+ holes, solo, local, online or a tournament) gets a <b>differential</b>: your score over par, scaled to 18 holes, minus the round's <b>difficulty rating</b>. Back tees, hard pins, fast greens, strong wind, rain, no caddie and premium courses make a round harder, so it counts for less. A hole counts as at most <b>triple bogey</b>. Your <b>handicap index</b> is the average of your <b>best 8 of your last 10</b> differentials. A "+" handicap means you usually beat par.<br>In <b>⚖️ Net</b> matches, each golfer gets strokes back equal to their handicap (scaled to the number of holes). Computer golfers play off Rookie ${fmtHcp(CPU_HCP.Rookie)}, Pro ${fmtHcp(CPU_HCP.Pro)} and Legend ${fmtHcp(CPU_HCP.Legend)}.</div></div>
+    ${rows?`<h3 style="margin:14px 0 4px">Last ${h.n} rounds</h3><table class="sc lgt"><tr><th>Date</th><th class="nm">Course</th><th>Holes</th><th>Score</th><th>To par</th><th>Rating</th><th>Differential</th><th>Counts</th></tr>${rows}</table>`:'<p class="note">No rounds yet. Finish a round to start your handicap.</p>'}`}
+function playTour(t){if(!t)return;const pr=PROFILES[LG.prof],cd=courseById(t.settings.course);const md=$('#modal');md.classList.remove('hidden');
+  md.innerHTML=`<div class="mbox" style="max-width:460px"><h2>${TOUR_ICON[t.type]} ${esc(t.name)}</h2><p>${cd.name} · ${t.holes} holes · ${t.settings.weather}, ${t.settings.windSet.toLowerCase()} wind.</p><p><b>${esc(pr.name)}</b> gets <b>one round</b>. If you quit partway, you can't play this tournament again.</p><div class="row"><button class="ghost" id="tp-no">Not yet</button><button class="big" id="tp-yes">⛳ Tee off</button></div></div>`;
+  $('#tp-no').onclick=()=>md.classList.add('hidden');
+  $('#tp-yes').onclick=async()=>{$('#tp-yes').disabled=true;let r;try{r=await api('tstart',{...onlineId(pr),tid:t.id})}catch(e){r={err:'Could not reach the server.'}}
+    if(r.err){md.classList.add('hidden');SFX.err();toast(r.err);loadLeague();return}
+    pr.tours[t.id]={st:Date.now()};saveProfiles();startTourMatch(r.tour||t,LG.prof)}}
+function startTourMatch(t,idx){NET.on=false;G.seed=t.seed;applySettings({...t.settings,scoring:'Gross'});const pr=PROFILES[idx];
+  const p=makePlayer(pr,false,idx);p.hcp=hcpOf(pr);G.tour={id:t.id,name:t.name,type:t.type,prof:idx,hcp:p.hcp};G.players=[p];beginMatch()}
+function submitTour(T,p){const pr=PROFILES[T.prof];pr.tours[T.id]={st:(pr.tours[T.id]||{}).st||Date.now(),sc:p.scores.slice(),hcp:T.hcp,at:Date.now()};saveProfiles();
+  const out=html=>{const e=$('#m-tour');if(e)e.innerHTML=html};
+  api('tsubmit',{...onlineId(pr),tid:T.id,sc:p.scores,hcp:T.hcp}).then(r=>out(r.err?`⚠️ ${esc(r.err)}`:`🏆 Score posted to the <b>${esc(T.name)}</b>. You're <b>${ordinal(r.pos)} of ${r.field}</b> so far. Ranking points and prize coins arrive when it closes. Check back on the Tournaments screen.`))
+    .catch(()=>out('⚠️ Could not reach the server. Your score is saved on this device and will be posted the next time you open Tournaments.'))}
+$('#btn-league').onclick=()=>openLeague();
+$('#lg-back').onclick=()=>show('scr-title');
+$('#lg-refresh').onclick=()=>{SFX.click();loadLeague()};
+$('#lg-state').onchange=e=>{const pr=PROFILES[LG.prof];pr.state=e.target.value;saveProfiles();loadLeague()};
+$$('#lg-tabs button').forEach(b=>b.onclick=()=>{LG.tab=b.dataset.lt;SFX.click();renderLeague();if(LG.tab!=='hcp'&&!LG.data&&!LG.busy)loadLeague()});
+setInterval(()=>{if($('#scr-league').classList.contains('active'))$$('#lg-body [data-end]').forEach(e=>e.textContent=fmtLeft(+e.dataset.end-srvNow()))},1000);
+
 /* ===================== ONLINE ===================== */
 const NET={ws:null,on:false,host:false,myId:null,code:null,members:[],roster:[],queue:[],prof:0,lastAim:0};
 function defaultAddr(){return location.protocol.startsWith('http')?location.host:(localStorage.getItem('fl_server')||'localhost:8080')}
@@ -1261,7 +1425,7 @@ function netConnect(cb){
   ws.onclose=()=>{const was=NET.code;NET.ws=null;NET.code=null;if(NET.on){NET.on=false;banner('Disconnected','Lost connection to the server',3000);setTimeout(()=>showMsg('Disconnected','The connection to the server was lost.',()=>{G.phase='idle';G.hd=null;show('scr-online');renderOnline()}),800)}else if(was){renderOnline();netStatus('Disconnected from server.')}};
   ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(er){return}onNet(m)};
 }
-function myGolfer(){const p=PROFILES[NET.prof];return{name:p.name,look:p.look,bag:p.bag,gear:p.gear}}
+function myGolfer(){const p=PROFILES[NET.prof];return{name:p.name,look:p.look,bag:p.bag,gear:p.gear,hcp:hcpOf(p)}}
 function netHello(){if(NET.host){const me=NET.roster.find(r=>r.id===NET.myId);if(me)Object.assign(me,myGolfer());broadcastLobby()}else netSend({t:'hello',golfer:myGolfer()})}
 function broadcastLobby(){if(!NET.host)return;NET.roster=NET.roster.filter(r=>NET.members.some(m=>m.id===r.id));if(S.cpus>4-NET.roster.length)S.cpus=Math.max(0,4-NET.roster.length);netSend({t:'lobby',roster:NET.roster,settings:matchSettings()});renderOnline()}
 function onNet(m){
@@ -1287,7 +1451,8 @@ function sanitizeGolfer(g){g=g||{};const pr=fixProfile({name:String(g.name||'Gol
   for(const k in look)if(typeof look[k]!=='string')look[k]=pr.look[k]??'#ffffff';
   const bag={...DEFAULT_BAG};for(const c in bag){const v=+(g.bag||{})[c];if(BRANDS[c][v])bag[c]=v}
   const gear={...DEFAULT_GEAR};const gg=g.gear||{};if(FLEX[gg.flex])gear.flex=gg.flex;if(LOFT[gg.loft])gear.loft=gg.loft;if(BALL_GEAR[+gg.ball])gear.ball=+gg.ball;
-  return{name:pr.name,look,bag,gear}}
+  const hcp=typeof g.hcp==='number'&&isFinite(g.hcp)?clamp(r1(g.hcp),-20,54):null;
+  return{name:pr.name,look,bag,gear,hcp}}
 function renderOnline(){
   if(!$('#scr-online').classList.contains('active'))return;
   if(!$('#on-addr').value)$('#on-addr').value=defaultAddr();
@@ -1310,7 +1475,7 @@ $('#on-join').onclick=()=>{const code=$('#on-code').value.trim().toUpperCase();i
 $('#on-leave').onclick=()=>{netSend({t:'leave'});NET.code=null;NET.host=false;renderOnline();netStatus('You left the room.')};
 $('#on-start').onclick=()=>{if(!NET.host)return;const seed=Math.floor(Math.random()*1e9);
   const roster=[...CPU_ROSTER].sort(()=>Math.random()-.5).slice(0,Math.min(S.cpus,4-NET.roster.length));
-  const players=NET.roster.map(r=>({name:r.name,look:r.look,bag:r.bag,gear:r.gear,ctl:r.id})).concat(roster.map(c=>({name:c.name,look:c.look,bag:c.bag,gear:c.gear,ctl:'cpu'})));
+  const players=NET.roster.map(r=>({name:r.name,look:r.look,bag:r.bag,gear:r.gear,hcp:r.hcp,ctl:r.id})).concat(roster.map(c=>({name:c.name,look:c.look,bag:c.bag,gear:c.gear,ctl:'cpu'})));
   const msg={t:'start',seed,settings:matchSettings(),players};netSend({t:'started',v:true});netSend(msg);startOnlineMatch(msg)};
 function cpuify(ctl){if(!NET.on)return;G.players.forEach(p=>{if(p.ctl===ctl){p.cpu=true;p.ctl='cpu';p.name+=' (CPU)'}});renderLB();
   const p=curP();if(p&&p.ctl==='cpu'&&G.phase==='remote'&&NET.host){G.phase='cpu';setTimeout(()=>cpuShot(p),600)}}
@@ -1335,17 +1500,17 @@ function makePlayer(g,cpu,prof,ctl){return{name:g.name,look:{...g.look},bag:{...
 function applySettings(m){G.course=courseById(m.course);G.holes=getCourseHoles(G.course.id).slice(0,MATCH_OPTS.holes.includes(+m.holes)?+m.holes:9);G.theme=THEMES[G.course.theme];G.opts={tees:m.tees||'Middle',pins:m.pins||'Medium'};
   const r=mulberry32(G.seed);G.weather=m.weather==='Random'?pickR(r,['Sunny','Sunny','Overcast','Rain','Windy']):(MATCH_OPTS.weather.includes(m.weather)?m.weather:'Sunny');
   G.wet=G.weather==='Rain';G.greenFR=(GREEN_FR[m.greens]||3.2)*(G.wet?1.15:1);
-  G.windMul=({Calm:.3,Normal:1,Strong:1.6}[m.windSet]||1)*(G.weather==='Windy'?1.45:1)*(G.theme.windMul||1);G.assist=m.assist!=='Off';G.diff=DIFF[m.diff]?m.diff:'Pro'}
+  G.windMul=({Calm:.3,Normal:1,Strong:1.6}[m.windSet]||1)*(G.weather==='Windy'?1.45:1)*(G.theme.windMul||1);G.assist=m.assist!=='Off';G.diff=DIFF[m.diff]?m.diff:'Pro';G.scoring=m.scoring==='Net'?'Net':'Gross';G.match={tees:G.opts.tees,pins:G.opts.pins,greens:m.greens,windSet:m.windSet,assist:m.assist}}
 function startLocalMatch(){
-  NET.on=false;G.seed=Math.floor(Math.random()*1e9);applySettings(matchSettings());
-  G.players=PROFILES.slice(0,S.humans).map((g,i)=>makePlayer(g,false,i));
+  NET.on=false;G.tour=null;G.seed=Math.floor(Math.random()*1e9);applySettings(matchSettings());
+  G.players=PROFILES.slice(0,S.humans).map((g,i)=>{const p=makePlayer(g,false,i);p.hcp=hcpOf(g);return p});
   const roster=[...CPU_ROSTER].sort(()=>Math.random()-.5);
-  for(let i=0;i<S.cpus;i++)G.players.push(makePlayer(roster[i],true,-1));
+  for(let i=0;i<S.cpus;i++){const p=makePlayer(roster[i],true,-1);p.hcp=CPU_HCP[G.diff];G.players.push(p)}
   beginMatch();
 }
 function startOnlineMatch(m){
-  NET.on=true;NET.queue=[];G.seed=m.seed;Object.assign(S,m.settings);applySettings(m.settings);
-  G.players=m.players.map(pd=>{const g=sanitizeGolfer(pd);const me=pd.ctl===NET.myId;return makePlayer(g,pd.ctl==='cpu',me?NET.prof:-1,pd.ctl)});
+  NET.on=true;NET.queue=[];G.tour=null;G.seed=m.seed;Object.assign(S,m.settings);applySettings(m.settings);
+  G.players=m.players.map(pd=>{const g=sanitizeGolfer(pd);const me=pd.ctl===NET.myId;const p=makePlayer(g,pd.ctl==='cpu',me?NET.prof:-1,pd.ctl);p.hcp=pd.ctl==='cpu'?CPU_HCP[G.diff]:me?hcpOf(PROFILES[NET.prof]):g.hcp;return p});
   beginMatch();
 }
 function beginMatch(){G.order=G.players.map((_,i)=>i);G.hole=0;G.shotSeq=0;G.finalCanvases=null;$('#modal').classList.add('hidden');show('scr-game');resize();renderEmotes();startHole(0)}
@@ -1360,7 +1525,7 @@ function startHole(i){
   G.parts=[];G.birds=[];G.tumbles=[];G.streaks=[];
   frameBox(0,0,W,h.H,4);G.cam={...G.camT};
   G.phase='intro';G.anim=null;G.trail=[];G.sw={mode:'idle',t0:G.time};
-  $('#h-num').textContent=i+1;$('#h-name').textContent=h.name;$('#h-info').textContent=`${G.course.name} · Par ${h.par} · ${h.yards} yds`;
+  $('#h-num').textContent=i+1;$('#h-name').textContent=h.name;$('#h-info').textContent=`${G.tour?'🏆 '+G.tour.name+' · ':''}${G.course.name} · Par ${h.par} · ${h.yards} yds`;
   drawWindDial();renderLB();
   banner(`Hole ${i+1} of ${G.holes.length}`,`${h.name} · Par ${h.par} · ${h.yards} yds · ${weatherIcon()} ${G.weather}`,2200);
   setTimeout(nextTurn,2300);
@@ -1922,12 +2087,12 @@ function banner(t,s,ms){const b=$('#banner');b.querySelector('.t').textContent=t
 function showMsg(title,text,ok){const md=$('#modal');md.classList.remove('hidden');md.innerHTML=`<div class="mbox" style="max-width:440px"><h2>${esc(title)}</h2><p>${esc(text)}</p><div class="row"><span></span><button class="big" id="msg-ok">OK</button></div></div>`;$('#msg-ok').onclick=()=>{md.classList.add('hidden');ok&&ok()}}
 function scoreCell(s,par){if(s==null)return'<td>·</td>';const d=s-par;const cls=d<=-2?'s-eag':d===-1?'s-bir':d===1?'s-bog':d>=2?'s-dbl':'';return`<td><span class="${cls}">${s}</span></td>`}
 function cardTable(){
-  const H=G.holes,split=H.length>9;const sum=(arr,a,b)=>arr.slice(a,b).reduce((x,y)=>x+(y||0),0);
+  const H=G.holes,split=H.length>9,showNet=G.scoring==='Net'||G.players.some(p=>!p.cpu&&p.hcp!=null);const sum=(arr,a,b)=>arr.slice(a,b).reduce((x,y)=>x+(y||0),0);
   const cols=(fn,sub)=>{let s='';H.forEach((h,i)=>{s+=fn(h,i);if(split&&i===8)s+=sub(0,9)});if(split)s+=sub(9,H.length);return s};
-  let t='<table class="sc"><tr><th>Hole</th>'+cols((h,i)=>`<th>${i+1}</th>`,(a)=>`<th class="sub">${a===0?'Out':'In'}</th>`)+'<th>Total</th><th>To Par</th><th>🪙</th></tr>';
-  const pars=H.map(h=>h.par);t+='<tr class="par"><td>Par</td>'+cols(h=>`<td>${h.par}</td>`,(a,b)=>`<td class="sub">${sum(pars,a,b)}</td>`)+`<td>${sum(pars,0,H.length)}</td><td></td><td></td></tr>`;
-  G.players.forEach(p=>{let tot=0,par=0;p.scores.forEach((s,i)=>{if(s!=null){tot+=s;par+=H[i].par}});
-    t+=`<tr><td><span class="dot" style="background:${p.look.ball}"></span>${esc(p.name)}${p.cpu?' 🤖':''}</td>`+cols((h,i)=>scoreCell(p.scores[i],h.par),(a,b)=>`<td class="sub">${sum(p.scores,a,b)||'–'}</td>`)+`<td><b>${tot||'–'}</b></td><td><b>${toPar(tot-par)}</b></td><td style="color:#ffd56b">${p.prof>=0?'+'+p.earned:''}</td></tr>`});
+  let t='<table class="sc"><tr><th>Hole</th>'+cols((h,i)=>`<th>${i+1}</th>`,(a)=>`<th class="sub">${a===0?'Out':'In'}</th>`)+'<th>Total</th><th>To Par</th>'+(showNet?'<th>Net</th>':'')+'<th>🪙</th></tr>';
+  const pars=H.map(h=>h.par);t+='<tr class="par"><td>Par</td>'+cols(h=>`<td>${h.par}</td>`,(a,b)=>`<td class="sub">${sum(pars,a,b)}</td>`)+`<td>${sum(pars,0,H.length)}</td><td></td>${showNet?'<td></td>':''}<td></td></tr>`;
+  G.players.forEach(p=>{let tot=0,par=0,n=0;p.scores.forEach((s,i)=>{if(s!=null){tot+=s;par+=H[i].par;n++}});const net=tot-courseHcp(p.hcp,n);
+    t+=`<tr><td><span class="dot" style="background:${p.look.ball}"></span>${esc(p.name)}${p.cpu?' 🤖':''}</td>`+cols((h,i)=>scoreCell(p.scores[i],h.par),(a,b)=>`<td class="sub">${sum(p.scores,a,b)||'–'}</td>`)+`<td><b>${tot||'–'}</b></td><td><b>${toPar(tot-par)}</b></td>${showNet?`<td title="Handicap ${fmtHcp(p.hcp)}">${n?toPar(net-par):'–'}</td>`:''}<td style="color:#ffd56b">${p.prof>=0?'+'+p.earned:''}</td></tr>`});
   return t+'</table>';
 }
 let cardTimer=null;
@@ -1942,17 +2107,19 @@ function statsTable(){return`<table class="sc" style="margin-top:12px"><tr><th>R
   G.players.map(p=>`<tr><td>${esc(p.name)}</td><td>${p.st.fir}/${p.st.firN}</td><td>${p.st.gir}/${G.holes.length}</td><td>${p.st.putts}</td><td>${p.st.longest?Math.round(p.st.longest)+'y':'–'}</td><td>${p.st.birdies+p.st.eagles+p.st.aces}</td><td>${p.st.pens}</td></tr>`).join('')+'</table>'}
 function showFinal(){
   const parT=G.holes.reduce((a,x)=>a+x.par,0),nH=G.holes.length;
-  const rows=G.players.map(p=>{const tot=p.scores.reduce((a,s)=>a+(s||0),0);return{p,tot,tp:tot-parT,bonus:0}}).sort((a,b)=>a.tot-b.tot);
+  const net=G.scoring==='Net';
+  const rows=G.players.map(p=>{const tot=p.scores.reduce((a,s)=>a+(s||0),0),nt=tot-courseHcp(p.hcp,nH);return{p,tot,tp:tot-parT,nt,ntp:nt-parT,bonus:0}}).sort((a,b)=>net?a.nt-b.nt||a.tot-b.tot:a.tot-b.tot);
   const mult=G.players.some(p=>p.cpu)?(DIFF[G.diff]||DIFF.Pro).mult:1,lenMul=nH/9;
   rows.forEach((r,i)=>{if(r.p.prof<0)return;let b;if(rows.length===1)b=r.tp<0?200:r.tp===0?120:60;else{b=[250,120,60,30][i];b+=rows.filter((o,j)=>j>i&&o.p.cpu).length*50}
-    b=Math.round(b*mult*G.course.mult*lenMul);r.bonus=b;r.p.earned+=b;const pr=PROFILES[r.p.prof];pr.coins+=b;pr.career.earned+=b;pr.career.rounds++;const bk=String(nH);pr.career.best[bk]=Math.min(pr.career.best[bk]??999,r.tp)});saveProfiles();
+    b=Math.round(b*mult*G.course.mult*lenMul);r.bonus=b;r.p.earned+=b;const pr=PROFILES[r.p.prof];pr.coins+=b;pr.career.earned+=b;pr.career.rounds++;recordRound(pr,r.p);const bk=String(nH);pr.career.best[bk]=Math.min(pr.career.best[bk]??999,r.tp)});saveProfiles();
   const medals=['🥇','🥈','🥉','🎗️'];SFX.cheer();setTimeout(()=>SFX.coin(),400);
   const md=$('#modal');md.classList.remove('hidden');
-  md.innerHTML=`<div class="mbox"><h2>🏆 ${esc(rows[0].p.name)} wins at ${G.course.name}! <span class="note">(${nH} holes · ${G.weather})</span></h2><div class="podium">${rows.map((r,i)=>`<div class="pod"><div class="pl">${medals[i]}</div><canvas width="100" height="130" data-pi="${G.players.indexOf(r.p)}" data-win="${i===0?1:0}"></canvas><div><b>${esc(r.p.name)}</b></div><div class="tp">${toPar(r.tp)}</div><div style="color:#9db5a3">${r.tot} strokes</div>${r.p.prof>=0?`<div class="coins" style="margin-top:6px">+${r.p.earned} 🪙</div><div style="font-size:11px;color:#9db5a3">incl. ${r.bonus} finish bonus</div>`:''}</div>`).join('')}</div>${cardTable()}${statsTable()}
-    <div class="row">${NET.on?`<button class="ghost" id="m-lobby">Back to Lobby</button>`:`<button class="ghost" id="m-menu">Main Menu</button><button id="m-shop">🛒 Pro Shop</button><button class="big" id="m-again">Play Again</button>`}</div></div>`;
+  md.innerHTML=`<div class="mbox"><h2>🏆 ${G.tour?`${esc(G.tour.name)} complete!`:`${esc(rows[0].p.name)} wins at ${G.course.name}!`} <span class="note">(${G.tour?G.course.name+' · ':''}${nH} holes · ${G.weather}${net?' · net scoring':''})</span></h2>${G.tour?'<div class="legend" id="m-tour" style="margin-bottom:10px">Posting your score to the leaderboard…</div>':''}<div class="podium">${rows.map((r,i)=>`<div class="pod"><div class="pl">${medals[i]}</div><canvas width="100" height="130" data-pi="${G.players.indexOf(r.p)}" data-win="${i===0?1:0}"></canvas><div><b>${esc(r.p.name)}</b></div><div class="tp">${toPar(r.tp)}</div><div style="color:#9db5a3">${r.tot} strokes</div>${r.p.hcp!=null?`<div style="font-size:12px;color:${net?'#ffd56b':'#9db5a3'}">Net ${toPar(r.ntp)} · HCP ${fmtHcp(r.p.hcp)}</div>`:''}${r.p.prof>=0?(h=>`<div style="font-size:11px;color:#9db5a3">${h.idx==null?`HCP after ${3-h.n} more round${3-h.n===1?'':'s'}`:`New HCP ${fmtHcp(h.idx)}`}</div>`)(hcpInfo(PROFILES[r.p.prof])):''}${r.p.prof>=0?`<div class="coins" style="margin-top:6px">+${r.p.earned} 🪙</div><div style="font-size:11px;color:#9db5a3">incl. ${r.bonus} finish bonus</div>`:''}</div>`).join('')}</div>${cardTable()}${statsTable()}
+    <div class="row">${G.tour?`<button class="ghost" id="m-menu">Main Menu</button><button class="big" id="m-lb">🏆 Leaderboard</button>`:NET.on?`<button class="ghost" id="m-lobby">Back to Lobby</button>`:`<button class="ghost" id="m-menu">Main Menu</button><button id="m-shop">🛒 Pro Shop</button><button class="big" id="m-again">Play Again</button>`}</div></div>`;
   G.finalCanvases=[...md.querySelectorAll('canvas[data-pi]')];
   const close=()=>{md.classList.add('hidden');G.phase='idle';G.hd=null;G.finalCanvases=null};
   if(NET.on){$('#m-lobby').onclick=()=>{close();if(NET.host){netSend({t:'started',v:false});netSend({t:'tolobby'})}NET.on=false;show('scr-online');renderOnline()}}
+  else if(G.tour){const T=G.tour;$('#m-menu').onclick=()=>{close();show('scr-title')};$('#m-lb').onclick=()=>{close();openLeague('tours',T.prof)};submitTour(T,G.players[0])}
   else{$('#m-menu').onclick=()=>{close();show('scr-title')};$('#m-shop').onclick=()=>{close();openShop('clubs','scr-title',0,false)};$('#m-again').onclick=()=>{md.classList.add('hidden');G.finalCanvases=null;startLocalMatch()}}
 }
 function showMenu(){const md=$('#modal');md.classList.remove('hidden');
@@ -1966,7 +2133,7 @@ function showMenu(){const md=$('#modal');md.classList.remove('hidden');
   $('#mn-resume').onclick=()=>md.classList.add('hidden');$('#mn-card').onclick=()=>showCard(false);
   seg($('#mn-cpu'),['Watch','Fast','Skip'],S.cpuView,v=>{S.cpuView=v;saveSettings();renderHUD();showMenu()},()=>false,o=>({Watch:'👀 Watch',Fast:'⏩ Fast',Skip:'⏭ Skip'})[o]);
   $('#mn-sound').onclick=()=>{MUTED=!MUTED;localStorage.setItem('fl_muted',MUTED?'1':'0');showMenu()};
-  $('#mn-quit').onclick=()=>{md.classList.add('hidden');clearInterval(cardTimer);if(NET.on){netSend({t:'leave'});NET.code=null;NET.host=false;NET.on=false}G.phase='idle';G.hd=null;show('scr-title')}}
+  $('#mn-quit').onclick=()=>{if(G.tour&&!confirm('Quit your tournament round? Each golfer gets one round, so you will not be able to play this tournament again.'))return;md.classList.add('hidden');clearInterval(cardTimer);if(NET.on){netSend({t:'leave'});NET.code=null;NET.host=false;NET.on=false}G.phase='idle';G.hd=null;show('scr-title')}}
 
 /* ===================== INPUT ===================== */
 cv.addEventListener('click',e=>{const p=curP();if(!p||!isLocal(p)||G.phase!=='aim')return;const r=cv.getBoundingClientRect();const[wx,wy]=s2w(e.clientX-r.left,e.clientY-r.top);G.aim=Math.atan2(wy-p.ball.y,wx-p.ball.x);renderHUD()});

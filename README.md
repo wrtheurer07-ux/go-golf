@@ -25,6 +25,13 @@ Notes:
 - If a friend disconnects, a CPU takes over their golfer. If the host leaves, the match ends.
 - Coins, clubs and outfits are saved in each player's own browser (localStorage).
 
+## Handicaps, tournaments and national rankings
+- **Handicap:** every finished round gets a differential: score over par, scaled to 18 holes, minus a difficulty rating for the tees, pins, greens, wind, weather, caddie setting and course. A hole counts as at most triple bogey. Your handicap index is the average of your best 8 of your last 10 differentials, and you need at least 3 rounds. Choose **⚖️ Net** scoring in match setup to give each golfer strokes back.
+- **Tournaments** (🏆 on the title screen): a 9-hole Daily Open, an 18-hole Weekly Classic and a monthly Major. Everyone plays the same course, wind and weather, and each golfer gets one round. When an event closes, finishers earn ranking points and coins.
+- **National rankings:** ranking points from the last 8 weeks, with an optional filter by home state. You can also sort by lowest handicap.
+- The server saves league data in `data/league.json`, or in the folder named by the `DATA_DIR` environment variable. On Render's free plan that disk is wiped when the server sleeps or redeploys. Each browser keeps its own results and uploads them again on its next visit, so the rankings rebuild themselves. For permanent storage, add a Render persistent disk (a paid feature) and set `DATA_DIR` to its mount path.
+- Scores are calculated in each player's browser, so the leaderboard trusts them. It is meant for friendly competition.
+
 ## Put it online permanently (Render, free)
 1. Push this folder to a GitHub repository.
 2. On render.com, choose **New → Blueprint** and pick that repository. `render.yaml` sets everything up.
