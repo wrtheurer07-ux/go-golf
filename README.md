@@ -90,6 +90,13 @@ Each club type has two Mythic Forge clubs with stats past the normal 10-point ca
 - **Longer courses** (Pro Shop → Courses): Red Canyon Ranch (5,000 coins, holes ×1.18, 1.7× coin payouts), Alpine Summit (6,500, ×1.25, 1.85×) and Titan National (9,000, ×1.35, par 77, 2.1×).
 - **Armory Crate:** a theme box with the original Vanguard (Legendary, steel armor) and Spectre (Mythic, full blue hologram) sets: helmet, armor suit, pack, gauntlets, club finish, ball design and title.
 
+### Fairway Pass, Lucky Spin and Double XP weekends
+- **Fairway Pass** (🎟️ on the home screen): a free 40-tier season that resets on the 1st of every month. Every 250 XP you earn (holes, rounds, challenges, daily reward, Lucky Spin) unlocks a tier. Rewards are coins, Mystery Boxes, Premium Boxes and the ⛈️ Storm cosmetics, which can only be won on the Pass and can't be traded. Past tier 40, every 500 XP gives a bonus Mystery Box. An item you already own pays 1,000 coins instead.
+- **Storm cosmetics:** Thunderball ball, Thunder trail, Storm Eyes, Season Legend title, Storm Cloak, Thunderstorm shirt and Molten skin (Legendary), plus the Stormbringer title, Storm Dragon pet, Stormbreaker clubs, Thunderstrike hole-out, Thunderstorm aura, Galaxy skin, Phoenix Wings and Storm Crown (Mythic).
+- **Lucky Spin** (🎡): one free spin a day, plus a bonus spin for finishing all three daily challenges. Prizes run from 50 coins to a 5,000-coin jackpot (1.5%), with XP, Mystery Box and Premium Box slices. The odds are listed under the wheel.
+- **Double XP weekends:** all XP counts twice on Saturdays and Sundays, Pass progress included.
+- New achievements: Season Ticket (Pass tier 10), Storm Chaser (tier 40) and Jackpot!
+
 ### Redeem codes
 Signed-in players can enter a code in **Pro Shop → 💳 Coin Store → Redeem a code**. Codes live in `CODES` in `accounts.js`, stored only as SHA-256 fingerprints, so reading the code (or this repo) doesn't reveal them. A code marked `owner: 'one'` locks to the first account that redeems it. A code marked `owner: 'each'` works once on every account (the 50,000-coin gift code works this way).
 

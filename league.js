@@ -189,7 +189,7 @@ function postEvent(m, now) {
   else if (m.type === 'level') { const n = Math.floor(+m.level); if (!(n >= 2 && n <= 999)) return { err: 'Bad level.' }; addFeed(pid, p, '⭐', `reached level ${n}`, now); }
   else if (m.type === 'win') { const tp = Math.floor(+m.tp); if (!(tp >= -40 && tp <= 80)) return { err: 'Bad score.' }; addFeed(pid, p, '🏆', `won a match at ${course} (${toParS(tp)})`, now); }
   else if (m.type === 'mythic') { const item = String(m.item || '').replace(/[^\w '&!.-]/g, '').trim().slice(0, 30); if (!item) return { err: 'Bad item.' };
-    addFeed(pid, p, '🌈', m.how === 'ach' ? `earned the MYTHIC achievement ${item}!` : m.how === 'vault' ? `bought the MYTHIC ${item} from the Vault` : `unboxed the MYTHIC ${item}!`, now); }
+    addFeed(pid, p, '🌈', m.how === 'ach' ? `earned the MYTHIC achievement ${item}!` : m.how === 'vault' ? `bought the MYTHIC ${item} from the Vault` : m.how === 'pass' ? `won the MYTHIC ${item} on the Fairway Pass` : `unboxed the MYTHIC ${item}!`, now); }
   else return { err: 'Unknown event.' };
   return { ok: true };
 }
