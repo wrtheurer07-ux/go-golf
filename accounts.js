@@ -150,16 +150,10 @@ async function stripe(method, p, params) {
   if (j.error) throw new Error(j.error.message || 'Stripe error');
   return j;
 }
-// Setup check: which setting NAMES the server can see and whether each value looks right. Never shows values.
-function diag() {
-  const kind = SK ? (SK.startsWith('sk_test_') ? 'ok (test key)' : SK.startsWith('sk_live_') ? 'ok (live key)' : SK.startsWith('pk_') ? 'WRONG: this is the publishable key, use the secret key (sk_...)' : SK.startsWith('rk_') ? 'restricted key: use the standard secret key (sk_...)' : SK.startsWith('whsec_') ? 'WRONG: this is the webhook secret, not the API key' : 'unrecognized (should start with sk_test_)') : 'missing';
-  return { build: 'store-2', names: Object.keys(process.env).filter(k => /stripe|upstash|public_url|data_dir/i.test(k)).sort(),
-    stripeKey: kind, webhookSecret: WHSEC ? (WHSEC.startsWith('whsec_') ? 'ok' : 'unrecognized (should start with whsec_)') : 'missing',
-    publicUrl: process.env.PUBLIC_URL ? 'set' : 'missing', storage: USE_UP ? 'upstash' : PERSISTENT ? 'file' : 'temporary' };
-}
-console.log('[store] setup check', JSON.stringify(diag()));
+// Startup log (Render logs only): whether each setting is present. Never prints values.
+console.log('[store]', JSON.stringify({ stripeKey: SK ? (SK.startsWith('sk_live_') ? 'live' : SK.startsWith('sk_test_') ? 'test' : 'unrecognized') : 'missing', webhookSecret: WHSEC ? 'set' : 'missing', storage: USE_UP ? 'upstash' : PERSISTENT ? 'file' : 'temporary' }));
 function config() {
-  return { ok: true, enabled: STORE_ON, accounts: PERSISTENT, test: SK.startsWith('sk_test'), setup: diag(),
+  return { ok: true, enabled: STORE_ON, accounts: PERSISTENT, test: SK.startsWith('sk_test'),
     packs: PACKS.map(({ id, name, icon, cents, coins, bonus, best, once, items, desc }) => ({ id, name, icon, cents, coins, bonus, best, once, items, desc })) };
 }
 // Credit a paid Checkout Session exactly once.
