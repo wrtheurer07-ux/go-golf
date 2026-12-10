@@ -229,6 +229,12 @@
   .bk-myth{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.bk-mi{text-align:center;font-size:11.5px;font-weight:700;opacity:.75}.bk-mi.own{opacity:1}.bk-mi canvas{width:96px;height:96px;border-radius:10px;border:1px solid #3b2a4a}.bk-mi.own canvas{border-color:#ff4fd8;box-shadow:0 0 12px rgba(255,79,216,.4)}.bk-mi small{display:block;color:#9db5a3;font-weight:500}
   .bk-cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px 14px}.bk-cat{display:flex;align-items:center;gap:8px;font-size:12.5px}.bk-cat span{width:96px}.bk-cat .xpbar{flex:1}
   #hub-locker{background:linear-gradient(#ffd56b,#e0a92a);color:#1b1405;border-color:#ffd56b}.vault .buy.gold{background:linear-gradient(#ffd56b,#e0a92a);color:#1b1405}.locker a{color:#ffd56b}
+  .acf{display:flex;flex-direction:column;gap:8px;margin:8px 0}.acf input{padding:10px 12px;border-radius:10px;border:1px solid #2b4d36;background:#0b1a10;color:#eef5ee;font-size:15px}
+  #hub-store{background:linear-gradient(#7dd3fc,#2563eb);color:#fff;border-color:#93c5fd}
+  .st-test{margin-top:10px;border:1px dashed #facc15}.st-need{border:1px solid #60a5fa}.st-18{display:flex;gap:8px;align-items:center;margin:10px 2px;font-size:14px;cursor:pointer}.st-18 input{width:18px;height:18px}
+  .st-founder{background:linear-gradient(#1f1606,#0f0d05) padding-box,linear-gradient(90deg,#fbbf24,#fff7cc,#d4a017,#fbbf24) border-box;background-size:auto,300% 100%}.st-founder .buy{font-size:17px}
+  .st-packs{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));margin-top:12px}.st-pack{text-align:center}.st-ic{font-size:54px;margin:6px 0}.st-coins{font-size:20px;font-weight:900;color:#ffd56b}.st-bonus{font-size:12.5px;font-weight:800;color:#5fd17a;margin-bottom:6px}.st-pack .buy{font-size:16px}
+  .st-fine{margin-top:14px;font-size:12px}.shake{animation:shk .4s}@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
   .locker{width:min(980px,96vw)}.lk-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}.lk-head h2{margin:0}.lk-head #lk-x{margin-left:auto}
   .lk-body{display:flex;gap:18px;align-items:flex-start}.lk-left{flex:none;width:260px}.lk-left canvas{border-radius:14px;border:1px solid #2b4d36;display:block}
   .lk-right{flex:1;min-width:0}.lk-tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}.lk-tabs .tb{padding:5px 9px;font-size:12.5px}
@@ -367,7 +373,7 @@
 
 <section id="scr-shop" class="screen">
   <div class="shop-head"><button class="ghost" id="shop-back">← Back</button><h2>🛒 Pro Shop</h2><div class="seg" id="shop-who"></div><span class="coins" id="shop-coins" style="font-size:18px"></span></div>
-  <div class="tabs shop-tabs" id="shop-tabs"><button data-st="clubs">🏌️ Clubs</button><button data-st="balls">⚪ Golf Balls</button><button data-st="courses">🗺️ Courses</button><button data-st="style">🧢 Golfer Style</button><button data-st="boxes">🎰 Mystery Boxes</button></div>
+  <div class="tabs shop-tabs" id="shop-tabs"><button data-st="clubs">🏌️ Clubs</button><button data-st="balls">⚪ Golf Balls</button><button data-st="courses">🗺️ Courses</button><button data-st="style">🧢 Golfer Style</button><button data-st="boxes">🎰 Mystery Boxes</button><button data-st="store">💳 Coin Store</button></div>
   <div class="tabpane" id="shop-body"></div>
 </section>
 
@@ -552,12 +558,12 @@ const ACC={
  trail:[['Classic',0],['Sparkle',300],['Fire',700],['Lightning',900],['Rainbow',1200],['Snowfall',600,'Holiday'],['Candy Cane',500,'Holiday'],['Bats',700,'Spooky'],['Confetti',600,'Party'],['Hearts',500,'Spring'],['Bubbles',500,'Tropical'],['Stars',700,'Fantasy'],['Comet',1500,'Fantasy'],['Music Notes',600,'Party'],['Money',900],['Shooting Stars',null,'Fantasy','box','M'],['Crown Jewels',null,null,'ach:major','M']],
  celebrate:[['Fist Pump',0],['Hat Tip',200],['Arms Up',250],['Bow',300],['Shimmy',600],['Club Twirl',900],['Flex',400,'Sports'],['Dab',400,'Party'],['Robot',500,'Party']],
  design:[['Plain',0],['Stripe',100],['Smiley',250],['Moon',400],['Watermelon',300,'Tropical'],['Beach Ball',400,'Tropical'],['Soccer',400,'Sports'],['Basketball',400,'Sports'],['Baseball',350,'Sports'],['8-Ball',500,'Party'],['Disco',900,'Party'],['Pumpkin',400,'Spooky'],['Eyeball',600,'Spooky'],['Ornament',400,'Holiday'],['Flower',350,'Spring'],['Planet',1200,'Fantasy'],['Galaxy',null,'Fantasy','box'],['Gold',null,null,'lvl:25'],['Fireball',null,null,'box','M'],['Crystal',null,null,'box','M']],
- club:[['Stock',0],['Black Out',400],['Wooden',500],['Copper',600],['Bone',600,'Spooky'],['Pumpkin Spice',500,'Spooky'],['Candy Cane',500,'Holiday'],['Team Colors',500,'Sports'],['Seashell',500,'Tropical'],['Gold',2500],['Rainbow',1800,'Party'],['Neon',null,null,'lvl:8'],['Diamond',null,null,'lvl:20'],['Lightsaber',null,'Fantasy','box'],['Molten Lava',null,null,'box','M'],['Cosmic',null,'Fantasy','box','M']],
+ club:[['Stock',0],['Black Out',400],['Wooden',500],['Copper',600],['Bone',600,'Spooky'],['Pumpkin Spice',500,'Spooky'],['Candy Cane',500,'Holiday'],['Team Colors',500,'Sports'],['Seashell',500,'Tropical'],['Gold',2500],['Rainbow',1800,'Party'],['Neon',null,null,'lvl:8'],['Diamond',null,null,'lvl:20'],['Lightsaber',null,'Fantasy','box'],['Molten Lava',null,null,'box','M'],['Cosmic',null,'Fantasy','box','M'],['Founder',null,null,'shop:founder']],
  holeout:[['Confetti',0],['Hearts',400,'Spring'],['Flowers',400,'Spring'],['Snow Burst',400,'Holiday'],['Bat Swarm',500,'Spooky'],['Touchdown',500,'Sports'],['Balloons',600,'Party'],['Tiki Party',500,'Tropical'],['Fireworks',1200,'Party'],['Coin Shower',1500],['Dragon Fire',2000,'Fantasy'],['Pizza Party',null,'Party','lvl:12'],['Rainbow Stars',null,'Fantasy','lvl:15'],['Black Hole',null,'Fantasy','box'],['Meteor Shower',null,'Fantasy','box','M'],['Golden Crowns',null,null,'book:75','M']],
  pet:[['None',0],['Puppy',800],['Kitty',800],['Red Panda',1500],['Bunny',900,'Spring'],['Reindeer',1200,'Holiday'],['Penguin',1000,'Holiday'],['Black Cat',900,'Spooky'],['Parrot',1200,'Tropical'],['Baby Dragon',4000,'Fantasy'],['Duck',null,null,'lvl:5'],['Gopher',null,null,'ach:chall25'],['Golden Retriever',null,null,'ach:streak7'],['Robot Dog',null,'Party','box'],['Unicorn',null,'Fantasy','lvl:30'],['Ice Dragon',null,'Holiday','box','M'],['Phoenix',null,'Fantasy','ach:streak30','M'],['Golden Dragon',null,'Fantasy','lvl:40','M']],
- aura:[['None',0],['Sparkle Ring',600],['Hearts',900,'Spring'],['Golden Glow',2500],['Frost',null,'Holiday','box'],['Flame',null,null,'box','M'],['Galaxy',null,'Fantasy','box','M'],['Rainbow',null,'Party','box','M'],['Shadow',null,'Spooky','box','M'],['Lightning',null,null,'ach:ace3','M'],['Celestial',null,null,'book:100','M']],
+ aura:[['None',0],['Sparkle Ring',600],['Hearts',900,'Spring'],['Golden Glow',2500],['Frost',null,'Holiday','box'],['Flame',null,null,'box','M'],['Galaxy',null,'Fantasy','box','M'],['Rainbow',null,'Party','box','M'],['Shadow',null,'Spooky','box','M'],['Lightning',null,null,'ach:ace3','M'],['Celestial',null,null,'book:100','M'],['Founder',null,null,'shop:founder']],
  title:[['None',0],['Rookie',0],['Grip It & Rip It',300],['Fairway Finder',400],['Sandbagger',400],['Putt Wizard',600],['The Shark',1500],['Holiday Hero',400,'Holiday'],['Ghoul of the Greens',500,'Spooky'],['MVP',600,'Sports'],['Party Starter',400,'Party'],['Lucky Charm',400,'Spring'],['Island Time',400,'Tropical'],['Dragon Tamer',1200,'Fantasy'],
-  ['Weekend Warrior',null,null,'lvl:2'],['Rising Star',null,null,'lvl:10'],['Club Pro',null,null,'lvl:20'],['Living Legend',null,null,'lvl:30'],['Ace',null,null,'ach:ace'],['Bomber',null,null,'ach:drive300'],['Birdie Hunter',null,null,'ach:birdie50'],['Heater',null,null,'ach:fire'],['Legend Slayer',null,null,'ach:legend'],['Globetrotter',null,null,'ach:courses'],['Champion',null,null,'ach:champ'],['Grinder',null,null,'ach:round50'],['Fashionista',null,null,'ach:collect30'],['High Roller',null,null,'ach:rich'],['Lucky',null,null,'box'],['Mythic',null,null,'box','M'],['The GOAT',null,null,'ach:chall100','M'],['Untouchable',null,null,'ach:flawless','M'],['Major Champion',null,null,'ach:major','M'],['Ace Machine',null,null,'ach:ace3','M']],
+  ['Weekend Warrior',null,null,'lvl:2'],['Rising Star',null,null,'lvl:10'],['Club Pro',null,null,'lvl:20'],['Living Legend',null,null,'lvl:30'],['Ace',null,null,'ach:ace'],['Bomber',null,null,'ach:drive300'],['Birdie Hunter',null,null,'ach:birdie50'],['Heater',null,null,'ach:fire'],['Legend Slayer',null,null,'ach:legend'],['Globetrotter',null,null,'ach:courses'],['Champion',null,null,'ach:champ'],['Grinder',null,null,'ach:round50'],['Fashionista',null,null,'ach:collect30'],['High Roller',null,null,'ach:rich'],['Lucky',null,null,'box'],['Mythic',null,null,'box','M'],['The GOAT',null,null,'ach:chall100','M'],['Untouchable',null,null,'ach:flawless','M'],['Major Champion',null,null,'ach:major','M'],['Ace Machine',null,null,'ach:ace3','M'],['Founder',null,null,'shop:founder']],
 };
 const ACC_SETS=[
  {name:'Holiday Cheer',theme:'Holiday',items:{hat:'Santa Hat',pattern:'Ugly Sweater',neck:'Winter Scarf',face:'Red Nose',back:'Gift Sack',trail:'Snowfall'}},
@@ -803,14 +809,14 @@ function fixProfile(p){p.coins=p.coins??500;p.owned=p.owned||[];p.bag={...DEFAUL
   for(const k in LIST_KEYS)if(!LIST_KEYS[k].includes(p.look[k]))p.look[k]=k==='hand'?'Right':rl[k];
   p.career={rounds:0,best:{},longest:0,aces:0,eagles:0,birdies:0,earned:0,chipins:0,longPutt:0,underPar:0,bogeyFree:0,legendWins:0,courses:[],tours:0,tourWins:0,chDone:0,hotBest:0,...(p.career||{})};
   p.hist=Array.isArray(p.hist)?p.hist:[];p.tours=p.tours||{};p.ledger=p.ledger||{};p.claimed=p.claimed||[];p.state=p.state||'';
-  p.xp=p.xp??(p.career.rounds*150);p.level=p.level||1;p.ach=p.ach||[];p.login={last:'',streak:0,run:0,best:0,...(p.login||{})};p.boxes=p.boxes||0;p.pboxes=p.pboxes||0;p.pity=p.pity||0;p.book=p.book||[];p.career.majorWins=p.career.majorWins||0;
+  p.xp=p.xp??(p.career.rounds*150);p.level=p.level||1;p.ach=p.ach||[];p.login={last:'',streak:0,run:0,best:0,...(p.login||{})};p.boxes=p.boxes||0;p.iap=p.iap||[];p.pboxes=p.pboxes||0;p.pity=p.pity||0;p.book=p.book||[];p.career.majorWins=p.career.majorWins||0;
   for(const cat in DEFAULT_BAG){if(!BRANDS[cat][p.bag[cat]]||!owns(p,`club:${cat}:${p.bag[cat]}`))p.bag[cat]=DEFAULT_BAG[cat]}
   if(!BALL_GEAR[p.gear.ball]||!owns(p,`ball:${p.gear.ball}`))p.gear.ball=0;
   if(!FLEX[p.gear.flex])p.gear.flex='Stiff';if(!LOFT[p.gear.loft])p.gear.loft='10.5°';
   for(const k in ACC){if(!ACC[k].some(a=>a[0]===p.look[k])||!owns(p,`acc:${k}:${p.look[k]}`))p.look[k]=freeOf(k)[0]}return p}
 function loadProfiles(){try{let a=JSON.parse(localStorage.getItem(PKEY)||'null');if(!a){const old=JSON.parse(localStorage.getItem('fl_golfers')||'[]');a=old.map(o=>newProfile(o.name,o.look,o.bag,true))}return a.map(fixProfile)}catch(e){return[]}}
 let PROFILES=loadProfiles();
-function saveProfiles(){try{localStorage.setItem(PKEY,JSON.stringify(PROFILES))}catch(e){}}
+function saveProfiles(){try{localStorage.setItem(PKEY,JSON.stringify(PROFILES))}catch(e){}try{scheduleCloud()}catch(e){}}
 function ensureProfiles(n){while(PROFILES.length<n)PROFILES.push(newProfile('Player '+(PROFILES.length+1)));saveProfiles()}
 /* ===================== HANDICAP ===================== */
 // Each finished round gets a differential: strokes over par, scaled to 18 holes, minus the round's difficulty rating.
@@ -1260,6 +1266,7 @@ const CLUB_FINISH={
  Neon:{shaft:'#39ff14',glow:'#39ff14',wood:['#d9ffcc','#22c55e','#064e3b'],iron:['#eaffe0','#86efac','#16a34a'],put:['#4ade80','#065f46'],grip:'#111111'},
  Rainbow:{rainbow:1},
  Lightsaber:{shaft:'#bfdbfe',glow:'#3b82f6',wood:['#dbeafe','#60a5fa','#1e3a8a'],iron:['#ffffff','#bfdbfe','#3b82f6'],put:['#60a5fa','#1e3a8a'],grip:'#9ca3af'},
+ Founder:{shaft:'#111111',glow:'#fbbf24',wood:['#fde68a','#d4a017','#111111'],iron:['#fff7cc','#e5b93a','#1f1f1f'],put:['#e5b93a','#111111'],grip:'#d4a017',sparkle:1},
  'Molten Lava':{shaft:'#1c1917',glow:'#f97316',wood:['#fdba74','#ea580c','#450a0a'],iron:['#fed7aa','#f97316','#7c2d12'],put:['#f97316','#450a0a'],grip:'#0c0a09',lava:1},
  Cosmic:{shaft:'#4c1d95',glow:'#c084fc',wood:['#f0abfc','#7c3aed','#1e1b4b'],iron:['#f5d0fe','#a855f7','#3b0764'],put:['#a855f7','#1e1b4b'],grip:'#0f0a1e',sparkle:1},
  Diamond:{shaft:'#e0f2fe',glow:'#a5f3fc',wood:['#ffffff','#a5f3fc','#0e7490'],iron:['#ffffff','#cffafe','#67e8f9'],put:['#cffafe','#0e7490'],sparkle:1},
@@ -1291,7 +1298,7 @@ function ballDesign(c,d,x,y,r){const lw=Math.max(.4,r*.1);c.lineCap='round';
 
 // ---------- auras (drawn in golfer space behind the golfer; the ground is y=0) ----------
 const AURA={'Sparkle Ring':{c:'#fff3b0',p:'spark'},Hearts:{c:'#f472b6',p:'heart'},'Golden Glow':{c:'#facc15',p:'spark',col:1},Frost:{c:'#7dd3fc',p:'flake',col:1},
- Flame:{c:'#f97316',p:'flame',col:1,m:1},Galaxy:{c:'#a855f7',p:'star',col:1,m:1},Rainbow:{c:'#f472b6',p:'spark',rb:1,col:1,m:1},Shadow:{c:'#4c1d95',p:'smoke',col:1,m:1},Lightning:{c:'#60a5fa',p:'bolt',col:1,m:1},Celestial:{c:'#fde68a',p:'star',col:1,m:1,halo:1}};
+ Flame:{c:'#f97316',p:'flame',col:1,m:1},Galaxy:{c:'#a855f7',p:'star',col:1,m:1},Rainbow:{c:'#f472b6',p:'spark',rb:1,col:1,m:1},Shadow:{c:'#4c1d95',p:'smoke',col:1,m:1},Lightning:{c:'#60a5fa',p:'bolt',col:1,m:1},Founder:{c:'#fbbf24',p:'star',col:1,m:1},Celestial:{c:'#fde68a',p:'star',col:1,m:1,halo:1}};
 const hexRgba=(h,a)=>{const n=parseInt(h.slice(1),16);return`rgba(${n>>16},${n>>8&255},${n&255},${a})`};
 function drawAura(c,L){const A=AURA[L&&L.aura];if(!A)return;const t=T_(),pulse=.75+Math.sin(t*3)*.25;
  const col=(a,i=0)=>A.rb?`hsla(${(t*140+i*45)%360},95%,65%,${a})`:hexRgba(A.c,a);c.save();
@@ -1532,13 +1539,14 @@ function renderShop(){
   else if(S.shopTab==='courses'){h+='<div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:10px">'+COURSES.map(cd=>{const id='course:'+cd.id,own=owns(pr,id);const pars=getCourseHoles(cd.id).map(x=>x.par);
     return`<div class="card ${own?'':'locked'}" data-course="${cd.id}"><span class="tagp ${own?'own':''}">${own?'Owned':'🔒 '+cd.price+' 🪙'}</span><canvas width="230" height="150" data-cprev="${cd.id}"></canvas><div class="br">${cd.name}</div><div class="md">18 holes · Par ${pars.reduce((a,b)=>a+b,0)} · coin payouts ×${cd.mult}${THEMES[cd.theme].windMul?' · extra wind':''}</div><div class="bl">${cd.desc}</div>${own?'':`<button class="buy gold">Buy · ${cd.price} 🪙</button>`}</div>`}).join('')+'</div>'}
   else if(S.shopTab==='boxes'){h+=boxesHTML(pr)}
+  else if(S.shopTab==='store'){h+=storeHTML(pr)}
   else{const th=S.shopTheme||'All';h+='<div class="thchips">'+['All',...Object.keys(ACC_THEMES)].map(t=>`<button class="tb ${th===t?'on':''}" data-th="${t}">${t==='All'?'✨ All':ACC_THEMES[t]+' '+t}</button>`).join('')+'</div>';
     const sets=ACC_SETS.filter(st=>th==='All'||st.theme===th);
     if(sets.length)h+=`<h3>🎁 Theme Sets <span class="sub">every piece in one click · 30% off</span></h3><div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))">`+sets.map(st=>{const i=ACC_SETS.indexOf(st),miss=setMissing(pr,st),cost=setCost(pr,st),on=wearingSet(pr,st);return`<div class="card ${on?'on':''} ${miss.length?'locked':''}" data-set="${i}"><span class="tagp ${miss.length?'':'own'}">${on?'On':miss.length?cost+' 🪙':'Owned'}</span><canvas width="180" height="170" data-setp="${i}"></canvas><div class="br">${ACC_THEMES[st.theme]} ${st.name}</div><div class="bl">${Object.values(st.items).join(' · ')}</div><button class="buy ${miss.length?'gold':''}" ${on?'disabled':''}>${on?'Wearing ✓':miss.length?'Buy set · '+cost+' 🪙':'Wear set'}</button></div>`}).join('')+'</div>';
     for(const key in ACC){const items=ACC[key].filter(a=>th==='All'||(a[2]||'Classic')===th);if(!items.length)continue;h+=`<h3>${ACC_LABEL[key]}</h3><div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">`+items.map(e=>{const[o,price,tm,un]=e,rk=rarityOf(e),id=`acc:${key}:${o}`,own=owns(pr,id),eq=pr.look[key]===o;
     return`<div class="card ${eq?'on':''} ${own?'':'locked'} ${rk===4?'myth':''}" data-acc="${key}" data-v="${o}"><span class="tagp ${own?'own':''}">${eq?'On':own?'Owned':un?'🔒':price+' 🪙'}</span><canvas width="120" height="120" data-ap="${key}|${o}"></canvas><div class="br" style="text-align:center">${tm?ACC_THEMES[tm]+' ':''}${esc(o)}<span class="rtag ${rk===4?'mythtxt':''}" style="color:${RARITY[rk][1]}">${RARITY[rk][0]}</span></div><button class="buy ${own||un?'':'gold'}" ${eq||(!own&&un)?'disabled':''}>${eq?'Wearing ✓':own?'Equip':un?esc(unlockText(un,e)):'Buy · '+price+' 🪙'}</button></div>`}).join('')+'</div>'}}
   el.innerHTML=h;
-  el.querySelectorAll('[data-box]').forEach(b=>b.onclick=()=>openBox(pr,BOXES[+b.dataset.box],false,()=>renderShop()));if($('#bx-free'))$('#bx-free').onclick=()=>openBox(pr,BOXES[0],true,()=>renderShop());if($('#bx-pfree'))$('#bx-pfree').onclick=()=>openBox(pr,BOXES[1],'pre',()=>renderShop());if($('#vault-buy'))$('#vault-buy').onclick=()=>buyVault(pr,()=>renderShop());
+  el.querySelectorAll('[data-box]').forEach(b=>b.onclick=()=>openBox(pr,BOXES[+b.dataset.box],false,()=>renderShop()));if($('#bx-free'))$('#bx-free').onclick=()=>openBox(pr,BOXES[0],true,()=>renderShop());if($('#bx-pfree'))$('#bx-pfree').onclick=()=>openBox(pr,BOXES[1],'pre',()=>renderShop());if($('#vault-buy'))$('#vault-buy').onclick=()=>buyVault(pr,()=>renderShop());if(S.shopTab==='store')wireStore(pr,el);
   el.querySelectorAll('[data-cat]').forEach(cd=>{cd.querySelector('.buy').onclick=()=>{const cat=cd.dataset.cat,i=+cd.dataset.i;tryBuy(pr,`club:${cat}:${i}`,()=>{pr.bag[cat]=i;saveProfiles();renderShop()})}});
   el.querySelectorAll('[data-ball]').forEach(cd=>{cd.querySelector('.buy').onclick=()=>{const i=+cd.dataset.ball;tryBuy(pr,`ball:${i}`,()=>{pr.gear.ball=i;saveProfiles();renderShop()})}});
   el.querySelectorAll('[data-course]').forEach(cd=>{const b=cd.querySelector('.buy');if(b)b.onclick=()=>tryBuy(pr,'course:'+cd.dataset.course,()=>renderShop())});
@@ -1581,8 +1589,8 @@ const todayKey=()=>new Date().toLocaleDateString('en-CA');
 const dayDiff=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
 const RARITY=[['Common','#9ca3af'],['Rare','#3b82f6'],['Epic','#a855f7'],['Legendary','#f59e0b'],['Mythic','#ff4fd8']];
 function accEntry(id){const[t,k,v]=id.split(':');return t==='acc'?ACC[k]?.find(a=>a[0]===v):null}
-function rarityOf(e){if(!e)return 0;if(e[4]==='M')return 4;if(e[3]==='box')return 3;if(e[3])return 2;const p=e[1];return p>=1500?3:p>=700?2:p>=300?1:0}
-function unlockText(u,e){if(!u)return'';if(u==='box')return e&&e[4]==='M'?'💎 Mythic drop · Mystery Boxes or the Vault':'🎁 Mystery Box only';if(u.startsWith('book:'))return`📖 Collect ${u.slice(5)} cosmetics`;if(u.startsWith('lvl:'))return`⭐ Reach level ${u.slice(4)}`;const a=ACH.find(x=>'ach:'+x.id===u);return a?`🏅 Achievement: ${a.name}`:'Locked'}
+function rarityOf(e){if(!e)return 0;if(e[4]==='M')return 4;if(e[3]==='box'||String(e[3]).startsWith('shop:'))return 3;if(e[3])return 2;const p=e[1];return p>=1500?3:p>=700?2:p>=300?1:0}
+function unlockText(u,e){if(!u)return'';if(u==='box')return e&&e[4]==='M'?'💎 Mythic drop · Mystery Boxes or the Vault':'🎁 Mystery Box only';if(u.startsWith('book:'))return`📖 Collect ${u.slice(5)} cosmetics`;if(u.startsWith('shop:'))return"💳 Founder's Pack (Coin Store)";if(u.startsWith('lvl:'))return`⭐ Reach level ${u.slice(4)}`;const a=ACH.find(x=>'ach:'+x.id===u);return a?`🏅 Achievement: ${a.name}`:'Locked'}
 function grant(pr,id){if(!pr.owned.includes(id))pr.owned.push(id)}
 
 // Slide-in notices (bottom left), shown on any screen.
@@ -1727,6 +1735,81 @@ function showLocker(pi){S.hubProf=pi??S.hubProf??0;const pr=hubPr();pr.outfits=p
      requestAnimationFrame(loop)};loop()};
   draw()}
 
+/* ---------- accounts, cloud saves and the Coin Store ---------- */
+const CLOUD={cfg:null,timer:null,last:new Map()};
+async function storeCfg(force){if(CLOUD.cfg&&!force)return CLOUD.cfg;try{const r=await api('shop/config');CLOUD.cfg=r.err?{enabled:false,accounts:false,packs:[],offline:true}:r}catch(e){CLOUD.cfg={enabled:false,accounts:false,packs:[],offline:true}}return CLOUD.cfg}
+const acctOf=pr=>pr&&pr.acct&&pr.acct.token?pr.acct:null;
+function cloudBody(pr){const{acct,...rest}=pr;return rest}
+function scheduleCloud(){if(!PROFILES.some(acctOf))return;clearTimeout(CLOUD.timer);CLOUD.timer=setTimeout(()=>cloudSaveAll(),4000)}
+function authLost(pr){if(!pr.acct)return;pr.acct.token=null;saveProfiles();notify('☁️',`${esc(pr.name)}: please sign in again`,'Your saved progress is safe. Sign in to keep syncing.');renderHub()}
+async function cloudSaveAll(force){let ok=true;for(const pr of PROFILES){const a=acctOf(pr);if(!a)continue;const body=cloudBody(pr),js=JSON.stringify(body);if(!force&&CLOUD.last.get(a.user)===js)continue;
+  try{const r=await api('acct/save',{user:a.user,token:a.token,profile:body});if(r.err){ok=false;if(r.code==='auth')authLost(pr);continue}CLOUD.last.set(a.user,js);pr.acct.at=r.at;try{localStorage.setItem(PKEY,JSON.stringify(PROFILES))}catch(e){}}catch(e){ok=false}}return ok}
+addEventListener('pagehide',()=>{if(!navigator.sendBeacon)return;for(const pr of PROFILES){const a=acctOf(pr);if(!a)continue;const body=cloudBody(pr),js=JSON.stringify(body);if(CLOUD.last.get(a.user)===js)continue;
+  navigator.sendBeacon(apiBase()+'/api/acct/save',new Blob([JSON.stringify({user:a.user,token:a.token,profile:body})],{type:'application/json'}))}});
+function applyGrants(pr,list){pr.iap=pr.iap||[];const fresh=(list||[]).filter(g=>!pr.iap.includes(g.id));
+  for(const g of fresh){pr.iap.push(g.id);pr.coins+=g.coins;(g.items||[]).forEach(id=>grant(pr,id));
+    notify('💳',`${esc(g.name)} delivered!`,`+${g.coins.toLocaleString()} 🪙${g.items&&g.items.length?' · '+g.items.map(i=>`<b>${esc(i.split(':')[2])}</b>`).join(', '):''}`)}
+  if(fresh.length){saveProfiles();checkAch(pr);SFX.coin();confettiDom();renderTitleWallet()}return fresh}
+function adoptCloud(pr,r,user,token){const np=fixProfile(r.profile);np.acct={user,token,at:r.at};const i=PROFILES.indexOf(pr);if(i>=0)PROFILES[i]=np;else PROFILES.push(np);CLOUD.last.set(user,JSON.stringify(cloudBody(np)));return np}
+async function cloudBoot(){const cfg=await storeCfg();
+  for(const pr of [...PROFILES]){const a=acctOf(pr);if(!a)continue;try{const r=await api('acct/load',{user:a.user,token:a.token});if(r.err){if(r.code==='auth')authLost(pr);continue}
+    let cur=pr;if(r.profile&&r.at>(a.at||0)+1000)cur=adoptCloud(pr,r,a.user,a.token);else CLOUD.last.set(a.user,null);applyGrants(cur,r.grants)}catch(e){}}
+  saveProfiles();
+  const q=new URLSearchParams(location.search),pu=q.get('purchase');
+  if(pu){history.replaceState(null,'',location.pathname);let pend={};try{pend=JSON.parse(localStorage.getItem('fl_pending')||'{}')}catch(e){}localStorage.removeItem('fl_pending');
+    if(pu==='cancel')toast('Purchase canceled. You were not charged.');
+    else{const pr=PROFILES.find(p=>acctOf(p)&&p.acct.user===pend.user),sid=q.get('sid');
+      if(!pr||!sid)toast('Thanks! Sign in to the account you bought with to collect your purchase.');
+      else{toast('Collecting your purchase…');for(let i=0;i<8;i++){try{const r=await api('shop/verify',{user:pr.acct.user,token:pr.acct.token,sid});if(r.err){toast(r.err);break}const got=applyGrants(pr,r.grants);
+        if(!r.pending){if(!got.length)toast('That purchase was already delivered.');break}}catch(e){}await new Promise(ok=>setTimeout(ok,2500))}}}}
+  if($('#scr-title').classList.contains('active'))renderTitleWallet()}
+const usd=c=>(c/100).toLocaleString('en-US',{style:'currency',currency:'USD'});
+const fresh=pr=>!acctOf(pr)&&pr.career.rounds===0&&(pr.xp||0)<200;
+async function showAccount(pr){const cfg=await storeCfg(true);const md=$('#modal');md.classList.remove('hidden');const a=acctOf(pr),close=()=>{md.classList.add('hidden');renderTitleWallet();if($('#scr-shop').classList.contains('active'))renderShop()};
+  if(!cfg.accounts){md.innerHTML=`<div class="mbox" style="max-width:460px"><h2>☁️ Accounts</h2><p class="note">${cfg.offline?'Accounts need the game server. Open the game from your server\'s web address to sign in.':'Accounts are turned off on this server until permanent storage is set up (see the README).'}</p><div class="row" style="justify-content:flex-end"><button class="big" id="ac-x">OK</button></div></div>`;$('#ac-x').onclick=close;return}
+  if(a){md.innerHTML=`<div class="mbox acct" style="max-width:460px"><h2>☁️ ${esc(a.user)}</h2><p class="note"><b>${esc(pr.name)}</b> is saved to this account${a.at?` · last saved ${new Date(a.at).toLocaleString()}`:''}. Sign in on any device to play with the same coins, cosmetics and progress.</p>
+    <div class="row"><button id="ac-save">💾 Save now</button><button class="ghost" id="ac-out">Sign out</button></div>
+    <details style="margin-top:10px"><summary>Change password</summary><div class="acf"><input id="ac-op" type="password" placeholder="Current password" autocomplete="current-password"><input id="ac-np" type="password" placeholder="New password (6+ characters)" autocomplete="new-password"><button id="ac-cp">Change password</button></div></details>
+    <div class="row" style="justify-content:flex-end"><button class="big" id="ac-x">Done</button></div></div>`;
+    $('#ac-x').onclick=close;$('#ac-save').onclick=async()=>{const ok=await cloudSaveAll(true);toast(ok?'☁️ Saved!':'Could not save right now. We\'ll keep trying.');if(ok)showAccount(pr)};
+    $('#ac-out').onclick=async()=>{await cloudSaveAll(true);api('acct/logout',{user:a.user,token:a.token}).catch(()=>{});delete pr.acct;saveProfiles();toast(`Signed out. ${pr.name} stays on this device.`);close()};
+    $('#ac-cp').onclick=async()=>{const r=await api('acct/password',{user:a.user,token:a.token,pass:$('#ac-op').value,newPass:$('#ac-np').value});if(r.err){toast(r.err);return}pr.acct.token=r.token;saveProfiles();toast('🔒 Password changed. Other devices will need to sign in again.');showAccount(pr)};return}
+  const mode=S.acMode||'new';
+  md.innerHTML=`<div class="mbox acct" style="max-width:460px"><h2>☁️ ${mode==='new'?'Save your progress':'Sign in'}</h2>
+    <div class="seg" style="margin-bottom:10px"><button class="${mode==='new'?'on':''}" data-m="new">Create account</button><button class="${mode==='in'?'on':''}" data-m="in">I have an account</button></div>
+    <p class="note">${mode==='new'?`Saves <b>${esc(pr.name)}</b> (coins, cosmetics, level and stats) so you never lose them and can play on any device. Needed for the Coin Store. No email needed: just don't forget your password!`:`Loads your saved golfer onto this device.${fresh(pr)?'':` <b>${esc(pr.name)}</b> stays here as a separate golfer.`}`}</p>
+    <form class="acf" id="ac-f"><input id="ac-u" placeholder="Username (3-16 letters or numbers)" maxlength="16" autocomplete="username" autocapitalize="off" spellcheck="false"><input id="ac-p" type="password" placeholder="Password${mode==='new'?' (6+ characters)':''}" autocomplete="${mode==='new'?'new-password':'current-password'}">${mode==='new'?'<input id="ac-p2" type="password" placeholder="Type the password again" autocomplete="new-password">':''}
+    <div class="note" id="ac-err" style="color:#fca5a5;min-height:1em"></div><div class="row" style="justify-content:flex-end"><button type="button" class="ghost" id="ac-x">Not now</button><button class="big" id="ac-go">${mode==='new'?'Create account':'Sign in'}</button></div></form>
+    <p class="note" style="font-size:11.5px">Don't use your real name as your username.</p></div>`;
+  md.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{S.acMode=b.dataset.m;showAccount(pr)});$('#ac-x').onclick=close;
+  $('#ac-f').onsubmit=async e=>{e.preventDefault();const u=$('#ac-u').value.trim(),pw=$('#ac-p').value,err=t=>{$('#ac-err').textContent=t;SFX.err()};
+    if(mode==='new'&&pw!==$('#ac-p2').value)return err('The two passwords don\'t match.');$('#ac-go').disabled=true;
+    try{const r=await api(mode==='new'?'acct/register':'acct/login',{user:u,pass:pw});$('#ac-go').disabled=false;if(r.err)return err(r.err);
+      if(mode==='new'){pr.acct={user:r.user,token:r.token,at:0};await cloudSaveAll(true);toast(`☁️ ${pr.name} is saved to ${r.user}!`);SFX.cheer()}
+      else{let tgt=PROFILES.find(p=>p.acct&&p.acct.user.toLowerCase()===r.user.toLowerCase());
+        if(r.profile){if(tgt)tgt=adoptCloud(tgt,r,r.user,r.token);else if(fresh(pr))tgt=adoptCloud(pr,r,r.user,r.token);else{tgt=adoptCloud(null,r,r.user,r.token)}}
+        else{tgt=tgt||pr;tgt.acct={user:r.user,token:r.token,at:0};await cloudSaveAll(true)}
+        S.hubProf=PROFILES.indexOf(tgt);applyGrants(tgt,r.grants);toast(`☁️ Welcome back, ${tgt.name}!`);SFX.cheer()}
+      saveProfiles();close()}catch(x){$('#ac-go').disabled=false;err('Could not reach the server. Check your connection.')}};
+  setTimeout(()=>$('#ac-u')&&$('#ac-u').focus(),50)}
+function storeHTML(pr){const cfg=CLOUD.cfg;if(!cfg){storeCfg().then(()=>{if(S.shopTab==='store')renderShop()});return'<div class="note" style="margin-top:14px">Opening the Coin Store…</div>'}
+  if(!cfg.enabled)return`<div class="legend" style="margin-top:12px">💳 The Coin Store isn't open on this server yet. You can still earn plenty of coins by playing: daily rewards, challenges, tournaments, and <b>10,000 🪙</b> for a hole in one!</div>`;
+  const a=acctOf(pr),fp=cfg.packs.find(x=>x.id==='founder'),fOwn=pr.owned.includes('acc:title:Founder');
+  return`${cfg.test?'<div class="legend st-test">🧪 <b>Test mode.</b> No real money is charged. Pay with card <b>4242 4242 4242 4242</b>, any future date and any 3-digit code.</div>':''}
+  ${a?`<div class="legend" style="margin-top:10px">Buying for <b>${esc(pr.name)}</b> · account <b>${esc(a.user)}</b>. Coins arrive right after checkout and are saved to your account.</div>
+    <label class="st-18"><input type="checkbox" id="st-18"> I'm 18 or older, or a parent or guardian said it's OK to buy this.</label>`
+   :`<div class="legend st-need" style="margin-top:10px">☁️ <b>Make a free account first</b> so anything you buy is saved to your account and can never be lost. <button class="big" id="st-acct" style="margin-left:10px">Create account / Sign in</button></div>`}
+  ${fp&&!fOwn?`<div class="vault st-founder"><canvas width="120" height="120" data-ap="aura|Founder"></canvas><div style="flex:1"><div class="vt">👑 ONE TIME ONLY</div><h2 style="margin:4px 0;color:#ffd56b">${esc(fp.name)}</h2><div class="note">${esc(fp.desc)}</div></div><button class="buy gold" data-pack="founder">${usd(fp.cents)}</button></div>`:''}
+  <div class="cards st-packs">${cfg.packs.filter(x=>x.id!=='founder').map(x=>`<div class="card st-pack">${x.best?`<span class="tagp own">${esc(x.best)}</span>`:''}<div class="st-ic">${x.icon}</div><div class="br" style="text-align:center">${esc(x.name)}</div><div class="st-coins">🪙 ${x.coins.toLocaleString()}</div><div class="st-bonus">${x.bonus?esc(x.bonus):'&nbsp;'}</div><button class="buy gold" data-pack="${x.id}">${usd(x.cents)}</button></div>`).join('')}</div>
+  <p class="note st-fine">Coins and items only work inside Fairway Legends. They can't be traded or turned back into money. Payments are handled securely by Stripe, so your card details never touch the game server. Mystery Boxes can't be bought with money, only with coins you earn or buy, and their odds are always shown.</p>`}
+function wireStore(pr,el){el.querySelectorAll('[data-pack]').forEach(b=>b.onclick=()=>buyPack(pr,b.dataset.pack,b));if($('#st-acct'))$('#st-acct').onclick=()=>showAccount(pr)}
+async function buyPack(pr,id,btn){const a=acctOf(pr);if(!a){showAccount(pr);return}
+  if(!$('#st-18')||!$('#st-18').checked){SFX.err();toast('Please tick the box first to confirm you\'re 18+ or have a parent\'s OK.');const l=$('.st-18');if(l){l.classList.remove('shake');void l.offsetWidth;l.classList.add('shake')}return}
+  btn.disabled=true;const old=btn.textContent;btn.textContent='Opening checkout…';await cloudSaveAll(true);
+  try{const r=await api('shop/checkout',{user:a.user,token:a.token,pack:id,ok18:true});if(r.err){toast(r.err);btn.disabled=false;btn.textContent=old;if(r.code==='auth'){authLost(pr);showAccount(pr)}return}
+    localStorage.setItem('fl_pending',JSON.stringify({user:a.user,at:Date.now()}));location.href=r.url}
+  catch(e){btn.disabled=false;btn.textContent=old;toast('Could not reach the store. Check your connection.')}}
+
 /* ---------- mystery boxes ---------- */
 const BOXES=[{id:'std',name:'Mystery Box',price:600,icon:'🎁',odds:[55,30,11.5,3,.5],desc:'A random cosmetic you don\'t own yet. Mostly Common and Rare, with a small chance of Epic, Legendary, or even Mythic.'},
  {id:'pre',name:'Premium Box',price:2500,icon:'💎',odds:[0,0,65,30,5],desc:'Guaranteed Epic or better, with a 5% Mythic chance. A Mythic is guaranteed within 15 Premium Boxes.'}];
@@ -1773,9 +1856,9 @@ function boxesHTML(pr){const v=vaultItem(),vown=pr.owned.includes(v.id),pity=pr.
 function hubPr(){ensureProfiles(1);S.hubProf=Math.min(S.hubProf||0,PROFILES.length-1);return PROFILES[S.hubProf]}
 function renderHub(){const el=$('#hub');if(!el)return;PROFILES.forEach(q=>{addXP(q,0);checkAch(q)});saveProfiles();const pr=hubPr(),lv=levelOf(pr.xp),ds=chState(pr),dl=dailyState(pr),tt=titleOf(pr.look);
   el.innerHTML=`<div class="hub-me">${PROFILES.length>1?'<button id="hub-prev" title="Switch golfer">◀</button>':''}<div class="lvl">${pr.level}</div><div style="flex:1;text-align:left"><b>${esc(pr.name)}</b>${tt?` <span class="${ttlCls(tt)}">${esc(tt)}</span>`:''}<div class="xpbar"><i style="width:${lv.into/lv.need*100}%"></i></div><small>Level ${pr.level} · ${lv.into}/${lv.need} XP · next reward ${levelCoins(pr.level+1)} 🪙${LEVEL_ITEMS[pr.level+1]?' + item':''}</small></div>${PROFILES.length>1?'<button id="hub-next" title="Switch golfer">▶</button>':''}</div>
-   <div class="hub-btns"><button id="hub-locker" class="gold">👕 Locker</button><button id="hub-daily" class="${dl.claimed?'':'glow'}">🎁 Daily Reward${dl.claimed?' ✓':' <span class="pip"></span>'}</button><button id="hub-ch">🎯 Challenges ${ds.done.length}/3</button><button id="hub-ach">🏅 Achievements ${pr.ach.length}/${ACH.length}</button><button id="hub-box">🎰 Mystery Boxes${pr.boxes||pr.pboxes?` <span class="pip"></span>`:''}</button><button id="hub-book">📖 Collection ${accOwned(pr)}/${accTotal()}</button></div><div id="hub-live" hidden></div>`;renderLiveBits();
+   <div class="hub-btns"><button id="hub-locker" class="gold">👕 Locker</button><button id="hub-daily" class="${dl.claimed?'':'glow'}">🎁 Daily Reward${dl.claimed?' ✓':' <span class="pip"></span>'}</button><button id="hub-ch">🎯 Challenges ${ds.done.length}/3</button><button id="hub-ach">🏅 Achievements ${pr.ach.length}/${ACH.length}</button><button id="hub-box">🎰 Mystery Boxes${pr.boxes||pr.pboxes?` <span class="pip"></span>`:''}</button><button id="hub-book">📖 Collection ${accOwned(pr)}/${accTotal()}</button>${CLOUD.cfg&&CLOUD.cfg.enabled?'<button id="hub-store">💳 Coin Store</button>':''}${CLOUD.cfg&&CLOUD.cfg.accounts?`<button id="hub-acct">${acctOf(pr)?'☁️ '+esc(pr.acct.user):'☁️ Save my progress'}</button>`:''}</div><div id="hub-live" hidden></div>`;renderLiveBits();
   const mv=d=>{S.hubProf=(S.hubProf+d+PROFILES.length)%PROFILES.length;SFX.click();renderHub()};if($('#hub-prev')){$('#hub-prev').onclick=()=>mv(-1);$('#hub-next').onclick=()=>mv(1)}
-  $('#hub-daily').onclick=()=>showDaily(pr);$('#hub-ch').onclick=()=>showChallenges(pr);$('#hub-ach').onclick=()=>showAch(pr);$('#hub-book').onclick=()=>showBook(pr);$('#hub-locker').onclick=()=>{ac();showLocker(S.hubProf)};$('#hub-box').onclick=()=>{ac();openShop('boxes','scr-title',S.hubProf,false)}}
+  $('#hub-daily').onclick=()=>showDaily(pr);$('#hub-ch').onclick=()=>showChallenges(pr);$('#hub-ach').onclick=()=>showAch(pr);$('#hub-book').onclick=()=>showBook(pr);$('#hub-locker').onclick=()=>{ac();showLocker(S.hubProf)};if($('#hub-acct'))$('#hub-acct').onclick=()=>showAccount(pr);if($('#hub-store'))$('#hub-store').onclick=()=>{ac();openShop('store','scr-title',S.hubProf,false)};$('#hub-box').onclick=()=>{ac();openShop('boxes','scr-title',S.hubProf,false)}}
 function showDaily(pr){const md=$('#modal');md.classList.remove('hidden');const st=dailyState(pr);
   md.innerHTML=`<div class="mbox" style="max-width:640px"><h2>🎁 Daily Reward · ${esc(pr.name)}</h2><p class="note">Come back every day to build your streak. Missing a day starts it over. Day 7 includes a free Mystery Box!</p>
    <div class="days">${DAILY_REWARDS.map((a,i)=>`<div class="day ${i+1<st.day||(st.claimed&&i+1===st.day)?'got':''} ${i+1===st.day&&!st.claimed?'today':''}"><small>Day ${i+1}</small><b>${a}</b>🪙${i===6?'<br>+🎁':''}</div>`).join('')}</div>
@@ -2783,6 +2866,7 @@ function loop(now){
   requestAnimationFrame(loop);
 }
 renderTitleWallet();
+cloudBoot();
 requestAnimationFrame(loop);
 </script>
 </body>

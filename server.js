@@ -14,6 +14,7 @@ const path = require('path');
 const crypto = require('crypto');
 const os = require('os');
 const { handleApi } = require('./league');
+const accounts = require('./accounts');
 
 const PORT = Number(process.argv[2] || process.env.PORT || 8080);
 const ROOT = __dirname;
@@ -22,6 +23,7 @@ const rooms = new Map();
 let nextId = 1;
 
 const server = http.createServer((req, res) => {
+  if (accounts.isAcctRoute((req.url || '').split('?')[0])) return accounts.handle(req, res);
   if ((req.url || '').startsWith('/api/')) return handleApi(req, res);
   let file = decodeURIComponent((req.url || '/').split('?')[0]);
   file = file === '/' ? 'index.html' : file.slice(1);

@@ -41,6 +41,38 @@ Notes:
 - **Locker**: press 👕 Locker on the home screen to swap hats, auras, pets, clubs, trails and more. Save up to 3 outfits.
 - **Mythic items**: the rarest cosmetics, including auras, dragons, a Phoenix and special titles. Get them from boxes (Premium Boxes guarantee one within 15 opens), the weekly Mythic Vault, prestige achievements, and Collection Book milestones.
 
+## Accounts, cloud saves and the Coin Store (real money)
+Players can make a free account (username and password, no email) from **☁️ Save my progress** on the home screen. Their golfer is then saved on the server and can be loaded on any device. The **💳 Coin Store** sells coin packs and a one-time Founder's Pack through Stripe Checkout. Mystery Boxes can only be bought with coins, never directly with money.
+
+Both features stay switched off until you finish these steps.
+
+### 1. Permanent storage (required)
+Render's free disk is wiped every time the server restarts, so accounts need a real database. The free option:
+1. Make a free account at upstash.com and create a **Redis** database.
+2. On the database page, find the **REST API** section and copy `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`.
+3. In Render, open your service, go to **Environment**, and add both as environment variables.
+
+(Another option is a paid Render plan with a persistent disk, with `DATA_DIR` set to the disk's mount path.)
+
+### 2. Stripe (for the Coin Store)
+1. Make an account at stripe.com. Stay in **Test mode** at first.
+2. Go to **Developers → API keys** and copy the **Secret key** (`sk_test_...`). In Render, add it as `STRIPE_SECRET_KEY`. Never paste it into chat or commit it to GitHub.
+3. Go to **Developers → Webhooks → Add endpoint**:
+   - URL: `https://YOUR-APP.onrender.com/api/stripe/webhook`
+   - Events: `checkout.session.completed` and `checkout.session.async_payment_succeeded`
+   Then copy the **Signing secret** (`whsec_...`) into Render as `STRIPE_WEBHOOK_SECRET`.
+4. In Render, add `PUBLIC_URL` = `https://YOUR-APP.onrender.com`.
+5. Render redeploys. Open the Coin Store and buy something with test card `4242 4242 4242 4242`. No real money moves.
+6. When you're ready for real money, finish Stripe's account activation (business details, bank account), switch to live mode, and replace both keys with the live ones (`sk_live_...` and a new live-mode webhook secret).
+
+Prices and pack contents are set in `PACKS` at the top of `accounts.js`.
+
+### How purchases are kept safe
+- Coins are only granted after Stripe confirms payment. Each checkout can only be credited once, even if both the webhook and the buyer's browser report it.
+- Card details go straight to Stripe and never touch this server. Passwords are stored as salted scrypt hashes.
+- Purchases are recorded on the server per account. If a player loses their device, they sign in again and get everything back.
+- Refunds are handled in the Stripe dashboard. Refunded coins are not taken back automatically.
+
 ## Handicaps, tournaments and national rankings
 - **Handicap:** every finished round gets a differential: score over par, scaled to 18 holes, minus a difficulty rating for the tees, pins, greens, wind, weather, caddie setting and course. A hole counts as at most triple bogey. Your handicap index is the average of your best 8 of your last 10 differentials, and you need at least 3 rounds. Choose **⚖️ Net** scoring in match setup to give each golfer strokes back.
 - **Tournaments** (🏆 on the title screen): a 9-hole Daily Open, an 18-hole Weekly Classic and a monthly Major. Everyone plays the same course, wind and weather, and each golfer gets one round. When an event closes, finishers earn ranking points and coins.
