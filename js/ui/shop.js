@@ -34,11 +34,14 @@ function renderShop(){
   drawShopPreviews(0);
 }
 const ANIM_PREV=['form','skinfx','hat','glasses','pattern','celebrate','trail','back','holeout','pet','club','title','design','aura'];
+// Item previews show your golfer (skin, hair, clothes) with every cosmetic slot emptied, then only the item(s)
+// being previewed, so a Form, armour, aura, pet or cape you're wearing never hides or clutters what you're looking at.
+function showcaseLook(look,items){const L={...look};for(const k in ACC)L[k]=ACC[k][0][0];return Object.assign(L,items)}
 function drawAccPreview(c,k,v,t,pr){const idle=poseIdle(0,false);
   if(k==='trail'){drawTrailPreview(c,v,t);return}
   if(k==='holeout'){drawHoleFxPreview(c,v,t);return}
   if(k==='title'){drawTitlePreview(c,v,pr.name,t);return}
-  const L={...pr.look,[k]:v};miniStage(c,120,120,accTheme(k,v));
+  const L=showcaseLook(pr.look,{[k]:v});miniStage(c,120,120,accTheme(k,v));
   if(k==='design'){c.fillStyle='rgba(0,0,0,.25)';ell(c,64,100,30,7);c.fill();c.save();c.translate(60,62);c.rotate(Math.sin(t*1.5)*.3);drawBallAt(c,0,0,32,L.ball,v);c.restore()}
   else if(k==='celebrate')drawGolferOutlined(c,'shop',120,120,1,L,60,116,.58,celebratePose(v,t),'driver',null,1);
   else if(k==='club'){CUR_FIN=v;c.save();c.scale(1.2,1.2);drawClub(c,{x:12,y:10},-.42,'driver',0,1);drawClub(c,{x:44,y:8},-.62,'iron',0,.95);c.restore()}
@@ -51,7 +54,7 @@ function drawShopPreviews(t){
   if(!$('#scr-shop').classList.contains('active'))return;if(S.shopTab==='store'&&t>0)drawSetCanvases(t);const pr=PROFILES[S.shopWho],idle=poseIdle(0,false);
   $$('#shop-body canvas[data-ap]').forEach(cv=>{const[k,v]=cv.dataset.ap.split('|');if(t>0){if(!ANIM_PREV.includes(k))return;const R=cv.getBoundingClientRect();if(R.bottom<0||R.top>innerHeight)return}
     const c=cv.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,120,120);drawAccPreview(c,k,v,t,pr)});
-  if(t===0)$$('#shop-body canvas[data-setp]').forEach(cv=>{const st=ACC_SETS[+cv.dataset.setp],c=cv.getContext('2d'),L={...pr.look,...st.items};miniStage(c,cv.width,cv.height,st.theme);drawGolferOutlined(c,'shopset',cv.width,cv.height,1,L,cv.width/2,cv.height-8,.68,idle,'driver',null,1)});
+  if(t===0)$$('#shop-body canvas[data-setp]').forEach(cv=>{const st=ACC_SETS[+cv.dataset.setp],c=cv.getContext('2d'),L=showcaseLook(pr.look,st.items);miniStage(c,cv.width,cv.height,st.theme);drawGolferOutlined(c,'shopset',cv.width,cv.height,1,L,cv.width/2,cv.height-8,.68,idle,'driver',null,1)});
 }
 function drawTrailPreview(c,style,t){c.fillStyle='#2f6f34';c.fillRect(0,0,120,120);const pts=[];for(let i=0;i<=30;i++){const u=i/30;pts.push({x:10+u*100,y:105-Math.sin(u*Math.PI)*80})}
   drawTrailLine(c,pts.map(p=>[p.x,p.y]),style,t,1.6);const e=pts[Math.floor((t*.6%1)*30)];drawBallAt(c,e.x,e.y,4,'#ffffff');if(style==='Sparkle'||style==='Fire'||style==='Comet'){for(let i=0;i<6;i++){const q=pts[Math.floor(((t*.6%1)*30+30-i*2)%30)];circ(c,q.x+Math.sin(t*9+i)*3,q.y+Math.cos(t*7+i)*3,1.4,style==='Fire'?'#ffb703':style==='Comet'?'#a5f3fc':'#fff7c2')}}}
