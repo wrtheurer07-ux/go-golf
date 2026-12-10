@@ -85,6 +85,11 @@ During online matches, drag the chat by its header to move it anywhere, tap – 
 ### Mythic clubs
 Each club type has two Mythic Forge clubs with stats past the normal 10-point cap (Supernova and Dragonbone woods, Celestial Blades and Phoenix Forged irons, Gravity Well and Midas Touch wedges, The Oracle and Black Hole putters). They cost 90,000 and 120,000 coins in the Pro Shop.
 
+### Shirt styles, long courses and Armory armor
+- **Shirt styles:** T-Shirt, Button-Up, Rugby, Hoodie, Windbreaker and Tank Top join the existing tops in Customize → Clothing.
+- **Longer courses** (Pro Shop → Courses): Red Canyon Ranch (5,000 coins, holes ×1.18, 1.7× coin payouts), Alpine Summit (6,500, ×1.25, 1.85×) and Titan National (9,000, ×1.35, par 77, 2.1×).
+- **Armory Crate:** a theme box with the original Vanguard (Legendary, steel armor) and Spectre (Mythic, full blue hologram) sets: helmet, armor suit, pack, gauntlets, club finish, ball design and title.
+
 ### Redeem codes
 Signed-in players can enter a code in **Pro Shop → 💳 Coin Store → Redeem a code**. Codes live in `CODES` in `accounts.js`, stored only as SHA-256 fingerprints, so reading the code (or this repo) doesn't reveal them. A code marked `owner: 'one'` locks to the first account that redeems it. A code marked `owner: 'each'` works once on every account (the 50,000-coin gift code works this way).
 

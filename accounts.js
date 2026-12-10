@@ -67,6 +67,7 @@ const CODES = [
   { h: '640c17d9696ec68ce6c5dd224daa43f59d9121478c5e324d9b3cb8263bd5813e', id: 'everything', name: 'Everything Code', coins: 1000000, all: true, owner: 'one' },
   // owner 'each': every account can redeem it once.
   { h: '31a16e131d088bf1a1c4ef1867a773794ff42e5b59ac6e1fc65264bfd84befa6', id: 'gift50k', name: 'Gift Code', coins: 50000, owner: 'each' },
+  { h: '3441a84b14479161a51c038c4176217df6fbc6125ed0021e10abd6caa1e07cb3', id: 'gold500k', name: '500,000 Coin Code', coins: 500000, owner: 'one' },
 ];
 const normCode = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 
